@@ -1,12 +1,12 @@
 from fastapi import FastAPI, HTTPException, Query
 
-from app.services.cpcb_client import DataSourceError, fetch_air_quality
-from app.services.normalizer import normalize_records
+from app.services.oaq_client import DataSourceError, fetch_air_quality
+from app.services.normalizer import normalize_stations
 
 app = FastAPI(
     title="VAAYU API",
     description="Air pollution and weather intelligence for Delhi NCR.",
-    version="0.2.0",
+    version="0.3.0",
 )
 
 
@@ -24,28 +24,30 @@ def health_check():
     return {
         "status": "ok",
         "service": "vaayu-api",
-        "version": "0.2.0",
+        "version": "0.3.0",
     }
 
 
 @app.get("/api/v1/air-quality/live", tags=["Air Quality"])
 def live_air_quality(
-    city: str = Query(default="Delhi", min_length=2, max_length=80),
-    limit: int = Query(default=1000, ge=1, le=1000),
+    city: str = Query(default="Delhi NCR", min_length=2, max_length=80),
 ):
     try:
-        records = fetch_air_quality(city=city, limit=limit)
+        payload = fetch_air_quality(city=city)
     except DataSourceError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
-    normalized = normalize_records(records)
+    records = normalize_stations(payload["stations"], payload.get("generated_at"))
     return {
-        "source": "CPCB via data.gov.in",
+        "source": payload["source"],
+        "source_url": payload["source_url"],
+        "snapshot_time": payload.get("generated_at"),
         "city_filter": city,
-        "record_count": len(normalized),
-        "records": normalized,
+        "station_count": len(records),
+        "records": records,
         "notice": (
-            "Upstream readings are field-instrument observations and may contain "
-            "abnormal values. Review quality and timestamps before analysis."
+            "This is an hourly mirrored snapshot of upstream station readings, "
+            "not a continuous sensor stream. Check each station timestamp and "
+            "pollutant availability before analysis."
         ),
     }

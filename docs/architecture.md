@@ -1,0 +1,29 @@
+# VAAYU — Initial Architecture
+
+## Goal
+
+Build a reproducible workflow for studying and forecasting air quality across Delhi NCR, with meteorology treated as a first-class input.
+
+## First-pass workflow
+
+1. **Acquire:** collect air-quality observations and meteorological data from documented providers.
+2. **Validate:** check timestamps, units, station metadata, missing values, and quality flags.
+3. **Align:** match pollutant and weather observations by time and location without silently filling gaps.
+4. **Explore:** quantify relationships between pollutants and variables such as wind, temperature, humidity, rainfall, and PBL height when available.
+5. **Baseline:** build persistence and other simple baselines before testing machine-learning models.
+6. **Evaluate:** use chronological validation and report metrics by forecast horizon and location.
+7. **Serve:** expose versioned API endpoints for observations and forecast products.
+8. **Visualize:** present observations, derived atmospheric indicators, and forecasts as separate data layers.
+
+## Scientific scope
+
+The SIH challenge describes two-way weather–chemistry feedback and asks for a 72-hour outlook, inversion-strength tracking, and stubble-burning plume dispersion analysis.
+
+The initial prototype will not claim to reproduce WRF-Chem or a full coupled atmospheric model. Any proxy indicator must be named, documented, and validated against suitable reference data. A future WRF-Chem integration would require appropriate meteorological inputs, emissions, chemistry configuration, compute resources, and domain expertise.
+
+## Initial API
+
+- `GET /`: service identity
+- `GET /health`: process health
+
+Forecast and observation endpoints will be added after the data schema and source selection are agreed.

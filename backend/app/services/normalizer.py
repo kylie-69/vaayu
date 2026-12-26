@@ -2,35 +2,30 @@ from datetime import datetime, timezone
 from typing import Any
 
 
-def _number(value: Any) -> float | None:
-    if value is None or str(value).strip() in {"", "-", "NA", "N/A"}:
-        return None
-    try:
-        result = float(value)
-    except (TypeError, ValueError):
-        return None
-    return result if result >= 0 else None
-
-
-def normalize_records(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def normalize_stations(stations: list[dict[str, Any]], source_time: str | None) -> list[dict[str, Any]]:
     retrieved_at = datetime.now(timezone.utc).isoformat()
     normalized = []
 
-    for row in records:
+    for station in stations:
+        pollutants = station.get("pollutants")
+        if not isinstance(pollutants, dict):
+            pollutants = {}
+
         normalized.append({
-            "source": "CPCB via data.gov.in",
+            "source": "OAQ Data Broker mirror",
             "retrieved_at_utc": retrieved_at,
-            "country": row.get("country"),
-            "state": row.get("state"),
-            "city": row.get("city"),
-            "station": row.get("station"),
-            "latitude": _number(row.get("latitude")),
-            "longitude": _number(row.get("longitude")),
-            "last_update": row.get("last_update"),
-            "pollutant": row.get("pollutant_id"),
-            "minimum": _number(row.get("pollutant_min")),
-            "maximum": _number(row.get("pollutant_max")),
-            "average": _number(row.get("pollutant_avg")),
+            "source_snapshot_time": source_time,
+            "station_id": station.get("id"),
+            "provider": station.get("provider"),
+            "station_name": station.get("name"),
+            "city": station.get("city"),
+            "state": station.get("state"),
+            "latitude": station.get("lat"),
+            "longitude": station.get("lon"),
+            "aqi": station.get("aqi"),
+            "aqi_band": station.get("band"),
+            "observation_time": station.get("ts"),
+            "pollutants": pollutants,
         })
 
     return normalized

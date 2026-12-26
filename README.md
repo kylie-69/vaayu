@@ -1,36 +1,78 @@
 # VAAYU
-### Air Pollution–Weather Intelligence for Delhi NCR
+### Air Pollution & Weather Intelligence for Delhi NCR
 
-VAAYU is an open-source project exploring how atmospheric conditions influence air pollution across Delhi NCR. It is being developed around Smart India Hackathon problem statement **SIH26082 — Air Pollution–Weather Coupled Forecasting System (Delhi NCR Focus)**.
+**VAAYU** is an environmental data and forecasting project focused on understanding how weather conditions influence air pollution across Delhi NCR.
 
-> **Current status:** Early development. The repository currently contains the project foundation and a minimal API health endpoint. Forecasts, live data ingestion, and coupled modelling are not implemented yet.
+Built around Smart India Hackathon problem statement **SIH26082 — Air Pollution–Weather Coupled Forecasting System (Delhi NCR Focus)**.
 
-## The problem
+<p align="center">
+  <strong>Observe the atmosphere. Understand the patterns. Anticipate pollution.</strong>
+</p>
 
-Air quality is shaped by more than emissions alone. Wind, temperature, humidity, atmospheric stability, and planetary boundary layer (PBL) height influence how pollutants accumulate and disperse. Winter inversions can trap pollution near the surface, while regional fire activity can contribute to pollution episodes.
+---
 
-The challenge calls for a 72-hour Delhi NCR outlook that connects meteorology with pollutants such as PM2.5, PM10, ground-level ozone (O3), and NOx.
+## About the project
 
-## What we are building
+Air pollution is not driven by emissions alone. Wind speed and direction, temperature, humidity, atmospheric stability, and planetary boundary layer (PBL) height all affect how pollutants disperse or accumulate.
 
-- A traceable pipeline for air-quality and meteorological observations.
-- Exploratory analysis of weather–pollution relationships.
-- Atmospheric-risk indicators, including inversion and ventilation conditions, where input data supports them.
-- A forecasting workflow with clear baselines and honest evaluation.
-- A 72-hour forecast interface for Delhi NCR.
-- Documentation that distinguishes observed data, derived indicators, and model predictions.
+VAAYU aims to bring air-quality observations and meteorological context together to support a more informative **72-hour air-quality outlook** for Delhi NCR.
 
-## Technical direction
+The project is currently in its foundation stage. The repository contains an initial API skeleton and documented candidate data sources; **live ingestion, trained forecasting models, and a production dashboard are not implemented yet.**
 
-| Layer | Initial choice |
+## What VAAYU is designed to study
+
+- **Pollutant behaviour:** PM2.5, PM10, NOx and ground-level ozone (O3), subject to source availability.
+- **Weather interactions:** temperature, humidity, wind, rainfall and atmospheric pressure.
+- **Atmospheric conditions:** inversion and ventilation indicators where suitable vertical-profile or PBL data is available.
+- **Regional fire activity:** satellite fire detections as potential source indicators, not as direct proof of smoke transport.
+- **Forecasting:** a 72-hour outlook with transparent evaluation and uncertainty reporting.
+
+## How the system fits together
+
+```text
+Air-quality data       Meteorological data       Fire detections
+       \                       |                       /
+        \                      |                      /
+         └──────────── Data acquisition ─────────────┘
+                              |
+                    Validation & alignment
+                              |
+                  Feature engineering / analysis
+                              |
+                   Baselines & forecast models
+                              |
+                         FastAPI layer
+                              |
+                   Forecasts and insights UI
+```
+
+This is the intended workflow, not a claim that every component is already implemented.
+
+## Technology
+
+| Area | Technology |
 |---|---|
-| API | Python + FastAPI |
-| Data processing | Pandas, NumPy |
-| Modelling | scikit-learn; evaluate stronger approaches against baselines |
-| Frontend | To be selected after the data/API contract is stable |
-| Storage | To be selected based on data volume and deployment needs |
+| Backend API | Python, FastAPI |
+| Data analysis | Pandas, NumPy |
+| Machine learning | scikit-learn (initial evaluation) |
+| Data visualisation | To be selected |
+| Frontend | To be selected after API and data contracts are defined |
+| Storage | To be selected based on source volume and retention needs |
 
-A physics-based coupled model such as WRF-Chem is a substantial scientific-computing effort. We will not claim two-way atmospheric chemistry coupling unless it is genuinely implemented and validated. The first milestone is a reproducible data and modelling pipeline.
+We will compare machine-learning models with simple baselines before selecting a forecasting approach. A full physics-based coupled atmospheric chemistry model such as WRF-Chem is outside the scope of the initial API skeleton; VAAYU will not claim that level of simulation unless it is actually implemented and validated.
+
+## Data sources
+
+Candidate providers and their intended roles are documented in **[Data Sources](docs/data-sources.md)**.
+
+| Source | Intended use |
+|---|---|
+| CPCB / data.gov.in | Ground-level air-quality observations |
+| OpenAQ | Supplementary measurements and cross-checks |
+| Copernicus ERA5 | Historical meteorology and atmospheric context |
+| NASA FIRMS | Regional active-fire detections |
+
+Provider coverage, licensing, API limits, units, station metadata and historical availability must be verified before ingestion. Reanalysis, observations, forecasts and derived indicators will remain clearly distinguished.
 
 ## Repository structure
 
@@ -43,57 +85,79 @@ vaayu/
 ├── data/
 │   └── README.md
 ├── docs/
-│   └── architecture.md
+│   ├── architecture.md
+│   └── data-sources.md
 ├── .gitignore
 └── README.md
 ```
 
-## Run the API locally
+## Run locally
 
-Python 3.10+ is recommended.
+**Requirements:** Python 3.10+
 
-```bash
-cd backend
-python -m venv .venv
-```
+1. Clone the repository and enter the backend directory:
 
-Activate the environment:
+   ```bash
+   git clone https://github.com/kylie-69/vaayu.git
+   cd vaayu/backend
+   ```
 
-- Windows: `.venv\\Scripts\\activate`
-- macOS/Linux: `source .venv/bin/activate`
+2. Create and activate a virtual environment:
 
-Install dependencies and start the development server:
+   ```bash
+   python -m venv .venv
+   ```
 
-```bash
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
+   Windows:
 
-Open `http://127.0.0.1:8000/health` to check the API and `http://127.0.0.1:8000/docs` for the interactive API documentation.
+   ```powershell
+   .venv\Scripts\Activate.ps1
+   ```
 
-## Development roadmap
+   macOS / Linux:
 
-- [x] Initialize repository and API skeleton
-- [ ] Identify reliable historical and near-real-time air-quality data sources
-- [ ] Identify matching meteorological data sources
-- [ ] Build data cleaning, alignment, and validation pipeline
-- [ ] Establish baseline forecasts and evaluation metrics
-- [ ] Develop and validate weather-aware forecasting features
-- [ ] Investigate inversion and plume-dispersion indicators
-- [ ] Build and deploy the 72-hour Delhi NCR dashboard
+   ```bash
+   source .venv/bin/activate
+   ```
 
-## Principles
+3. Install dependencies and start the API:
 
-1. Never label sample or synthetic values as live observations.
-2. Keep source, timestamp, unit, and station/location metadata with every observation.
-3. Compare models against simple baselines before claiming improvement.
-4. Report uncertainty and missing data instead of hiding them.
-5. Separate measured values, derived indicators, and forecasts in the UI.
+   ```bash
+   pip install -r requirements.txt
+   uvicorn app.main:app --reload
+   ```
+
+4. Open the local endpoints:
+
+   - Health check: http://127.0.0.1:8000/health
+   - API documentation: http://127.0.0.1:8000/docs
+
+## Current implementation
+
+- FastAPI application with root and health-check endpoints.
+- Initial Python dependency setup.
+- Documented system architecture and data-handling conventions.
+- Candidate air-quality, meteorological and fire-data providers documented.
+
+Forecast endpoints, automated data ingestion, trained models and the frontend are not available yet.
+
+## Engineering principles
+
+1. **Traceability:** preserve provider, location, timestamp, unit and retrieval metadata.
+2. **Data quality:** validate observations and expose missing or suspicious values.
+3. **Scientific honesty:** never present synthetic or sample values as live measurements.
+4. **Reproducibility:** keep processing steps and model evaluation repeatable.
+5. **Clear uncertainty:** communicate forecast limitations and confidence appropriately.
+6. **Separation of concerns:** distinguish observed measurements, reanalysis, forecasts and derived indicators.
 
 ## Problem statement
 
-SIH 2026 · **SIH26082** · Ministry of Earth Sciences (MoES) · National Centre for Medium Range Weather Forecasting (NCMRWF).
+**SIH 2026 · SIH26082**  
+Air Pollution–Weather Coupled Forecasting System (Delhi NCR Focus)  
+Ministry of Earth Sciences (MoES) · National Centre for Medium Range Weather Forecasting (NCMRWF)
 
 ---
 
-Built incrementally with a focus on reproducibility, scientific honesty, and practical environmental insight.
+<p align="center">
+  Built with Python and a focus on environmental insight, reproducible data, and responsible forecasting.
+</p>

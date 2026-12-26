@@ -14,7 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description="Fetch CPCB air-quality records.")
     parser.add_argument("--city", default="Delhi", help="City filter used by data.gov.in")
     parser.add_argument("--limit", type=int, default=1000, help="Maximum records (1-1000)")
-    parser.add_argument("--output", default="../data/raw/air_quality.csv")
+    parser.add_argument("--output", default="../../data/raw/air_quality.csv")
     args = parser.parse_args()
 
     try:

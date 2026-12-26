@@ -1,5 +1,5 @@
-# VAAYU
-### Air Pollution & Weather Intelligence for Delhi NCR
+<h1 align="center">VAAYU</h1>
+<h3 align="center">Air Pollution & Weather Intelligence for Delhi NCR</h3>
 
 **VAAYU** is an environmental data and forecasting project focused on understanding how weather conditions influence air pollution across Delhi NCR.
 

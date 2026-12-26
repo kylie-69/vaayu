@@ -1,31 +1,30 @@
 import argparse
 import csv
+import json
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.services.cpcb_client import DataSourceError, fetch_air_quality
-from app.services.normalizer import normalize_records
+from app.services.oaq_client import DataSourceError, fetch_air_quality
+from app.services.normalizer import normalize_stations
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Fetch CPCB air-quality records.")
-    parser.add_argument("--city", default="Delhi", help="City filter used by data.gov.in")
-    parser.add_argument("--limit", type=int, default=1000, help="Maximum records (1-1000)")
+    parser = argparse.ArgumentParser(description="Fetch a public air-quality snapshot.")
+    parser.add_argument("--city", default="Delhi NCR", help="Delhi NCR or a city name")
     parser.add_argument("--output", default="../../data/raw/air_quality.csv")
     args = parser.parse_args()
 
     try:
-        records = fetch_air_quality(args.city, args.limit)
+        payload = fetch_air_quality(args.city)
     except DataSourceError as exc:
         print(f"Data ingestion failed: {exc}", file=sys.stderr)
         raise SystemExit(1)
 
-    rows = normalize_records(records)
+    rows = normalize_stations(payload["stations"], payload.get("generated_at"))
     if not rows:
-        print(f"No records returned for city: {args.city}")
+        print(f"No stations returned for: {args.city}")
         return
 
     output = Path(args.output)
@@ -33,13 +32,19 @@ def main():
         output = Path(__file__).resolve().parent / output
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    with output.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=list(rows[0].keys()))
-        writer.writeheader()
-        writer.writerows(rows)
+    csv_rows = []
+    for row in rows:
+        row = row.copy()
+        row["pollutants"] = json.dumps(row["pollutants"], ensure_ascii=False)
+        csv_rows.append(row)
 
-    print(f"Saved {len(rows)} pollutant records to {output}")
-    print(f"Retrieved at {datetime.now(timezone.utc).isoformat()}")
+    with output.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=list(csv_rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(csv_rows)
+
+    print(f"Saved {len(csv_rows)} station records to {output}")
+    print(f"Source snapshot: {payload.get('generated_at')}")
 
 
 if __name__ == "__main__":

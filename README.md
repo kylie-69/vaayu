@@ -67,7 +67,7 @@ Candidate providers and their intended roles are documented in **[Data Sources](
 
 | Source | Intended use |
 |---|---|
-| CPCB / data.gov.in | Ground-level air-quality observations |
+| OAQ public mirror (CPCB / Airnet / Aurassure) | Hourly station snapshots |
 | OpenAQ | Supplementary measurements and cross-checks |
 | Copernicus ERA5 | Historical meteorology and atmospheric context |
 | NASA FIRMS | Regional active-fire detections |

@@ -17,7 +17,7 @@ Air pollution is not driven by emissions alone. Wind speed and direction, temper
 
 VAAYU aims to bring air-quality observations and meteorological context together to support a more informative **72-hour air-quality outlook** for Delhi NCR.
 
-The project is currently in its foundation stage. The repository contains an initial API skeleton and documented candidate data sources; **live ingestion, trained forecasting models, and a production dashboard are not implemented yet.**
+The project is in early development. A keyless public air-quality snapshot integration and CSV downloader are implemented. Weather ingestion, trained forecasting models, and a production dashboard are not implemented yet.
 
 ## What VAAYU is designed to study
 
@@ -80,7 +80,12 @@ Provider coverage, licensing, API limits, units, station metadata and historical
 vaayu/
 ├── backend/
 │   ├── app/
-│   │   └── main.py
+│   │   ├── main.py
+│   │   └── services/
+│   │       ├── oaq_client.py
+│   │       └── normalizer.py
+│   ├── scripts/
+│   │   └── fetch_air_quality.py
 │   └── requirements.txt
 ├── data/
 │   └── README.md
@@ -120,26 +125,45 @@ vaayu/
    source .venv/bin/activate
    ```
 
-3. Install dependencies and start the API:
+3. Install dependencies:
 
    ```bash
    pip install -r requirements.txt
+   ```
+
+   The current OAQ public snapshot integration does not require an API key.
+
+4. Start the API:
+
+   ```bash
    uvicorn app.main:app --reload
    ```
 
-4. Open the local endpoints:
+5. Open the local endpoints:
 
    - Health check: http://127.0.0.1:8000/health
+   - Delhi NCR air-quality snapshot: http://127.0.0.1:8000/api/v1/air-quality/live
    - API documentation: http://127.0.0.1:8000/docs
+
+### Save a CSV snapshot
+
+From the `backend/` directory, with the virtual environment active:
+
+```bash
+python scripts/fetch_air_quality.py --city "Delhi NCR"
+```
+
+The script saves `data/raw/air_quality.csv` in the repository. Raw snapshots are excluded from Git.
 
 ## Current implementation
 
-- FastAPI application with root and health-check endpoints.
-- Initial Python dependency setup.
-- Documented system architecture and data-handling conventions.
-- Candidate air-quality, meteorological and fire-data providers documented.
+- FastAPI application with root, health-check, and live air-quality endpoints.
+- Keyless OAQ public snapshot client for station-level readings.
+- Station and pollutant snapshot normalization.
+- Command-line CSV snapshot downloader.
+- Documented system architecture, data-handling conventions, and candidate providers.
 
-Forecast endpoints, automated data ingestion, trained models and the frontend are not available yet.
+Weather ingestion, automated scheduling, historical database storage, trained forecasting models, and the frontend are not available yet. The OAQ mirror is unofficial and refreshed hourly; verify source timestamps and cross-check important analysis against original providers.
 
 ## Engineering principles
 

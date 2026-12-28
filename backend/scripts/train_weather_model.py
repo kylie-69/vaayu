@@ -73,7 +73,7 @@ def chronological_split(samples, train_fraction=0.8):
         return [], []
     split_index = min(max(1, int(len(times) * train_fraction)), len(times) - 1)
     cutoff = times[split_index]
-    train = [sample for sample in samples if sample["origin_time"] < cutoff]
+    train = [sample for sample in samples if sample["target_time"] < cutoff]
     test = [sample for sample in samples if sample["origin_time"] >= cutoff]
     return train, test
 
@@ -125,7 +125,7 @@ def train_and_evaluate(rows, minimum_training_samples=20):
     result.update({
         "status": "evaluated",
         "reason": None,
-        "split": "global chronological split by prediction-origin timestamp; latest 20% reserved for test",
+        "split": "global chronological split; training targets end before the test-origin cutoff, and boundary-crossing pairs are excluded",
         "horizon_minutes": {
             "min": round(min(sample["horizon_minutes"] for sample in test), 2),
             "median": round(sorted(sample["horizon_minutes"] for sample in test)[len(test) // 2], 2),

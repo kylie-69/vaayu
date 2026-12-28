@@ -66,6 +66,7 @@ def test_alignment_leaves_missing_or_distant_times_unmatched():
         "observation_time": "2026-12-28T15:00:00+05:30",
     }
     weather = {
+        "timezone": "Asia/Kolkata",
         "location": {"grid_latitude": 28.6, "grid_longitude": 77.2},
         "records": [{"time": "2026-12-28T10:00", "temperature_2m": 18}],
     }

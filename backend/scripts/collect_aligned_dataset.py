@@ -101,19 +101,24 @@ FORECAST_FIELDNAMES = [
 
 
 def build_forecast_rows(stations, weather, issued_at, city):
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
     from app.services.alignment import parse_timestamp
 
     location = weather.get("location") or {}
     grid_lat = location.get("grid_latitude")
     grid_lon = location.get("grid_longitude")
     weather_timezone = weather.get("timezone") or "UTC"
+    try:
+        default_timezone = ZoneInfo(weather_timezone)
+    except ZoneInfoNotFoundError:
+        default_timezone = timezone.utc
     rows = []
     for station in stations:
         origin_time = parse_timestamp(station.get("observation_time"))
         if origin_time is None:
             continue
         for forecast in weather.get("records") or []:
-            valid_time = parse_timestamp(forecast.get("time"))
+            valid_time = parse_timestamp(forecast.get("time"), default_timezone)
             if valid_time is None or valid_time <= origin_time:
                 continue
             rows.append({

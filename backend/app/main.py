@@ -16,6 +16,10 @@ from app.services.weather_client import fetch_weather_forecast
 
 HISTORY_FILE = Path(__file__).resolve().parents[2] / "data" / "history" / "pollution_weather_history.csv"
 
+
+def _utc_today():
+    return datetime.now(timezone.utc).date()
+
 app = FastAPI(
     title="VAAYU API",
     description="Air pollution and weather intelligence for Delhi NCR.",
@@ -153,7 +157,7 @@ def historical_air_quality(
             "record_count": 0,
             "notice": "No collected history is available in this deployment yet. The collector must accumulate real observations first.",
         }
-    cutoff = datetime.now(timezone.utc).date().toordinal() - (days - 1)
+    cutoff = _utc_today().toordinal() - (days - 1)
     grouped = defaultdict(list)
     station_names = {}
     record_count = 0

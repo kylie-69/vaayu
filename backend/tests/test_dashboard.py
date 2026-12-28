@@ -1,7 +1,7 @@
 from pathlib import Path
 
 import csv
-from datetime import datetime, timezone
+from datetime import date
 
 import app.main as main
 from app.main import dashboard, forecast_evaluation
@@ -30,15 +30,7 @@ def test_dashboard_contains_pollutant_comparison_and_station_search():
 
 
 def test_historical_aqi_endpoint_aggregates_daily_station_values(tmp_path, monkeypatch):
-    class FixedDateTime(datetime):
-        @classmethod
-        def now(cls, tz=None):
-            value = cls(2026, 12, 28, 12, 0, tzinfo=timezone.utc)
-            if tz is None:
-                return value.replace(tzinfo=None)
-            return value.astimezone(tz)
-
-    monkeypatch.setattr(main, "datetime", FixedDateTime)
+    monkeypatch.setattr(main, "_utc_today", lambda: date(2026, 12, 28))
     archive = tmp_path / "history.csv"
     today = "2026-12-28"
     with archive.open("w", newline="", encoding="utf-8") as file:

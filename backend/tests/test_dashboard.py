@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import csv
+from datetime import datetime, timezone
 
 import app.main as main
 from app.main import dashboard, forecast_evaluation
@@ -31,12 +32,13 @@ def test_dashboard_contains_pollutant_comparison_and_station_search():
 
 def test_historical_aqi_endpoint_aggregates_daily_station_values(tmp_path, monkeypatch):
     archive = tmp_path / "history.csv"
+    today = datetime.now(timezone.utc).date().isoformat()
     with archive.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=["station_id", "station_name", "observation_time", "aqi"])
         writer.writeheader()
         writer.writerows([
-            {"station_id": "s1", "station_name": "Station One", "observation_time": "2026-12-28T01:00:00Z", "aqi": "100"},
-            {"station_id": "s1", "station_name": "Station One", "observation_time": "2026-12-28T02:00:00Z", "aqi": "200"},
+            {"station_id": "s1", "station_name": "Station One", "observation_time": today + "T01:00:00Z", "aqi": "100"},
+            {"station_id": "s1", "station_name": "Station One", "observation_time": today + "T02:00:00Z", "aqi": "200"},
             {"station_id": "s2", "station_name": "Station Two", "observation_time": "2026-12-28T02:00:00Z", "aqi": "300"},
         ])
     monkeypatch.setattr(main, "HISTORY_FILE", archive)

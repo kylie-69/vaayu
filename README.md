@@ -17,7 +17,7 @@ Air pollution is not driven by emissions alone. Wind speed and direction, temper
 
 VAAYU aims to bring air-quality observations and meteorological context together to support a more informative **72-hour air-quality outlook** for Delhi NCR.
 
-The project is in early development. A keyless public air-quality snapshot integration, append-only CSV history collector, and initial unit tests are implemented. Weather ingestion, trained forecasting models, and a production dashboard are not implemented yet.
+The project is in early development. A keyless public air-quality snapshot integration, append-only CSV history collector, Open-Meteo 72-hour weather forecast endpoint, and unit tests are implemented. Forecast modelling and a production dashboard are not implemented yet.
 
 ## What VAAYU is designed to study
 
@@ -177,7 +177,7 @@ pytest -q
 - Append-only CSV history collector with duplicate-record protection.
 - Documented system architecture, data-handling conventions, and candidate providers.
 
-Automated scheduling, weather ingestion, historical database storage, trained forecasting models, and the frontend are not available yet. The OAQ mirror is unofficial and refreshed hourly; verify source timestamps and cross-check important analysis against original providers.
+Automated scheduling, historical weather storage, trained forecasting models, pollutant-weather feature alignment, and the frontend are not available yet. The OAQ mirror is unofficial and refreshed hourly; verify source timestamps and cross-check important analysis against original providers.
 
 ## Engineering principles
 

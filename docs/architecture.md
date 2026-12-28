@@ -6,7 +6,7 @@ Build a reproducible workflow for studying and forecasting air quality across De
 
 ## First-pass workflow
 
-1. **Acquire:** collect air-quality observations and meteorological data from documented providers.
+1. **Acquire:** collect air-quality observations and meteorological forecasts from documented providers. The prototype now reads station snapshots from the OAQ mirror and hourly weather forecasts from Open-Meteo.
 2. **Validate:** check timestamps, units, station metadata, missing values, and quality flags.
 3. **Align:** match pollutant and weather observations by time and location without silently filling gaps.
 4. **Explore:** quantify relationships between pollutants and variables such as wind, temperature, humidity, rainfall, and PBL height when available.

@@ -4,8 +4,10 @@ This directory documents VAAYU's data layout. Live data is collected at runtime;
 
 ## Layout
 
-- `raw/`: append-only CSV snapshots collected from upstream providers (not committed).
+- `raw/`: append-only provider snapshots (not committed).
+- `history/`: scheduled aligned pollution-weather history.
 - `processed/`: cleaned and model-ready datasets (not committed).
+- `reports/`: generated dataset-quality and descriptive EDA reports.
 - `samples/`: small, clearly labelled fixtures suitable for tests and examples.
 
 ## Collect an aligned snapshot
@@ -17,7 +19,9 @@ cd backend
 python scripts/collect_aligned_dataset.py
 ```
 
-The collector fetches the current OAQ air-quality snapshot and a 72-hour Open-Meteo forecast, aligns station observations to the nearest weather hour within a 30-minute tolerance, and appends records to `data/raw/pollution_weather_history.csv`.
+The collector fetches the current OAQ air-quality snapshot and a 72-hour Open-Meteo forecast, aligns station observations to the nearest weather hour within a 30-minute tolerance, and appends records to `data/raw/pollution_weather_history.csv` by default.
+
+The scheduled GitHub Actions workflow writes its history to `data/history/pollution_weather_history.csv`.
 
 Useful options:
 
@@ -28,6 +32,21 @@ python scripts/collect_aligned_dataset.py --output ../../data/raw/custom_history
 ```
 
 The collector reports matched and unmatched stations separately. It does not fill missing weather values or silently accept matches outside the configured time tolerance. Re-running a collection avoids duplicate station/observation/weather-time/status keys.
+
+## Run data-quality checks and EDA
+
+From the `backend/` directory:
+
+```bash
+python scripts/analyze_dataset.py
+```
+
+The analyzer reads `data/history/pollution_weather_history.csv` by default and writes:
+
+- `data/reports/dataset_quality.json`: machine-readable quality metrics and numeric summaries.
+- `data/reports/dataset_quality.md`: human-readable quality and EDA report.
+
+Override paths with `--input`, `--json-output`, and `--markdown-output`. The report covers missing values, duplicate observation keys, timestamp validity, station counts, weather-match coverage, and descriptive AQI, pollutant, and weather summaries. It does not impute missing values or infer causal relationships.
 
 ## Dataset interpretation
 

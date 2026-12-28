@@ -1,6 +1,9 @@
+import logging
 from typing import Any
 
 import httpx
+
+logger = logging.getLogger(__name__)
 
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 HOURLY_VARIABLES = (
@@ -63,7 +66,12 @@ def fetch_weather_forecast(
             response.raise_for_status()
             payload = response.json()
     except (httpx.HTTPError, ValueError) as exc:
-        raise DataSourceError(f"Could not retrieve the Open-Meteo forecast: {exc}") from exc
+        logger.exception("Open-Meteo forecast request failed (%s)", type(exc).__name__)
+        if isinstance(exc, httpx.HTTPStatusError):
+            detail = f"HTTP {exc.response.status_code}"
+        else:
+            detail = f"{type(exc).__name__}: {exc}"
+        raise DataSourceError(f"Could not retrieve the Open-Meteo forecast ({detail}).") from exc
 
     if not isinstance(payload, dict) or not isinstance(payload.get("hourly"), dict):
         raise DataSourceError("The Open-Meteo response did not contain hourly forecast data.")

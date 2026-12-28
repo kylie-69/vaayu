@@ -3,6 +3,7 @@ from fastapi import FastAPI, HTTPException, Query
 from app.services.oaq_client import DataSourceError as AirQualityDataSourceError
 from app.services.oaq_client import fetch_air_quality
 from app.services.normalizer import normalize_stations
+from app.services.alignment import align_station_weather
 from app.services.weather_client import DataSourceError as WeatherDataSourceError
 from app.services.weather_client import fetch_weather_forecast
 
@@ -69,3 +70,36 @@ def weather_forecast(
         )
     except WeatherDataSourceError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+
+
+@app.get("/api/v1/alignment/live", tags=["Data Alignment"])
+def live_pollution_weather_alignment(
+    city: str = Query(default="Delhi NCR", min_length=2, max_length=80),
+    latitude: float = Query(default=28.6139, ge=-90, le=90),
+    longitude: float = Query(default=77.2090, ge=-180, le=180),
+    max_time_difference_minutes: int = Query(default=30, ge=0, le=180),
+):
+    try:
+        air_payload = fetch_air_quality(city=city)
+        weather_payload = fetch_weather_forecast(
+            latitude=latitude,
+            longitude=longitude,
+            forecast_hours=72,
+        )
+    except (AirQualityDataSourceError, WeatherDataSourceError) as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+    stations = normalize_stations(
+        air_payload["stations"], air_payload.get("generated_at")
+    )
+    result = align_station_weather(
+        stations,
+        weather_payload,
+        max_time_difference_minutes=max_time_difference_minutes,
+    )
+    result["air_quality_source"] = air_payload["source"]
+    result["air_quality_source_url"] = air_payload["source_url"]
+    result["air_quality_snapshot_time"] = air_payload.get("generated_at")
+    result["city_filter"] = city
+    return result

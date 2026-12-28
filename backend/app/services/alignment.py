@@ -1,4 +1,5 @@
-from datetime import datetime, timezone
+from datetime import datetime, timezone, tzinfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from math import asin, cos, radians, sin, sqrt
 from typing import Any
 
@@ -16,7 +17,9 @@ WEATHER_FIELDS = (
 )
 
 
-def parse_timestamp(value: str | None) -> datetime | None:
+def parse_timestamp(
+    value: str | None, default_timezone: tzinfo = timezone.utc
+) -> datetime | None:
     if not value or not isinstance(value, str):
         return None
     try:
@@ -24,7 +27,7 @@ def parse_timestamp(value: str | None) -> datetime | None:
     except ValueError:
         return None
     if parsed.tzinfo is None:
-        return parsed.replace(tzinfo=timezone.utc)
+        return parsed.replace(tzinfo=default_timezone)
     return parsed.astimezone(timezone.utc)
 
 
@@ -49,9 +52,15 @@ def align_station_weather(
     grid_lon = location.get("grid_longitude")
     weather_records = weather.get("records") or []
 
+    weather_timezone = weather.get("timezone") or "UTC"
+    try:
+        default_weather_timezone = ZoneInfo(weather_timezone)
+    except ZoneInfoNotFoundError:
+        default_weather_timezone = timezone.utc
+
     parsed_weather = []
     for record in weather_records:
-        timestamp = parse_timestamp(record.get("time"))
+        timestamp = parse_timestamp(record.get("time"), default_weather_timezone)
         if timestamp is not None:
             parsed_weather.append((timestamp, record))
 

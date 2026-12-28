@@ -61,7 +61,7 @@ def prepare_samples(rows):
                 "horizon_minutes": (target_time - origin_time).total_seconds() / 60,
                 "actual_aqi": number(target.get("aqi")),
                 "persistence_prediction": number(origin.get("aqi")),
-                "rolling_mean_prediction": number(origin.get("feature_aqi_rolling_mean_3")),
+                "rolling_mean_prediction": number(origin.get("feature_aqi_rolling_mean_3")) if number(origin.get("feature_aqi_rolling_mean_3")) is not None else number(origin.get("aqi")),
                 "features": values,
             })
     return sorted(samples, key=lambda item: (item["origin_time"], item["station_id"]))

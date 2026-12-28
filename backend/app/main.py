@@ -1,12 +1,15 @@
 from fastapi import FastAPI, HTTPException, Query
 
-from app.services.oaq_client import DataSourceError, fetch_air_quality
+from app.services.oaq_client import DataSourceError as AirQualityDataSourceError
+from app.services.oaq_client import fetch_air_quality
 from app.services.normalizer import normalize_stations
+from app.services.weather_client import DataSourceError as WeatherDataSourceError
+from app.services.weather_client import fetch_weather_forecast
 
 app = FastAPI(
     title="VAAYU API",
     description="Air pollution and weather intelligence for Delhi NCR.",
-    version="0.3.0",
+    version="0.4.0",
 )
 
 
@@ -24,7 +27,7 @@ def health_check():
     return {
         "status": "ok",
         "service": "vaayu-api",
-        "version": "0.3.0",
+        "version": "0.4.0",
     }
 
 
@@ -34,7 +37,7 @@ def live_air_quality(
 ):
     try:
         payload = fetch_air_quality(city=city)
-    except DataSourceError as exc:
+    except AirQualityDataSourceError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     records = normalize_stations(payload["stations"], payload.get("generated_at"))
@@ -51,3 +54,18 @@ def live_air_quality(
             "pollutant availability before analysis."
         ),
     }
+
+
+@app.get("/api/v1/weather/forecast", tags=["Weather"])
+def weather_forecast(
+    latitude: float = Query(default=28.6139, ge=-90, le=90),
+    longitude: float = Query(default=77.2090, ge=-180, le=180),
+):
+    try:
+        return fetch_weather_forecast(
+            latitude=latitude,
+            longitude=longitude,
+            forecast_hours=72,
+        )
+    except WeatherDataSourceError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc

@@ -17,7 +17,7 @@ Air pollution is not driven by emissions alone. Wind speed and direction, temper
 
 VAAYU aims to bring air-quality observations and meteorological context together to support a more informative **72-hour air-quality outlook** for Delhi NCR.
 
-The project is in early development. A keyless public air-quality snapshot integration, append-only pollution-weather history collector, Open-Meteo 72-hour weather forecast endpoint, timestamp alignment, dataset-quality/EDA analyzer, and unit tests are implemented. An hourly GitHub Actions workflow is configured to collect data and refresh quality reports; its first successful scheduled run is still to be verified. Forecast modelling and a production dashboard are not implemented yet.
+The project is in early development. A keyless public air-quality snapshot integration, append-only pollution-weather history collector, Open-Meteo 72-hour weather forecast endpoint, timestamp alignment, dataset-quality/EDA analyzer, and leakage-aware feature engineering pipeline are implemented. An hourly GitHub Actions workflow is configured to collect data and refresh quality reports; its first successful scheduled run is still to be verified. Forecast modelling and a production dashboard are not implemented yet.
 
 ## What VAAYU is designed to study
 
@@ -186,7 +186,7 @@ pytest -q
 - Append-only CSV history collector with duplicate-record protection.
 - Documented system architecture, data-handling conventions, and candidate providers.
 
-Historical weather storage, trained forecasting models, pollutant-weather feature engineering beyond timestamp alignment, and the frontend are not available yet. The OAQ mirror is unofficial and refreshed hourly; verify source timestamps and cross-check important analysis against original providers.
+Historical weather storage, trained forecasting models, trained forecasting models, forecast evaluation, and the frontend are not available yet. The OAQ mirror is unofficial and refreshed hourly; verify source timestamps and cross-check important analysis against original providers.
 
 ## Engineering principles
 

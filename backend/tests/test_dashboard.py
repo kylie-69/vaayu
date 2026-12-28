@@ -29,17 +29,25 @@ def test_dashboard_contains_pollutant_comparison_and_station_search():
     assert "categoryBreakdown" in content
 
 
-
 def test_historical_aqi_endpoint_aggregates_daily_station_values(tmp_path, monkeypatch):
+    class FixedDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            value = cls(2026, 12, 28, 12, 0, tzinfo=timezone.utc)
+            if tz is None:
+                return value.replace(tzinfo=None)
+            return value.astimezone(tz)
+
+    monkeypatch.setattr(main, "datetime", FixedDateTime)
     archive = tmp_path / "history.csv"
-    today = datetime.now(timezone.utc).date().isoformat()
+    today = "2026-12-28"
     with archive.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=["station_id", "station_name", "observation_time", "aqi"])
         writer.writeheader()
         writer.writerows([
             {"station_id": "s1", "station_name": "Station One", "observation_time": today + "T01:00:00Z", "aqi": "100"},
             {"station_id": "s1", "station_name": "Station One", "observation_time": today + "T02:00:00Z", "aqi": "200"},
-            {"station_id": "s2", "station_name": "Station Two", "observation_time": "2026-12-28T02:00:00Z", "aqi": "300"},
+            {"station_id": "s2", "station_name": "Station Two", "observation_time": today + "T03:00:00Z", "aqi": "300"},
         ])
     monkeypatch.setattr(main, "HISTORY_FILE", archive)
     result = main.historical_air_quality(days=7)

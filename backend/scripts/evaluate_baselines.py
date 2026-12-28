@@ -76,7 +76,7 @@ def evaluate_pairs(station_pairs, train_fraction=0.8):
     test_pairs = []
     station_reports = {}
     for station, pairs in sorted(station_pairs.items()):
-        split = int(len(pairs) * train_fraction)
+        split = max(1, int(len(pairs) * train_fraction))
         test = pairs[split:]
         if not test:
             continue
@@ -129,8 +129,8 @@ def main():
         rows = list(csv.DictReader(file))
     report = evaluate_pairs(build_pairs(rows))
     outputs = (
-        (args.json_output, json.dumps(report, indent=2) + "\\n"),
-        (args.markdown_output, render_markdown(report, str(input_path)) + "\\n"),
+        (args.json_output, json.dumps(report, indent=2) + "\n"),
+        (args.markdown_output, render_markdown(report, str(input_path)) + "\n"),
     )
     for output_arg, content in outputs:
         output_path = Path(output_arg)
@@ -166,7 +166,7 @@ def render_markdown(report, source):
                   "- Target is the next available observation, not a fixed one-hour forecast. Actual elapsed minutes are reported above.",
                   "- No weather fields or future observations are used by these baselines.",
                   "- Very small datasets may produce no test pairs; collect more history before interpreting performance.", ""])
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 if __name__ == "__main__":

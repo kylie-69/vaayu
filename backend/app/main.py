@@ -1,7 +1,7 @@
 import csv
 import json
 from collections import defaultdict
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
@@ -157,7 +157,7 @@ def historical_air_quality(
             "record_count": 0,
             "notice": "No collected history is available in this deployment yet. The collector must accumulate real observations first.",
         }
-    cutoff = _utc_today().toordinal() - (days - 1)
+    cutoff = _utc_today() - timedelta(days=days - 1)
     grouped = defaultdict(list)
     station_names = {}
     record_count = 0
@@ -172,7 +172,7 @@ def historical_air_quality(
                     observed_day = observed.astimezone(timezone.utc).date()
                 except ValueError:
                     continue
-                if observed_day.toordinal() < cutoff:
+                if observed_day < cutoff:
                     continue
                 current_station = (row.get("station_id") or "").strip()
                 if not current_station or (station_id and current_station != station_id):

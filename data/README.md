@@ -139,3 +139,15 @@ For each observation, preserve:
 - match status, time difference, and missing-value handling
 
 Never mix observed measurements, reanalysis/model outputs, synthetic examples, and VAAYU predictions without explicit labels.
+
+
+## Historical AQI dashboard API
+
+The dashboard historical trend panel reads the committed `data/history/pollution_weather_history.csv` archive through:
+
+```
+GET /api/v1/history/air-quality?days=7
+GET /api/v1/history/air-quality?days=30&station_id=STATION_ID
+```
+
+The endpoint groups valid station AQI observations by UTC calendar day and returns daily mean, minimum, maximum, and observation count. The dashboard supports 7-, 30-, and 90-day windows and a station selector. Missing dates are left missing; there is no interpolation or synthetic backfill. If the archive is absent or has no matching observations, the API returns an explicit unavailable/empty status. These are descriptive daily summaries, not official regulatory daily AQI calculations.

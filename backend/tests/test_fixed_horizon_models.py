@@ -1,4 +1,4 @@
-from scripts.train_fixed_horizon_models import FEATURES, chronological_split, evaluate, prepare_samples
+from scripts.train_fixed_horizon_models import FEATURES, chronological_split, evaluate, prepare_samples, render_markdown
 
 def row(station, issued, target_time, horizon, origin=100, target=120):
     return {
@@ -51,3 +51,27 @@ def test_rejects_invalid_horizon_and_missing_targets():
 
 def test_model_features_exclude_target_observation_timing():
     assert "target_time_difference_minutes" not in FEATURES
+
+def test_evaluated_model_reports_feature_importance_and_station_errors():
+    from datetime import datetime, timedelta, timezone
+    rows = []
+    start = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    for index in range(40):
+        issued = start + timedelta(hours=index)
+        target_time = issued + timedelta(hours=1)
+        rows.append(row(
+            "station-a",
+            issued.isoformat(),
+            target_time.isoformat(),
+            60,
+            origin=80 + index,
+            target=84 + index,
+        ))
+    report = evaluate(rows, minimum_training_samples=5)
+    horizon = report["horizons"]["60"]
+    assert horizon["status"] == "evaluated"
+    assert horizon["permutation_feature_importance"]
+    assert horizon["station_test_metrics"]["station-a"]["count"] > 0
+    markdown = render_markdown(report, "fixed.csv")
+    assert "Permutation feature importance" in markdown
+    assert "Test error by station" in markdown

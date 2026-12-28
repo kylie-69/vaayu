@@ -70,6 +70,25 @@ The evaluator creates `data/reports/baseline_evaluation.json` and `data/reports/
 
 The final 20% of observation pairs per station is reserved as a chronological test segment. Baselines use only AQI values available at the prediction origin; no future weather values or future AQI values are used as inputs. Treat metrics cautiously until enough real history has accumulated.
 
+## Train and evaluate a weather-aware AQI model
+
+The model experiment uses the engineered feature CSV:
+
+```bash
+cd backend
+python scripts/build_features.py
+python scripts/train_weather_model.py
+```
+
+The training script fits a Random Forest regressor to predict the next available AQI observation for each station. It uses current AQI, past-only AQI features, station coordinates, time encodings, pollutant values, and weather fields matched to the prediction-origin observation. Missing numeric features are median-imputed inside a scikit-learn pipeline fitted on training data only.
+
+A global chronological split reserves the latest 20% of prediction-origin timestamps for testing. The report compares Random Forest with persistence and rolling-mean baselines. Training is skipped when fewer than 20 training samples or no test samples are available. This is deliberately not presented as a fixed one-hour forecast: actual target horizons are reported, and future weather forecasts are not yet included as model inputs.
+
+Outputs:
+
+- `data/reports/weather_model_evaluation.json`
+- `data/reports/weather_model_evaluation.md`
+
 ## Dataset interpretation
 
 Each row preserves retrieval time, source labels, station coordinates, the air-quality observation time, AQI and pollutant payload, weather match status, matched weather time, time difference, weather-grid coordinates, distance to the grid, and the weather-variable payload.

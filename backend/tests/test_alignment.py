@@ -43,6 +43,23 @@ def test_alignment_matches_nearest_weather_within_tolerance():
     assert record["weather_match"]["distance_to_weather_grid_km"] > 0
 
 
+def test_alignment_interprets_weather_timestamps_in_provider_timezone():
+    station = {
+        "station_id": "station-local",
+        "observation_time": "2026-12-28T10:10:00+05:30",
+    }
+    weather = {
+        "timezone": "Asia/Kolkata",
+        "location": {"grid_latitude": 28.6, "grid_longitude": 77.2},
+        "records": [{"time": "2026-12-28T10:00", "temperature_2m": 19}],
+    }
+
+    result = align_station_weather([station], weather)
+
+    assert result["matched_count"] == 1
+    assert result["records"][0]["weather_match"]["time_difference_minutes"] == 10
+
+
 def test_alignment_leaves_missing_or_distant_times_unmatched():
     station = {
         "station_id": "station-2",

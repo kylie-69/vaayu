@@ -37,7 +37,7 @@ jobs:
       - name: Collect aligned pollution-weather snapshot
         working-directory: backend
         run: |
-          python scripts/collect_aligned_dataset.py --city "Delhi NCR" --output ../data/history/pollution_weather_history.csv
+          python scripts/collect_aligned_dataset.py --city "Delhi NCR" --output ../../data/history/pollution_weather_history.csv
 
       - name: Persist dataset
         run: |

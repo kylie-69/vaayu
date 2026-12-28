@@ -30,6 +30,14 @@ This note records candidate providers and current integration status. Provider c
 
 ## 2. Meteorology
 
+### Open-Meteo Forecast API — current prototype integration
+
+- API documentation: https://open-meteo.com/en/docs
+- **Access:** public forecast endpoint; no API key required for the free endpoint.
+- **Current VAAYU use:** the FastAPI weather endpoint requests 72 hourly forecast values for a coordinate, defaulting to central Delhi.
+- **Variables:** 2 m temperature, relative humidity, dew point, 10 m wind speed/direction, surface pressure, precipitation, cloud cover, boundary-layer height, and shortwave radiation.
+- **Important limitation:** these are numerical weather-model fields, not station observations. The returned model grid-cell coordinates and units are preserved. Boundary-layer height is not the same thing as measured inversion strength. Review Open-Meteo attribution and usage terms before deployment.
+
 ### Copernicus ERA5 — historical weather and atmospheric context
 
 - Single-level guide: https://confluence.ecmwf.int/pages/viewpage.action?pageId=638829720

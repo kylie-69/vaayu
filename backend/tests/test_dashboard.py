@@ -43,7 +43,7 @@ def test_historical_aqi_endpoint_aggregates_daily_station_values(tmp_path, monke
         ])
     monkeypatch.setattr(main, "HISTORY_FILE", archive)
     result = main.historical_air_quality(days=7)
-    assert result["status"] == "available"
+    assert result["status"] == "available", result
     assert result["record_count"] == 3
     assert len(result["series"]) == 2
     assert result["series"][0]["mean_aqi"] == 150

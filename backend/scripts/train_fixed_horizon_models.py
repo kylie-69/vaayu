@@ -108,6 +108,38 @@ def train_horizon(samples, horizon, minimum_training_samples=20):
     )
     actual = [sample["actual_aqi"] for sample in test]
     predictions = model.predict([sample["features"] for sample in test]).tolist()
+    from sklearn.inspection import permutation_importance
+    importance = permutation_importance(
+        model,
+        [sample["features"] for sample in test],
+        [sample["actual_aqi"] for sample in test],
+        scoring="neg_mean_absolute_error",
+        n_repeats=5,
+        random_state=42,
+        n_jobs=-1,
+    )
+    feature_importance = sorted(
+        [
+            {
+                "feature": name,
+                "mae_increase": round(float(value), 4),
+                "std": round(float(deviation), 4),
+            }
+            for name, value, deviation in zip(FEATURES, importance.importances_mean, importance.importances_std)
+        ],
+        key=lambda item: item["mae_increase"],
+        reverse=True,
+    )
+    station_errors = defaultdict(list)
+    for sample, prediction in zip(test, predictions):
+        station_errors[sample["station_id"]].append((sample["actual_aqi"], prediction))
+    station_metrics = {
+        station: metric_values(
+            [pair[0] for pair in pairs],
+            [pair[1] for pair in pairs],
+        )
+        for station, pairs in sorted(station_errors.items())
+    }
     report.update({
         "status": "evaluated",
         "reason": None,
@@ -121,6 +153,9 @@ def train_horizon(samples, horizon, minimum_training_samples=20):
             "random_forest": metric_values(actual, predictions),
             "persistence": metric_values(actual, [sample["persistence_prediction"] for sample in test]),
         },
+        "permutation_feature_importance": feature_importance,
+        "station_test_metrics": station_metrics,
+        "explainability_note": "Permutation importance measures how much test MAE worsens when one feature is shuffled. It is predictive association, not causation; correlated features can share or mask importance.",
         "limitations": [
             "Only forecast-vintage weather fields and AQI available at forecast issuance are used as inputs.",
             "Targets are observed station AQI values matched to forecast valid times within the dataset-builder tolerance.",
@@ -166,6 +201,20 @@ def render_markdown(report, source):
         ])
         for name, values in item["metrics"].items():
             lines.append(f"| {name} | {values['count']} | {values['mae']} | {values['rmse']} |")
+        lines.extend([
+            "",
+            "### Permutation feature importance",
+            "",
+            "Positive MAE increase means shuffling that feature worsened test predictions. This is not causal evidence.",
+            "",
+            "| Feature | MAE increase | Variation |",
+            "|---|---:|---:|",
+        ])
+        for item in item["permutation_feature_importance"][:10]:
+            lines.append(f"| {item['feature']} | {item['mae_increase']} | {item['std']} |")
+        lines.extend(["", "### Test error by station", "", "| Station ID | Samples | MAE | RMSE |", "|---|---:|---:|---:|"])
+        for station, values in item["station_test_metrics"].items():
+            lines.append(f"| {station} | {values['count']} | {values['mae']} | {values['rmse']} |")
         lines.extend(["", "### Limitations", ""])
         lines.extend(f"- {value}" for value in item["limitations"])
         lines.append("")

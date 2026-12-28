@@ -97,6 +97,23 @@ Outputs:
 - `data/reports/weather_model_evaluation.json`
 - `data/reports/weather_model_evaluation.md`
 
+## Train fixed-horizon AQI models
+
+After building the fixed-horizon dataset, run:
+
+```bash
+python scripts/train_fixed_horizon_models.py
+```
+
+This trains independent Random Forest regressors for +1h and +3h AQI. Each horizon is evaluated separately against a persistence baseline (future AQI predicted as the origin AQI). Numeric missing values are imputed using a median imputer fitted only on the training split. The split is chronological, and training pairs whose target timestamps cross into the test period are excluded. Each horizon is skipped independently until it has at least 20 training samples and a non-empty test set.
+
+Outputs:
+
+- `data/reports/fixed_horizon_model_evaluation.json`
+- `data/reports/fixed_horizon_model_evaluation.md`
+
+The scheduled collection workflow rebuilds the labelled dataset, runs both horizon experiments, and commits the reports. A skipped model is an expected safe outcome when the archive does not yet contain enough matched future observations; do not interpret skipped or tiny-sample metrics as forecast performance.
+
 ## Dataset interpretation
 
 Each row preserves retrieval time, source labels, station coordinates, the air-quality observation time, AQI and pollutant payload, weather match status, matched weather time, time difference, weather-grid coordinates, distance to the grid, and the weather-variable payload.

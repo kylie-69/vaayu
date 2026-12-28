@@ -17,7 +17,7 @@ Air pollution is not driven by emissions alone. Wind speed and direction, temper
 
 VAAYU aims to bring air-quality observations and meteorological context together to support a more informative **72-hour air-quality outlook** for Delhi NCR.
 
-The project is in early development. A keyless public air-quality snapshot integration and CSV downloader are implemented. Weather ingestion, trained forecasting models, and a production dashboard are not implemented yet.
+The project is in early development. A keyless public air-quality snapshot integration, append-only CSV history collector, and initial unit tests are implemented. Weather ingestion, trained forecasting models, and a production dashboard are not implemented yet.
 
 ## What VAAYU is designed to study
 
@@ -57,7 +57,7 @@ This is the intended workflow, not a claim that every component is already imple
 | Machine learning | scikit-learn (initial evaluation) |
 | Data visualisation | To be selected |
 | Frontend | To be selected after API and data contracts are defined |
-| Storage | To be selected based on source volume and retention needs |
+| Storage | CSV snapshots initially; database to be selected |
 
 We will compare machine-learning models with simple baselines before selecting a forecasting approach. A full physics-based coupled atmospheric chemistry model such as WRF-Chem is outside the scope of the initial API skeleton; VAAYU will not claim that level of simulation unless it is actually implemented and validated.
 
@@ -86,6 +86,9 @@ vaayu/
 │   │       └── normalizer.py
 │   ├── scripts/
 │   │   └── fetch_air_quality.py
+│   ├── tests/
+│   │   ├── test_oaq_client.py
+│   │   └── test_normalizer.py
 │   └── requirements.txt
 ├── data/
 │   └── README.md
@@ -145,25 +148,36 @@ vaayu/
    - Delhi NCR air-quality snapshot: http://127.0.0.1:8000/api/v1/air-quality/live
    - API documentation: http://127.0.0.1:8000/docs
 
-### Save a CSV snapshot
+### Collect air-quality history
 
-From the `backend/` directory, with the virtual environment active:
+From the `backend/` directory:
 
 ```bash
 python scripts/fetch_air_quality.py --city "Delhi NCR"
 ```
 
-The script saves `data/raw/air_quality.csv` in the repository. Raw snapshots are excluded from Git.
+The collector appends new station observations to `data/raw/air_quality_history.csv` and skips records already present for the same station, source snapshot, and observation timestamp. Use `--overwrite` only when you intentionally want to replace the local file.
+
+Run the command periodically (the upstream mirror refreshes hourly) to build a time series. This does not recover observations from before collection began.
+
+### Run tests
+
+From the `backend/` directory:
+
+```bash
+pytest -q
+```
 
 ## Current implementation
 
 - FastAPI application with root, health-check, and live air-quality endpoints.
 - Keyless OAQ public snapshot client for station-level readings.
-- Station and pollutant snapshot normalization.
-- Command-line CSV snapshot downloader.
+- Delhi NCR / city filtering with isolated unit tests.
+- Station and pollutant snapshot normalization with unit tests.
+- Append-only CSV history collector with duplicate-record protection.
 - Documented system architecture, data-handling conventions, and candidate providers.
 
-Weather ingestion, automated scheduling, historical database storage, trained forecasting models, and the frontend are not available yet. The OAQ mirror is unofficial and refreshed hourly; verify source timestamps and cross-check important analysis against original providers.
+Automated scheduling, weather ingestion, historical database storage, trained forecasting models, and the frontend are not available yet. The OAQ mirror is unofficial and refreshed hourly; verify source timestamps and cross-check important analysis against original providers.
 
 ## Engineering principles
 

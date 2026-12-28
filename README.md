@@ -186,7 +186,7 @@ pytest -q
 - Timestamp-aligned hourly weather records with source units and requested/grid coordinates preserved.
 - Append-only CSV history collector with duplicate-record protection.
 - Documented system architecture, data-handling conventions, and candidate providers.
-- Responsive environmental dashboard served at `/dashboard`, with live AQI station summaries, hourly weather context, schematic station plotting, pollutant-wise station comparisons, AQI category distribution, station search, and optional fixed-horizon evaluation/explainability panels.
+- Responsive environmental dashboard served at `/dashboard`, with live AQI station summaries, hourly weather context, schematic station plotting, pollutant-wise station comparisons, AQI category distribution, station search, historical daily AQI trends (when archived data is available), and optional fixed-horizon evaluation/explainability panels.
 - Fixed-horizon +1h and +3h Random Forest evaluation pipeline with chronological test splits, persistence comparison, permutation importance, and station-level error summaries. Model reports are displayed only when a committed evaluation report exists; scores are not presented as live forecasts. The OAQ mirror is unofficial and refreshed hourly; verify source timestamps and cross-check important analysis against original providers.
 
 ## Engineering principles

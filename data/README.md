@@ -1,14 +1,47 @@
 # Data
 
-This directory documents the project's data layout. No real-world dataset is bundled yet.
+This directory documents VAAYU's data layout. Live data is collected at runtime; no real-world dataset is bundled in the repository.
 
-## Planned layout
+## Layout
 
-- `raw/`: immutable source downloads (not committed).
-- `processed/`: cleaned and aligned datasets (not committed).
+- `raw/`: append-only CSV snapshots collected from upstream providers (not committed).
+- `processed/`: cleaned and model-ready datasets (not committed).
 - `samples/`: small, clearly labelled fixtures suitable for tests and examples.
 
-## Data requirements
+## Collect an aligned snapshot
+
+From the repository root, install backend requirements and run:
+
+```bash
+cd backend
+python scripts/collect_aligned_dataset.py
+```
+
+The collector fetches the current OAQ air-quality snapshot and a 72-hour Open-Meteo forecast, aligns station observations to the nearest weather hour within a 30-minute tolerance, and appends records to `data/raw/pollution_weather_history.csv`.
+
+Useful options:
+
+```bash
+python scripts/collect_aligned_dataset.py --city "Delhi NCR"
+python scripts/collect_aligned_dataset.py --max-time-difference-minutes 60
+python scripts/collect_aligned_dataset.py --output ../../data/raw/custom_history.csv
+```
+
+The collector reports matched and unmatched stations separately. It does not fill missing weather values or silently accept matches outside the configured time tolerance. Re-running a collection avoids duplicate station/observation/weather-time/status keys.
+
+## Dataset interpretation
+
+Each row preserves retrieval time, source labels, station coordinates, the air-quality observation time, AQI and pollutant payload, weather match status, matched weather time, time difference, weather-grid coordinates, distance to the grid, and the weather-variable payload.
+
+**Important limitations:**
+
+- OAQ is a public mirror of upstream station data; its snapshot is not a continuous sensor stream.
+- Open-Meteo values are numerical weather-model fields, not station-local observations.
+- The current collector uses one requested central-Delhi weather grid for all stations. The distance is recorded so spatial limitations remain visible.
+- This collector captures the current station snapshot paired against forecast hours. It is not a historical backfill service; repeated scheduled runs are needed to build a time series.
+- Keep raw snapshots separate from processed/model-ready data and document any later filtering or imputation.
+
+## Data quality requirements
 
 For each observation, preserve:
 
@@ -16,6 +49,6 @@ For each observation, preserve:
 - station or grid location
 - observation timestamp and timezone
 - variable name, value, and unit
-- quality flags and missing-value handling
+- match status, time difference, and missing-value handling
 
 Never mix observed measurements, reanalysis/model outputs, synthetic examples, and VAAYU predictions without explicit labels.

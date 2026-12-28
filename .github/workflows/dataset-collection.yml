@@ -56,7 +56,7 @@ jobs:
 
       - name: Persist dataset, reports, and features
         run: |
-          git add -f data/history/pollution_weather_history.csv data/reports/dataset_quality.json data/reports/dataset_quality.md data/reports/baseline_evaluation.json data/reports/baseline_evaluation.md data/processed/pollution_weather_features.csv
+          git add -f data/history/pollution_weather_history.csv data/history/weather_forecast_history.csv data/reports/dataset_quality.json data/reports/dataset_quality.md data/reports/baseline_evaluation.json data/reports/baseline_evaluation.md data/processed/pollution_weather_features.csv
           if git diff --cached --quiet; then
             echo "No new observations or report changes to commit."
             exit 0

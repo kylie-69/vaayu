@@ -21,9 +21,11 @@ The SIH challenge describes two-way weather–chemistry feedback and asks for a 
 
 The initial prototype will not claim to reproduce WRF-Chem or a full coupled atmospheric model. Any proxy indicator must be named, documented, and validated against suitable reference data. A future WRF-Chem integration would require appropriate meteorological inputs, emissions, chemistry configuration, compute resources, and domain expertise.
 
-## Initial API
+## Current API
 
 - `GET /`: service identity
 - `GET /health`: process health
+- `GET /api/v1/air-quality/live`: station-level pollutant and AQI snapshot from the OAQ public mirror
+- `GET /api/v1/weather/forecast`: 72 hourly weather-model forecast records for a requested coordinate (Delhi NCR center by default)
 
-Forecast and observation endpoints will be added after the data schema and source selection are agreed.
+The weather endpoint preserves provider units, timezone, requested coordinates, and returned grid-cell coordinates. Boundary-layer height is exposed as a model field; it is not labelled as inversion strength. The next pipeline step is timestamp/location-aware pollutant-weather alignment, followed by baseline forecast evaluation.

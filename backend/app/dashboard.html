@@ -46,7 +46,74 @@ const categories=[["Good",v=>v<=50,"#78d6a4"],["Satisfactory",v=>v>50&&v<=100,"#
 function applyStationSearch(){const q=$("stationSearch").value.trim().toLowerCase();document.querySelectorAll("#stations .station").forEach(el=>{el.hidden=!el.textContent.toLowerCase().includes(q)})}
 function renderStations(records){$("stations").innerHTML="";if(!records.length){$("stations").innerHTML='<div class="empty">No station records returned.</div>';return}const sorted=[...records].sort((a,b)=>(Number(b.aqi)||-1)-(Number(a.aqi)||-1));sorted.forEach(s=>{const [label,cls]=band(s.aqi),el=document.createElement("div");el.className="station";const name=document.createElement("div");name.innerHTML='<div class="station-name"></div><div class="station-city"></div>';name.querySelector(".station-name").textContent=s.station_name||s.station_id||"Unnamed station";name.querySelector(".station-city").textContent=[s.city,s.observation_time?new Date(s.observation_time).toLocaleString():"time unavailable"].filter(Boolean).join(" · ");const a=document.createElement("div");a.innerHTML='<div class="aqi"></div>';a.querySelector(".aqi").textContent=Number.isFinite(Number(s.aqi))?Math.round(Number(s.aqi)):"—";const b=document.createElement("span");b.className="band "+cls;b.textContent=label;el.append(name,a,b);$("stations").append(el)});$("stationPill").textContent=records.length+" STATIONS"}
 function renderMap(records){const group=$("mapPoints");group.innerHTML="";const valid=records.filter(s=>Number.isFinite(Number(s.latitude))&&Number.isFinite(Number(s.longitude)));if(!valid.length)return;const lats=valid.map(s=>Number(s.latitude)),lons=valid.map(s=>Number(s.longitude)),minLat=Math.min(...lats),maxLat=Math.max(...lats),minLon=Math.min(...lons),maxLon=Math.max(...lons);valid.forEach(s=>{const x=35+(Number(s.longitude)-minLon)/(maxLon-minLon||1)*350,y=45+(maxLat-Number(s.latitude))/(maxLat-minLat||1)*245,[label,cls]=band(s.aqi),color=cls==="good"?"#78d6a4":cls==="moderate"?"#f5d77e":cls==="poor"?"#ffb36b":"#ff777d",g=document.createElementNS("http://www.w3.org/2000/svg","g"),circle=document.createElementNS("http://www.w3.org/2000/svg","circle"),title=document.createElementNS("http://www.w3.org/2000/svg","title");circle.setAttribute("cx",x);circle.setAttribute("cy",y);circle.setAttribute("r",5);circle.setAttribute("fill",color);circle.setAttribute("stroke","#08121c");circle.setAttribute("stroke-width",2);title.textContent=(s.station_name||s.station_id)+" · AQI "+s.aqi;g.append(circle,title);group.append(g)})}
-async function load(){ $("refresh").disabled=true;$("updated").textContent="Refreshing live sources…";try{const [a,w]=await Promise.all([fetch("/api/v1/alignment/live").then(r=>{if(!r.ok)throw Error("Air-quality alignment API returned "+r.status);return r.json()}),fetch("/api/v1/weather/forecast").then(r=>{if(!r.ok)throw Error("Weather API returned "+r.status);return r.json()})]);const records=a.records||[],matched=a.matched_count||0;liveRecords=records;const aqis=records.map(x=>Number(x.aqi)).filter(Number.isFinite),avg=aqis.length?aqis.reduce((x,y)=>x+y,0)/aqis.length:null;$("avgAqi").textContent=avg===null?"—":Math.round(avg);$("avgBand").textContent=avg===null?"No valid AQI values":band(avg)[0]+" · station mean";$("stationCount").textContent=records.length;$("coverage").textContent=records.length?Math.round(matched/records.length*100)+"%":"—";$("matched").textContent=matched+" matched · "+(a.unmatched_count||0)+" unmatched";const now=(w.records||[])[0]||{};$("wind").textContent=fmt(now.wind_speed_10m)+" m/s";$("windDir").textContent=Number.isFinite(Number(now.wind_direction_10m))?Math.round(now.wind_direction_10m)+"° direction":"Central Delhi model grid";$("temp").textContent=fmt(now.temperature_2m,0)+"°";$("weatherDesc").textContent="Current hourly model estimate";$("dew").textContent=fmt(now.dew_point_2m)+" °C";$("humidity").textContent=fmt(now.relative_humidity_2m,0)+"%";$("pressure").textContent=fmt(now.surface_pressure,0)+" hPa";$("rain").textContent=fmt(now.precipitation)+" mm";$("cloud").textContent=fmt(now.cloud_cover,0)+"%";$("pbl").textContent=Number.isFinite(Number(now.boundary_layer_height))?fmt(now.boundary_layer_height,0)+" m":"—";drawChart(w.records||[]);renderStations(records);renderMap(records);renderPollutantAnalysis();applyStationSearch();$("updated").textContent="Updated "+new Date().toLocaleTimeString()+" · "+(a.air_quality_snapshot_time||"source timestamp unavailable");}catch(e){$("updated").innerHTML='<span class="error">Connection issue: '+e.message.replace(/[<>]/g,"")+'</span>'}finally{$("refresh").disabled=false}}
+async function load(){
+  $("refresh").disabled=true;
+  $("updated").textContent="Refreshing independent data sources…";
+  const [airResult,weatherResult,alignmentResult]=await Promise.allSettled([
+    fetch("/api/v1/air-quality/live").then(r=>{if(!r.ok)throw Error("Air-quality API returned "+r.status);return r.json()}),
+    fetch("/api/v1/weather/forecast").then(r=>{if(!r.ok)throw Error("Weather API returned "+r.status);return r.json()}),
+    fetch("/api/v1/alignment/live").then(r=>{if(!r.ok)throw Error("Alignment API returned "+r.status);return r.json()})
+  ]);
+  let status=[];
+  if(airResult.status==="fulfilled"){
+    const a=airResult.value;
+    const records=a.records||[];
+    liveRecords=records;
+    const aqis=records.map(x=>Number(x.aqi)).filter(Number.isFinite);
+    const avg=aqis.length?aqis.reduce((x,y)=>x+y,0)/aqis.length:null;
+    $("avgAqi").textContent=avg===null?"—":Math.round(avg);
+    $("avgBand").textContent=avg===null?"No valid AQI values":band(avg)[0]+" · station mean";
+    $("stationCount").textContent=records.length;
+    renderStations(records);
+    renderMap(records);
+    renderPollutantAnalysis();
+    applyStationSearch();
+    status.push("AQI "+records.length+" stations");
+    $("stationPill").textContent=records.length+" STATIONS";
+  }else{
+    liveRecords=[];
+    $("avgAqi").textContent="—";
+    $("avgBand").textContent="AQI source unavailable";
+    $("stationCount").textContent="—";
+    $("stations").innerHTML='<div class="empty">Live station data is temporarily unavailable. Please retry; no readings are fabricated.</div>';
+    $("stationPill").textContent="SOURCE UNAVAILABLE";
+    $("mapPoints").innerHTML="";
+    renderPollutantAnalysis();
+    status.push("AQI unavailable");
+  }
+  if(weatherResult.status==="fulfilled"){
+    const w=weatherResult.value;
+    const now=(w.records||[])[0]||{};
+    $("wind").textContent=fmt(now.wind_speed_10m)+" m/s";
+    $("windDir").textContent=Number.isFinite(Number(now.wind_direction_10m))?Math.round(now.wind_direction_10m)+"° direction":"Central Delhi model grid";
+    $("temp").textContent=fmt(now.temperature_2m,0)+"°";
+    $("weatherDesc").textContent="Current hourly model estimate";
+    $("dew").textContent=fmt(now.dew_point_2m)+" °C";
+    $("humidity").textContent=fmt(now.relative_humidity_2m,0)+"%";
+    $("pressure").textContent=fmt(now.surface_pressure,0)+" hPa";
+    $("rain").textContent=fmt(now.precipitation)+" mm";
+    $("cloud").textContent=fmt(now.cloud_cover,0)+"%";
+    $("pbl").textContent=Number.isFinite(Number(now.boundary_layer_height))?fmt(now.boundary_layer_height,0)+" m":"—";
+    drawChart(w.records||[]);
+    status.push("Weather "+(w.records||[]).length+" hours");
+  }else{
+    ["wind","temp","dew","humidity","pressure","rain","cloud","pbl"].forEach(id=>$(id).textContent="—");
+    $("windDir").textContent="Weather source unavailable";
+    $("weatherDesc").textContent="Forecast temporarily unavailable";
+    drawChart([]);
+    status.push("Weather unavailable");
+  }
+  if(alignmentResult.status==="fulfilled"){
+    const a=alignmentResult.value;
+    $("coverage").textContent=(a.records||[]).length?Math.round((a.matched_count||0)/(a.records||[]).length*100)+"%":"—";
+    $("matched").textContent=(a.matched_count||0)+" matched · "+(a.unmatched_count||0)+" unmatched";
+  }else{
+    $("coverage").textContent="—";
+    $("matched").textContent="Timestamp alignment unavailable";
+  }
+  $("updated").textContent="Updated "+new Date().toLocaleTimeString()+" · "+status.join(" | ");
+  $("refresh").disabled=false;
+}
 async function loadEvaluation(){try{const r=await fetch("/api/v1/forecast/evaluation");if(!r.ok)throw Error("not available");const data=await r.json();const horizons=data.horizons||{};$("modelForecast").innerHTML="";$("importance").innerHTML="";let any=false;Object.entries(horizons).forEach(([key,item])=>{const box=document.createElement("div");box.className="forecast-box";const title=document.createElement("small");title.textContent="+"+(Number(key)/60)+" hour";const value=document.createElement("strong");const metrics=item.metrics?.random_forest;value.textContent=item.status==="evaluated"&&metrics?"MAE "+metrics.mae:"Not evaluated";const foot=document.createElement("span");foot.textContent=item.status==="evaluated"?"RMSE "+metrics.rmse+" · "+metrics.count+" test rows":item.reason||"Waiting for sufficient data";box.append(title,value,foot);$("modelForecast").append(box);if(item.status==="evaluated"){any=true;const head=document.createElement("h4");head.textContent="+"+(Number(key)/60)+" hour model";$("importance").append(head);const list=item.permutation_feature_importance||[];const max=Math.max(0,...list.map(x=>Math.max(0,x.mae_increase)));list.slice(0,7).forEach(x=>{const row=document.createElement("div");row.className="importance-row";const label=document.createElement("span");label.textContent=x.feature.replaceAll("_"," ");const bar=document.createElement("div");bar.className="bar";const fill=document.createElement("i");fill.style.width=(max>0?Math.max(0,x.mae_increase)/max*100:0)+"%";bar.append(fill);const val=document.createElement("b");val.textContent=fmt(x.mae_increase,2);row.append(label,bar,val);$("importance").append(row)})}});if(!any)$("importance").textContent="No horizon has enough held-out test data for explainability yet.";$("modelNotice").textContent="Evaluation report status: "+data.status+". Metrics are retrospective test-set scores, not live predictions."}catch{$("modelForecast").innerHTML='<div class="empty">No committed fixed-horizon evaluation report is available on this deployment yet.</div>';$("importance").textContent="Explainability appears after a model horizon has enough training and test samples."}}
 $("refresh").addEventListener("click",()=>{load();loadEvaluation()});$("pollutantSelect").addEventListener("change",renderPollutantAnalysis);$("historyDays").addEventListener("change",loadHistory);$("historyStation").addEventListener("change",loadHistory);$("stationSearch").addEventListener("input",applyStationSearch);load();loadEvaluation();loadHistory();window.addEventListener("resize",()=>{if($("historyChart"))loadHistory()});
 </script></body></html>

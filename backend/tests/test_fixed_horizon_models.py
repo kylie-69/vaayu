@@ -1,4 +1,4 @@
-from scripts.train_fixed_horizon_models import chronological_split, evaluate, prepare_samples
+from scripts.train_fixed_horizon_models import FEATURES, chronological_split, evaluate, prepare_samples
 
 def row(station, issued, target_time, horizon, origin=100, target=120):
     return {
@@ -48,3 +48,6 @@ def test_rejects_invalid_horizon_and_missing_targets():
         {**row("s1", "2026-12-01T10:00:00Z", "2026-12-01T11:00:00Z", 60), "target_aqi": ""},
     ])
     assert grouped == {}
+
+def test_model_features_exclude_target_observation_timing():
+    assert "target_time_difference_minutes" not in FEATURES

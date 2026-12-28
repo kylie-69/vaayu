@@ -112,6 +112,8 @@ Outputs:
 - `data/reports/fixed_horizon_model_evaluation.json`
 - `data/reports/fixed_horizon_model_evaluation.md`
 
+The evaluation report also includes **permutation feature importance** on the held-out test set and MAE/RMSE broken down by station. Permutation importance measures the increase in test MAE when a feature is shuffled; it describes predictive reliance, not causation. Correlated weather variables can share importance, and station-level metrics should be interpreted cautiously when a station has few test samples.
+
 The scheduled collection workflow rebuilds the labelled dataset, runs both horizon experiments, and commits the reports. A skipped model is an expected safe outcome when the archive does not yet contain enough matched future observations; do not interpret skipped or tiny-sample metrics as forecast performance.
 
 ## Dataset interpretation

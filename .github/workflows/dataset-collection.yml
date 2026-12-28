@@ -54,6 +54,11 @@ jobs:
         run: |
           python scripts/build_fixed_horizon_dataset.py --forecast-input ../../data/history/weather_forecast_history.csv --observation-input ../../data/history/pollution_weather_history.csv --output ../../data/processed/fixed_horizon_aqi_dataset.csv --tolerance-minutes 30
 
+      - name: Train and evaluate fixed-horizon AQI models
+        working-directory: backend
+        run: |
+          python scripts/train_fixed_horizon_models.py --input ../../data/processed/fixed_horizon_aqi_dataset.csv --json-output ../../data/reports/fixed_horizon_model_evaluation.json --markdown-output ../../data/reports/fixed_horizon_model_evaluation.md
+
       - name: Evaluate AQI baseline forecasts
         working-directory: backend
         run: |
@@ -61,7 +66,7 @@ jobs:
 
       - name: Persist dataset, reports, and features
         run: |
-          git add -f data/history/pollution_weather_history.csv data/history/weather_forecast_history.csv data/reports/dataset_quality.json data/reports/dataset_quality.md data/reports/baseline_evaluation.json data/reports/baseline_evaluation.md data/processed/pollution_weather_features.csv data/processed/fixed_horizon_aqi_dataset.csv
+          git add -f data/history/pollution_weather_history.csv data/history/weather_forecast_history.csv data/reports/dataset_quality.json data/reports/dataset_quality.md data/reports/baseline_evaluation.json data/reports/baseline_evaluation.md data/processed/pollution_weather_features.csv data/processed/fixed_horizon_aqi_dataset.csv data/reports/fixed_horizon_model_evaluation.json data/reports/fixed_horizon_model_evaluation.md
           if git diff --cached --quiet; then
             echo "No new observations or report changes to commit."
             exit 0

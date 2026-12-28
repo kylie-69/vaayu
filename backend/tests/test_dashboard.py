@@ -1,5 +1,8 @@
 from pathlib import Path
 
+import csv
+
+import app.main as main
 from app.main import dashboard, forecast_evaluation
 
 
@@ -23,3 +26,31 @@ def test_dashboard_contains_pollutant_comparison_and_station_search():
     assert 'id="stationSearch"' in content
     assert "renderPollutantAnalysis" in content
     assert "categoryBreakdown" in content
+
+
+
+def test_historical_aqi_endpoint_aggregates_daily_station_values(tmp_path, monkeypatch):
+    archive = tmp_path / "history.csv"
+    with archive.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=["station_id", "station_name", "observation_time", "aqi"])
+        writer.writeheader()
+        writer.writerows([
+            {"station_id": "s1", "station_name": "Station One", "observation_time": "2026-12-28T01:00:00Z", "aqi": "100"},
+            {"station_id": "s1", "station_name": "Station One", "observation_time": "2026-12-28T02:00:00Z", "aqi": "200"},
+            {"station_id": "s2", "station_name": "Station Two", "observation_time": "2026-12-28T02:00:00Z", "aqi": "300"},
+        ])
+    monkeypatch.setattr(main, "HISTORY_FILE", archive)
+    result = main.historical_air_quality(days=7)
+    assert result["status"] == "available"
+    assert result["record_count"] == 3
+    assert len(result["series"]) == 2
+    assert result["series"][0]["mean_aqi"] == 150
+    assert result["series"][0]["observation_count"] == 2
+
+
+def test_historical_aqi_endpoint_filters_station_and_handles_missing_archive(tmp_path, monkeypatch):
+    monkeypatch.setattr(main, "HISTORY_FILE", tmp_path / "missing.csv")
+    result = main.historical_air_quality(days=30, station_id="station-x")
+    assert result["status"] == "unavailable"
+    assert result["record_count"] == 0
+    assert result["series"] == []

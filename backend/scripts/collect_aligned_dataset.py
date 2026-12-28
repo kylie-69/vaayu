@@ -90,6 +90,77 @@ def append_unique_rows(output, rows):
     return len(new_rows)
 
 
+
+FORECAST_FIELDNAMES = [
+    "forecast_issued_at_utc", "weather_source", "city_filter",
+    "station_id", "station_name", "station_latitude", "station_longitude",
+    "origin_observation_time", "origin_aqi", "forecast_valid_time",
+    "forecast_lead_minutes", "weather_grid_latitude", "weather_grid_longitude",
+    "weather_values",
+]
+
+
+def build_forecast_rows(stations, weather, issued_at, city):
+    from app.services.alignment import parse_timestamp
+
+    location = weather.get("location") or {}
+    grid_lat = location.get("grid_latitude")
+    grid_lon = location.get("grid_longitude")
+    weather_timezone = weather.get("timezone") or "UTC"
+    rows = []
+    for station in stations:
+        origin_time = parse_timestamp(station.get("observation_time"))
+        if origin_time is None:
+            continue
+        for forecast in weather.get("records") or []:
+            valid_time = parse_timestamp(forecast.get("time"))
+            if valid_time is None or valid_time <= origin_time:
+                continue
+            rows.append({
+                "forecast_issued_at_utc": issued_at,
+                "weather_source": weather.get("source", "Open-Meteo Forecast API"),
+                "city_filter": city,
+                "station_id": station.get("station_id"),
+                "station_name": station.get("station_name"),
+                "station_latitude": station.get("latitude"),
+                "station_longitude": station.get("longitude"),
+                "origin_observation_time": station.get("observation_time"),
+                "origin_aqi": station.get("aqi"),
+                "forecast_valid_time": forecast.get("time"),
+                "forecast_lead_minutes": round((valid_time - origin_time).total_seconds() / 60, 2),
+                "weather_grid_latitude": grid_lat,
+                "weather_grid_longitude": grid_lon,
+                "weather_values": json.dumps(
+                    {key: value for key, value in forecast.items() if key != "time"},
+                    ensure_ascii=False, sort_keys=True,
+                ),
+            })
+    return rows
+
+
+def append_unique_forecast_rows(output, rows):
+    output.parent.mkdir(parents=True, exist_ok=True)
+    keys = set()
+    if output.exists() and output.stat().st_size:
+        with output.open("r", newline="", encoding="utf-8") as file:
+            for old in csv.DictReader(file):
+                keys.add((old.get("forecast_issued_at_utc"), old.get("station_id"), old.get("forecast_valid_time")))
+    new_rows = []
+    for row in rows:
+        key = (str(row.get("forecast_issued_at_utc") or ""), str(row.get("station_id") or ""), str(row.get("forecast_valid_time") or ""))
+        if key not in keys:
+            keys.add(key)
+            new_rows.append(row)
+    if new_rows:
+        write_header = not output.exists() or output.stat().st_size == 0
+        with output.open("a", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter(file, fieldnames=FORECAST_FIELDNAMES)
+            if write_header:
+                writer.writeheader()
+            writer.writerows(new_rows)
+    return len(new_rows)
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Collect a timestamp-aligned pollution-weather snapshot into CSV."
@@ -99,6 +170,7 @@ def main():
     parser.add_argument("--longitude", type=float, default=77.2090)
     parser.add_argument("--max-time-difference-minutes", type=int, default=30)
     parser.add_argument("--output", default="../../data/raw/pollution_weather_history.csv")
+    parser.add_argument("--forecast-output", default="../../data/history/weather_forecast_history.csv")
     args = parser.parse_args()
 
     try:
@@ -122,6 +194,14 @@ def main():
         output = Path(__file__).resolve().parent / output
 
     added = append_unique_rows(output, rows)
+    forecast_output = Path(args.forecast_output)
+    if not forecast_output.is_absolute():
+        forecast_output = Path(__file__).resolve().parent / forecast_output
+    forecast_rows = build_forecast_rows(stations, weather_payload, retrieved_at, args.city)
+    forecast_added = append_unique_forecast_rows(forecast_output, forecast_rows)
+    print(f"Forecast rows generated: {len(forecast_rows)}")
+    print(f"New forecast rows appended: {forecast_added}")
+    print(f"Forecast archive: {forecast_output}")
     print(f"Aligned stations: {alignment['station_count']}")
     print(f"Weather matched: {alignment['matched_count']}")
     print(f"Weather unmatched: {alignment['unmatched_count']}")

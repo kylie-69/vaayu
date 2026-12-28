@@ -33,6 +33,14 @@ python scripts/collect_aligned_dataset.py --output ../../data/raw/custom_history
 
 The collector reports matched and unmatched stations separately. It does not fill missing weather values or silently accept matches outside the configured time tolerance. Re-running a collection avoids duplicate station/observation/weather-time/status keys.
 
+## Archive forecast vintages for fixed-horizon modelling
+
+Each scheduled collection now also writes `data/history/weather_forecast_history.csv`. For every station snapshot, it stores the AQI available at forecast issuance, the forecast issuance timestamp, each future weather valid time, lead minutes, station/grid coordinates, and the weather-model values issued for that valid time.
+
+Keeping the **forecast issue time** separate from the **weather valid time** is essential: it lets later experiments use only weather forecasts that were available at the prediction origin, rather than accidentally substituting observed or revised weather for the future. The archive is append-only and deduplicates by forecast issue time, station, and valid time.
+
+The archive is the input foundation for fixed-horizon labels. A future AQI observation must be joined to the forecast valid time within an explicit tolerance, and only after that observation becomes available. The current next-observation model is not silently relabelled as a fixed-horizon forecast.
+
 ## Run data-quality checks and EDA
 
 From the `backend/` directory:

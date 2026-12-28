@@ -4,7 +4,7 @@ import httpx
 
 LEADERBOARD_URL = "https://oaq.pages.dev/index.json"
 
-# National Capital Region cities/districts represented in the station feed.
+# NCR cities/districts represented in the public station feed.
 NCR_CITIES = {
     "delhi", "new delhi", "gurugram", "gurgaon", "faridabad",
     "ghaziabad", "noida", "greater noida", "gautam buddha nagar",
@@ -16,6 +16,20 @@ NCR_CITIES = {
 
 class DataSourceError(RuntimeError):
     """Raised when the public air-quality feed cannot be queried."""
+
+
+def filter_stations(stations: list[dict[str, Any]], city: str = "Delhi NCR") -> list[dict[str, Any]]:
+    target = city.strip().lower()
+    if target in {"delhi ncr", "ncr"}:
+        return [
+            station for station in stations
+            if str(station.get("city") or "").strip().lower() in NCR_CITIES
+        ]
+
+    return [
+        station for station in stations
+        if target in str(station.get("city") or "").strip().lower()
+    ]
 
 
 def fetch_air_quality(city: str = "Delhi NCR") -> dict[str, Any]:
@@ -30,21 +44,15 @@ def fetch_air_quality(city: str = "Delhi NCR") -> dict[str, Any]:
     except (httpx.HTTPError, ValueError) as exc:
         raise DataSourceError(f"Could not retrieve the OAQ air-quality snapshot: {exc}") from exc
 
+    if not isinstance(payload, dict):
+        raise DataSourceError("The OAQ response was not a JSON object.")
+
     stations = payload.get("stations")
     if not isinstance(stations, list):
         raise DataSourceError("The OAQ response did not contain a stations list.")
 
-    if city.strip().lower() in {"delhi ncr", "ncr"}:
-        filtered = [
-            station for station in stations
-            if str(station.get("city", "")).strip().lower() in NCR_CITIES
-        ]
-    else:
-        target = city.strip().lower()
-        filtered = [
-            station for station in stations
-            if target in str(station.get("city", "")).strip().lower()
-        ]
+    valid_stations = [station for station in stations if isinstance(station, dict)]
+    filtered = filter_stations(valid_stations, city)
 
     return {
         "source": "OAQ Data Broker mirror (CPCB / Airnet / Aurassure)",

@@ -1,4 +1,8 @@
+import json
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse
 
 from app.services.oaq_client import DataSourceError as AirQualityDataSourceError
 from app.services.oaq_client import fetch_air_quality
@@ -103,3 +107,26 @@ def live_pollution_weather_alignment(
     result["air_quality_snapshot_time"] = air_payload.get("generated_at")
     result["city_filter"] = city
     return result
+
+
+@app.get("/dashboard", include_in_schema=False)
+def dashboard():
+    dashboard_file = Path(__file__).resolve().parent / "dashboard.html"
+    return FileResponse(dashboard_file)
+
+
+@app.get("/api/v1/forecast/evaluation", tags=["Forecasting"])
+def forecast_evaluation():
+    report_file = Path(__file__).resolve().parents[2] / "data" / "reports" / "fixed_horizon_model_evaluation.json"
+    if not report_file.exists():
+        return {
+            "task": "fixed_horizon_AQI_forecasting",
+            "status": "unavailable",
+            "horizons": {},
+            "notice": "No committed model evaluation report is available in this deployment yet.",
+        }
+    try:
+        with report_file.open("r", encoding="utf-8") as file:
+            return json.load(file)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise HTTPException(status_code=500, detail="Could not read the forecast evaluation report.") from exc

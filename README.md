@@ -147,7 +147,8 @@ vaayu/
 
 5. Open the local endpoints:
 
-   - Dashboard: http://127.0.0.1:8000/dashboard\n   - Health check: http://127.0.0.1:8000/health
+   - Dashboard: http://127.0.0.1:8000/dashboard
+   - Health check: http://127.0.0.1:8000/health
    - 72-hour weather forecast: http://127.0.0.1:8000/api/v1/weather/forecast
    - Live pollution-weather alignment: http://127.0.0.1:8000/api/v1/alignment/live
    - Delhi NCR air-quality snapshot: http://127.0.0.1:8000/api/v1/air-quality/live
@@ -185,8 +186,8 @@ pytest -q
 - Timestamp-aligned hourly weather records with source units and requested/grid coordinates preserved.
 - Append-only CSV history collector with duplicate-record protection.
 - Documented system architecture, data-handling conventions, and candidate providers.
-
-- Responsive environmental dashboard served at `/dashboard`, with live AQI station summaries, hourly weather context, schematic station plotting, and optional fixed-horizon evaluation/explainability panels.\n- Fixed-horizon +1h and +3h Random Forest evaluation pipeline with chronological test splits, persistence comparison, permutation importance, and station-level error summaries. Model reports are displayed only when a committed evaluation report exists; scores are not presented as live forecasts. The OAQ mirror is unofficial and refreshed hourly; verify source timestamps and cross-check important analysis against original providers.
+- Responsive environmental dashboard served at `/dashboard`, with live AQI station summaries, hourly weather context, schematic station plotting, and optional fixed-horizon evaluation/explainability panels.
+- Fixed-horizon +1h and +3h Random Forest evaluation pipeline with chronological test splits, persistence comparison, permutation importance, and station-level error summaries. Model reports are displayed only when a committed evaluation report exists; scores are not presented as live forecasts. The OAQ mirror is unofficial and refreshed hourly; verify source timestamps and cross-check important analysis against original providers.
 
 ## Engineering principles
 

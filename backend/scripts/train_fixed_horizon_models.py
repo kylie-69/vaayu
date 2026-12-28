@@ -185,21 +185,21 @@ def render_markdown(report, source):
         f"**Overall status:** {report['status']}",
         "",
     ]
-    for key, item in report["horizons"].items():
+    for key, horizon_report in report["horizons"].items():
         lines.extend([
             f"## +{int(key) // 60} hour",
             "",
-            f"**Status:** {item['status']} | **Samples:** {item['sample_count']} (train: {item['train_count']}, test: {item['test_count']})",
+            f"**Status:** {horizon_report['status']} | **Samples:** {horizon_report['sample_count']} (train: {horizon_report['train_count']}, test: {horizon_report['test_count']})",
             "",
         ])
-        if item["status"] != "evaluated":
-            lines.extend([f"Training skipped: {item['reason']}", ""])
+        if horizon_report["status"] != "evaluated":
+            lines.extend([f"Training skipped: {horizon_report['reason']}", ""])
             continue
         lines.extend([
             "| Model | Samples | MAE | RMSE |",
             "|---|---:|---:|---:|",
         ])
-        for name, values in item["metrics"].items():
+        for name, values in horizon_report["metrics"].items():
             lines.append(f"| {name} | {values['count']} | {values['mae']} | {values['rmse']} |")
         lines.extend([
             "",
@@ -210,13 +210,13 @@ def render_markdown(report, source):
             "| Feature | MAE increase | Variation |",
             "|---|---:|---:|",
         ])
-        for item in item["permutation_feature_importance"][:10]:
-            lines.append(f"| {item['feature']} | {item['mae_increase']} | {item['std']} |")
+        for feature in horizon_report["permutation_feature_importance"][:10]:
+            lines.append(f"| {feature['feature']} | {feature['mae_increase']} | {feature['std']} |")
         lines.extend(["", "### Test error by station", "", "| Station ID | Samples | MAE | RMSE |", "|---|---:|---:|---:|"])
-        for station, values in item["station_test_metrics"].items():
+        for station, values in horizon_report["station_test_metrics"].items():
             lines.append(f"| {station} | {values['count']} | {values['mae']} | {values['rmse']} |")
         lines.extend(["", "### Limitations", ""])
-        lines.extend(f"- {value}" for value in item["limitations"])
+        lines.extend(f"- {value}" for value in horizon_report["limitations"])
         lines.append("")
     return "\n".join(lines)
 

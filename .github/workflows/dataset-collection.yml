@@ -47,7 +47,12 @@ jobs:
       - name: Build leakage-aware feature dataset
         working-directory: backend
         run: |
-          python scripts/build_features.py --input ../../data/history/pollution_weather_history.csv --output ../../data/processed/pollution_weather_features.csv
+          python scripts/build_features.py --input ../../data/history/pollution_weather_history.csv --output ../../data/processed/pollution_weather_features.csv data/processed/fixed_horizon_aqi_dataset.csv
+
+      - name: Build fixed-horizon AQI training dataset
+        working-directory: backend
+        run: |
+          python scripts/build_fixed_horizon_dataset.py --forecast-input ../../data/history/weather_forecast_history.csv --observation-input ../../data/history/pollution_weather_history.csv --output ../../data/processed/fixed_horizon_aqi_dataset.csv --tolerance-minutes 30
 
       - name: Evaluate AQI baseline forecasts
         working-directory: backend

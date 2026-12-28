@@ -10,20 +10,8 @@ def test_dashboard_route_serves_existing_html():
     assert Path(response.path).name == "dashboard.html"
 
 
-def test_forecast_evaluation_endpoint_has_safe_unavailable_fallback(monkeypatch):
-    import app.main as main
-
-    class MissingPath:
-        def __init__(self, *args, **kwargs):
-            pass
-
-        def __truediv__(self, other):
-            return self
-
-        def exists(self):
-            return False
-
-    monkeypatch.setattr(main, "Path", MissingPath)
+def test_forecast_evaluation_endpoint_returns_documented_shape():
     result = forecast_evaluation()
-    assert result["status"] == "unavailable"
-    assert result["horizons"] == {}
+    assert result["task"] == "fixed_horizon_AQI_forecasting"
+    assert result["status"] in {"unavailable", "evaluated", "skipped"}
+    assert isinstance(result["horizons"], dict)

@@ -69,6 +69,7 @@ Candidate providers and their intended roles are documented in **[Data Sources](
 |---|---|
 | OAQ public mirror (CPCB / Airnet / Aurassure) | Hourly station snapshots |
 | OpenAQ | Supplementary measurements and cross-checks |
+| Open-Meteo | 72-hour hourly weather-model forecast fields |
 | Copernicus ERA5 | Historical meteorology and atmospheric context |
 | NASA FIRMS | Regional active-fire detections |
 
@@ -83,12 +84,14 @@ vaayu/
 │   │   ├── main.py
 │   │   └── services/
 │   │       ├── oaq_client.py
-│   │       └── normalizer.py
+│   │       ├── normalizer.py
+│   │       └── weather_client.py
 │   ├── scripts/
 │   │   └── fetch_air_quality.py
 │   ├── tests/
 │   │   ├── test_oaq_client.py
-│   │   └── test_normalizer.py
+│   │   ├── test_normalizer.py
+│   │   └── test_weather_client.py
 │   └── requirements.txt
 ├── data/
 │   └── README.md
@@ -145,6 +148,7 @@ vaayu/
 5. Open the local endpoints:
 
    - Health check: http://127.0.0.1:8000/health
+   - 72-hour weather forecast: http://127.0.0.1:8000/api/v1/weather/forecast
    - Delhi NCR air-quality snapshot: http://127.0.0.1:8000/api/v1/air-quality/live
    - API documentation: http://127.0.0.1:8000/docs
 
@@ -170,10 +174,12 @@ pytest -q
 
 ## Current implementation
 
-- FastAPI application with root, health-check, and live air-quality endpoints.
+- FastAPI application with root, health-check, live air-quality, and 72-hour weather forecast endpoints.
 - Keyless OAQ public snapshot client for station-level readings.
 - Delhi NCR / city filtering with isolated unit tests.
 - Station and pollutant snapshot normalization with unit tests.
+- Open-Meteo hourly weather ingestion for temperature, humidity, dew point, wind, pressure, precipitation, cloud cover, boundary-layer height, and solar radiation.
+- Timestamp-aligned hourly weather records with source units and requested/grid coordinates preserved.
 - Append-only CSV history collector with duplicate-record protection.
 - Documented system architecture, data-handling conventions, and candidate providers.
 

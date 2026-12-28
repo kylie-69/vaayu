@@ -95,7 +95,7 @@ FORECAST_FIELDNAMES = [
     "forecast_issued_at_utc", "weather_source", "city_filter",
     "station_id", "station_name", "station_latitude", "station_longitude",
     "origin_observation_time", "origin_aqi", "forecast_valid_time",
-    "forecast_lead_minutes", "weather_grid_latitude", "weather_grid_longitude",
+    "forecast_lead_minutes", "forecast_timezone", "weather_grid_latitude", "weather_grid_longitude",
     "weather_values",
 ]
 
@@ -131,7 +131,8 @@ def build_forecast_rows(stations, weather, issued_at, city):
                 "station_longitude": station.get("longitude"),
                 "origin_observation_time": station.get("observation_time"),
                 "origin_aqi": station.get("aqi"),
-                "forecast_valid_time": forecast.get("time"),
+                "forecast_valid_time": valid_time.isoformat(),
+                "forecast_timezone": "UTC",
                 "forecast_lead_minutes": round((valid_time - origin_time).total_seconds() / 60, 2),
                 "weather_grid_latitude": grid_lat,
                 "weather_grid_longitude": grid_lon,

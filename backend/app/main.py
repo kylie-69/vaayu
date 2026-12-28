@@ -1,4 +1,7 @@
+import csv
 import json
+from collections import defaultdict
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
@@ -10,6 +13,8 @@ from app.services.normalizer import normalize_stations
 from app.services.alignment import align_station_weather
 from app.services.weather_client import DataSourceError as WeatherDataSourceError
 from app.services.weather_client import fetch_weather_forecast
+
+HISTORY_FILE = Path(__file__).resolve().parents[2] / "data" / "history" / "pollution_weather_history.csv"
 
 app = FastAPI(
     title="VAAYU API",
@@ -130,3 +135,75 @@ def forecast_evaluation():
             return json.load(file)
     except (OSError, json.JSONDecodeError) as exc:
         raise HTTPException(status_code=500, detail="Could not read the forecast evaluation report.") from exc
+
+
+@app.get("/api/v1/history/air-quality", tags=["Historical Analytics"])
+def historical_air_quality(
+    days: int = Query(default=7, ge=1, le=90),
+    station_id: str | None = Query(default=None, min_length=1, max_length=160),
+):
+    """Return daily descriptive AQI averages from the committed observation archive."""
+    if not HISTORY_FILE.exists():
+        return {
+            "status": "unavailable",
+            "days": days,
+            "station_id": station_id,
+            "stations": [],
+            "series": [],
+            "record_count": 0,
+            "notice": "No collected history is available in this deployment yet. The collector must accumulate real observations first.",
+        }
+    cutoff = datetime.now(timezone.utc).date().toordinal() - (days - 1)
+    grouped = defaultdict(list)
+    station_names = {}
+    record_count = 0
+    try:
+        with HISTORY_FILE.open("r", newline="", encoding="utf-8") as file:
+            for row in csv.DictReader(file):
+                raw_time = (row.get("observation_time") or "").strip()
+                try:
+                    observed = datetime.fromisoformat(raw_time.replace("Z", "+00:00"))
+                    if observed.tzinfo is None:
+                        observed = observed.replace(tzinfo=timezone.utc)
+                    observed_day = observed.astimezone(timezone.utc).date()
+                except ValueError:
+                    continue
+                if observed_day.toordinal() < cutoff:
+                    continue
+                current_station = (row.get("station_id") or "").strip()
+                if not current_station or (station_id and current_station != station_id):
+                    continue
+                try:
+                    aqi = float(row.get("aqi"))
+                except (TypeError, ValueError):
+                    continue
+                if not (aqi >= 0 and aqi < float("inf")):
+                    continue
+                key = (current_station, observed_day.isoformat())
+                grouped[key].append(aqi)
+                station_names[current_station] = row.get("station_name") or current_station
+                record_count += 1
+    except OSError as exc:
+        raise HTTPException(status_code=500, detail="Could not read the historical observation archive.") from exc
+
+    series = []
+    for (current_station, observed_day), values in sorted(grouped.items(), key=lambda item: (item[0][1], item[0][0])):
+        series.append({
+            "station_id": current_station,
+            "station_name": station_names[current_station],
+            "date": observed_day,
+            "mean_aqi": round(sum(values) / len(values), 2),
+            "min_aqi": round(min(values), 2),
+            "max_aqi": round(max(values), 2),
+            "observation_count": len(values),
+        })
+    return {
+        "status": "available" if series else "empty",
+        "days": days,
+        "station_id": station_id,
+        "stations": [{"station_id": key, "station_name": value} for key, value in sorted(station_names.items())],
+        "series": series,
+        "record_count": record_count,
+        "notice": "Daily arithmetic means are descriptive summaries of archived station observations. Missing days are not interpolated; station feeds and reporting cadence may vary.",
+        "source": "Committed VAAYU aligned pollution-weather observation archive",
+    }

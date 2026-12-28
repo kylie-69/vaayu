@@ -36,7 +36,7 @@ def test_chronological_split_never_trains_on_test_timestamps():
     ]
     train, test = chronological_split(prepare_samples(rows))
     assert train and test
-    assert max(item["origin_time"] for item in train) < min(item["origin_time"] for item in test)
+    assert max(item["target_time"] for item in train) < min(item["origin_time"] for item in test)
 
 
 def test_training_skips_when_history_is_too_small():

@@ -9,7 +9,7 @@ from statistics import mean
 
 FEATURES = [
     "origin_aqi", "origin_observation_age_minutes", "forecast_lead_minutes",
-    "target_time_difference_minutes", "weather_grid_latitude", "weather_grid_longitude",
+    "weather_grid_latitude", "weather_grid_longitude",
     "forecast_temperature_2m", "forecast_relative_humidity_2m", "forecast_dew_point_2m",
     "forecast_wind_speed_10m", "forecast_wind_direction_10m", "forecast_surface_pressure",
     "forecast_precipitation", "forecast_cloud_cover", "forecast_boundary_layer_height",

@@ -17,7 +17,7 @@ Air pollution is not driven by emissions alone. Wind speed and direction, temper
 
 VAAYU aims to bring air-quality observations and meteorological context together to support a more informative **72-hour air-quality outlook** for Delhi NCR.
 
-The project is under active development. It includes a keyless public air-quality snapshot integration, Open-Meteo 72-hour weather forecast endpoint, timestamp alignment, append-only observation and forecast-vintage archives, dataset quality analysis, leakage-aware feature engineering, baseline evaluation, and separate fixed-horizon +1h/+3h AQI model experiments. A FastAPI dashboard is available at `/dashboard`, with live station observations, weather context, station plotting, and committed model-evaluation/explainability reports when available. The hourly GitHub Actions collection workflow is configured; scheduled data collection and model quality still require ongoing verification.
+The project is under active development. It includes a keyless public air-quality snapshot integration, Open-Meteo 72-hour weather forecast endpoint, timestamp alignment, append-only observation and forecast-vintage archives, dataset quality analysis, leakage-aware feature engineering, baseline evaluation, and separate fixed-horizon +1h/+3h AQI model experiments. A FastAPI dashboard is available at `/dashboard`, with live station observations, weather context, station plotting, pollutant comparisons, AQI category distribution, station search, and committed model-evaluation/explainability reports when available. The hourly GitHub Actions collection workflow is configured; scheduled data collection and model quality still require ongoing verification.
 
 ## What VAAYU is designed to study
 
@@ -186,7 +186,7 @@ pytest -q
 - Timestamp-aligned hourly weather records with source units and requested/grid coordinates preserved.
 - Append-only CSV history collector with duplicate-record protection.
 - Documented system architecture, data-handling conventions, and candidate providers.
-- Responsive environmental dashboard served at `/dashboard`, with live AQI station summaries, hourly weather context, schematic station plotting, and optional fixed-horizon evaluation/explainability panels.
+- Responsive environmental dashboard served at `/dashboard`, with live AQI station summaries, hourly weather context, schematic station plotting, pollutant-wise station comparisons, AQI category distribution, station search, and optional fixed-horizon evaluation/explainability panels.
 - Fixed-horizon +1h and +3h Random Forest evaluation pipeline with chronological test splits, persistence comparison, permutation importance, and station-level error summaries. Model reports are displayed only when a committed evaluation report exists; scores are not presented as live forecasts. The OAQ mirror is unofficial and refreshed hourly; verify source timestamps and cross-check important analysis against original providers.
 
 ## Engineering principles

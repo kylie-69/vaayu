@@ -39,14 +39,19 @@ jobs:
         run: |
           python scripts/collect_aligned_dataset.py --city "Delhi NCR" --output ../../data/history/pollution_weather_history.csv
 
-      - name: Persist dataset
+      - name: Generate dataset quality and EDA reports
+        working-directory: backend
         run: |
-          git add -f data/history/pollution_weather_history.csv
+          python scripts/analyze_dataset.py --input ../../data/history/pollution_weather_history.csv --json-output ../../data/reports/dataset_quality.json --markdown-output ../../data/reports/dataset_quality.md
+
+      - name: Persist dataset and reports
+        run: |
+          git add -f data/history/pollution_weather_history.csv data/reports/dataset_quality.json data/reports/dataset_quality.md
           if git diff --cached --quiet; then
-            echo "No new observations to commit."
+            echo "No new observations or report changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update hourly pollution-weather dataset"
+          git commit -m "Update pollution-weather dataset and quality report"
           git push origin HEAD:main

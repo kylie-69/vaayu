@@ -1,6 +1,9 @@
+import logging
 from typing import Any
 
 import httpx
+
+logger = logging.getLogger(__name__)
 
 LEADERBOARD_URL = "https://oaq.pages.dev/index.json"
 
@@ -42,7 +45,12 @@ def fetch_air_quality(city: str = "Delhi NCR") -> dict[str, Any]:
             response.raise_for_status()
             payload = response.json()
     except (httpx.HTTPError, ValueError) as exc:
-        raise DataSourceError(f"Could not retrieve the OAQ air-quality snapshot: {exc}") from exc
+        logger.exception("OAQ snapshot request failed (%s)", type(exc).__name__)
+        if isinstance(exc, httpx.HTTPStatusError):
+            detail = f"HTTP {exc.response.status_code}"
+        else:
+            detail = f"{type(exc).__name__}: {exc}"
+        raise DataSourceError(f"Could not retrieve the OAQ air-quality snapshot ({detail}).") from exc
 
     if not isinstance(payload, dict):
         raise DataSourceError("The OAQ response was not a JSON object.")

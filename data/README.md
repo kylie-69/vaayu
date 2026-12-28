@@ -6,7 +6,7 @@ This directory documents VAAYU's data layout. Live data is collected at runtime;
 
 - `raw/`: append-only provider snapshots (not committed).
 - `history/`: scheduled aligned pollution-weather history.
-- `processed/`: cleaned and model-ready datasets (not committed).
+- `processed/`: generated feature dataset for downstream model experiments.
 - `reports/`: generated dataset-quality and descriptive EDA reports.
 - `samples/`: small, clearly labelled fixtures suitable for tests and examples.
 
@@ -47,6 +47,16 @@ The analyzer reads `data/history/pollution_weather_history.csv` by default and w
 - `data/reports/dataset_quality.md`: human-readable quality and EDA report.
 
 Override paths with `--input`, `--json-output`, and `--markdown-output`. The report covers missing values, duplicate observation keys, timestamp validity, station counts, weather-match coverage, and descriptive AQI, pollutant, and weather summaries. It does not impute missing values or infer causal relationships.
+
+## Build model features
+
+Run from `backend/`:
+
+```bash
+python scripts/build_features.py
+```
+
+The script reads the aligned history and writes `data/processed/pollution_weather_features.csv`. Features include cyclical hour and weekday encodings, station-specific previous-observation AQI lags and rolling means, PM2.5/PM10 values, weather variables, wind-vector components, and a weather-match indicator. Lag and rolling features use only earlier rows within each station, avoiding future-row leakage. The source observation and weather fields are retained for traceability.
 
 ## Dataset interpretation
 

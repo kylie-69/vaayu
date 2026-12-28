@@ -42,7 +42,7 @@ def engineer_rows(rows):
     output = []
     for station_id in sorted(groups):
         station_rows = groups[station_id]
-        station_rows.sort(key=lambda row: parse_time(row.get("observation_time")) or datetime.min.replace(tzinfo=None))
+        station_rows.sort(key=lambda row: parse_time(row.get("observation_time")) or datetime.min.replace(tzinfo=timezone.utc))
         history = []
         for row in station_rows:
             timestamp = parse_time(row.get("observation_time"))

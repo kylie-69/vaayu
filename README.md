@@ -17,7 +17,7 @@ Air pollution is not driven by emissions alone. Wind speed and direction, temper
 
 VAAYU aims to bring air-quality observations and meteorological context together to support a more informative **72-hour air-quality outlook** for Delhi NCR.
 
-The project is in early development. A keyless public air-quality snapshot integration, append-only pollution-weather history collector, Open-Meteo 72-hour weather forecast endpoint, timestamp alignment, dataset-quality/EDA analyzer, and leakage-aware feature engineering pipeline are implemented. An hourly GitHub Actions workflow is configured to collect data and refresh quality reports; its first successful scheduled run is still to be verified. Forecast modelling and a production dashboard are not implemented yet.
+The project is under active development. It includes a keyless public air-quality snapshot integration, Open-Meteo 72-hour weather forecast endpoint, timestamp alignment, append-only observation and forecast-vintage archives, dataset quality analysis, leakage-aware feature engineering, baseline evaluation, and separate fixed-horizon +1h/+3h AQI model experiments. A FastAPI dashboard is available at `/dashboard`, with live station observations, weather context, station plotting, and committed model-evaluation/explainability reports when available. The hourly GitHub Actions collection workflow is configured; scheduled data collection and model quality still require ongoing verification.
 
 ## What VAAYU is designed to study
 
@@ -55,8 +55,8 @@ This is the intended workflow, not a claim that every component is already imple
 | Backend API | Python, FastAPI |
 | Data analysis | Pandas, NumPy |
 | Machine learning | scikit-learn (initial evaluation) |
-| Data visualisation | To be selected |
-| Frontend | To be selected after API and data contracts are defined |
+| Data visualisation | Responsive HTML/CSS/JavaScript dashboard |
+| Frontend | FastAPI-served dashboard (HTML, CSS, JavaScript) |
 | Storage | CSV snapshots initially; database to be selected |
 
 We will compare machine-learning models with simple baselines before selecting a forecasting approach. A full physics-based coupled atmospheric chemistry model such as WRF-Chem is outside the scope of the initial API skeleton; VAAYU will not claim that level of simulation unless it is actually implemented and validated.
@@ -147,7 +147,7 @@ vaayu/
 
 5. Open the local endpoints:
 
-   - Health check: http://127.0.0.1:8000/health
+   - Dashboard: http://127.0.0.1:8000/dashboard\n   - Health check: http://127.0.0.1:8000/health
    - 72-hour weather forecast: http://127.0.0.1:8000/api/v1/weather/forecast
    - Live pollution-weather alignment: http://127.0.0.1:8000/api/v1/alignment/live
    - Delhi NCR air-quality snapshot: http://127.0.0.1:8000/api/v1/air-quality/live
@@ -186,7 +186,7 @@ pytest -q
 - Append-only CSV history collector with duplicate-record protection.
 - Documented system architecture, data-handling conventions, and candidate providers.
 
-Historical weather storage, trained forecasting models, trained forecasting models, forecast evaluation, and the frontend are not available yet. The OAQ mirror is unofficial and refreshed hourly; verify source timestamps and cross-check important analysis against original providers.
+- Responsive environmental dashboard served at `/dashboard`, with live AQI station summaries, hourly weather context, schematic station plotting, and optional fixed-horizon evaluation/explainability panels.\n- Fixed-horizon +1h and +3h Random Forest evaluation pipeline with chronological test splits, persistence comparison, permutation importance, and station-level error summaries. Model reports are displayed only when a committed evaluation report exists; scores are not presented as live forecasts. The OAQ mirror is unofficial and refreshed hourly; verify source timestamps and cross-check important analysis against original providers.
 
 ## Engineering principles
 

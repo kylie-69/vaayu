@@ -58,6 +58,18 @@ python scripts/build_features.py
 
 The script reads the aligned history and writes `data/processed/pollution_weather_features.csv`. Features include cyclical hour and weekday encodings, station-specific previous-observation AQI lags and rolling means, PM2.5/PM10 values, weather variables, wind-vector components, and a weather-match indicator. Lag and rolling features use only earlier rows within each station, avoiding future-row leakage. The source observation and weather fields are retained for traceability.
 
+## Evaluate baseline AQI forecasts
+
+From the `backend/` directory:
+
+```bash
+python scripts/evaluate_baselines.py
+```
+
+The evaluator creates `data/reports/baseline_evaluation.json` and `data/reports/baseline_evaluation.md`. It compares persistence (next AQI equals the current AQI) with a rolling mean of up to the latest three AQI observations. The target is the **next available observation per station**, not a guaranteed one-hour forecast. Actual elapsed minutes are reported so irregular observation cadence remains visible.
+
+The final 20% of observation pairs per station is reserved as a chronological test segment. Baselines use only AQI values available at the prediction origin; no future weather values or future AQI values are used as inputs. Treat metrics cautiously until enough real history has accumulated.
+
 ## Dataset interpretation
 
 Each row preserves retrieval time, source labels, station coordinates, the air-quality observation time, AQI and pollutant payload, weather match status, matched weather time, time difference, weather-grid coordinates, distance to the grid, and the weather-variable payload.

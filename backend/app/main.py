@@ -157,31 +157,39 @@ def historical_air_quality(
             "record_count": 0,
             "notice": "No collected history is available in this deployment yet. The collector must accumulate real observations first.",
         }
-    cutoff = _utc_today() - timedelta(days=days - 1)
+    today = _utc_today()
+    cutoff = today - timedelta(days=days - 1)
+    rows_seen = invalid_timestamps = out_of_window = missing_station = invalid_aqi = 0
     grouped = defaultdict(list)
     station_names = {}
     record_count = 0
     try:
         with HISTORY_FILE.open("r", newline="", encoding="utf-8") as file:
             for row in csv.DictReader(file):
+                rows_seen += 1
                 raw_time = (row.get("observation_time") or "").strip()
                 try:
                     observed = datetime.fromisoformat(raw_time.replace("Z", "+00:00"))
                     if observed.tzinfo is None:
                         observed = observed.replace(tzinfo=timezone.utc)
                     observed_day = observed.astimezone(timezone.utc).date()
-                except ValueError:
+                except (TypeError, ValueError):
+                    invalid_timestamps += 1
                     continue
                 if observed_day < cutoff:
+                    out_of_window += 1
                     continue
                 current_station = (row.get("station_id") or "").strip()
                 if not current_station or (station_id and current_station != station_id):
+                    missing_station += 1
                     continue
                 try:
                     aqi = float(row.get("aqi"))
                 except (TypeError, ValueError):
+                    invalid_aqi += 1
                     continue
                 if not (aqi >= 0 and aqi < float("inf")):
+                    invalid_aqi += 1
                     continue
                 key = (current_station, observed_day.isoformat())
                 grouped[key].append(aqi)
@@ -208,6 +216,7 @@ def historical_air_quality(
         "stations": [{"station_id": key, "station_name": value} for key, value in sorted(station_names.items())],
         "series": series,
         "record_count": record_count,
+        "diagnostics": {"rows_seen": rows_seen, "invalid_timestamps": invalid_timestamps, "out_of_window": out_of_window, "missing_station": missing_station, "invalid_aqi": invalid_aqi, "utc_today": today.isoformat(), "cutoff_date": cutoff.isoformat()},
         "notice": "Daily arithmetic means are descriptive summaries of archived station observations. Missing days are not interpolated; station feeds and reporting cadence may vary.",
         "source": "Committed VAAYU aligned pollution-weather observation archive",
     }

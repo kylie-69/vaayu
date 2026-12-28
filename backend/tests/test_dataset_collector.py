@@ -58,3 +58,44 @@ def test_append_unique_rows_keeps_distinct_observation_times(tmp_path):
 
     assert append_unique_rows(output, first) == 1
     assert append_unique_rows(output, second) == 1
+
+
+def test_build_forecast_rows_keeps_future_weather_vintages():
+    from scripts.collect_aligned_dataset import build_forecast_rows
+
+    stations = [{
+        "station_id": "station-1",
+        "station_name": "Test Station",
+        "latitude": 28.6,
+        "longitude": 77.2,
+        "observation_time": "2026-12-28T10:00:00+05:30",
+        "aqi": 120,
+    }]
+    weather = {
+        "source": "Open-Meteo Forecast API",
+        "timezone": "Asia/Kolkata",
+        "location": {"grid_latitude": 28.6, "grid_longitude": 77.2},
+        "records": [
+            {"time": "2026-12-28T10:00", "temperature_2m": 22},
+            {"time": "2026-12-28T11:00", "temperature_2m": 23},
+            {"time": "2026-12-28T12:00", "temperature_2m": 24},
+        ],
+    }
+    rows = build_forecast_rows(stations, weather, "2026-12-28T04:30:00Z", "Delhi NCR")
+    assert len(rows) == 2
+    assert rows[0]["forecast_lead_minutes"] == 60
+    assert rows[0]["origin_aqi"] == 120
+    assert '"temperature_2m": 23' in rows[0]["weather_values"]
+
+
+def test_forecast_archive_deduplicates_same_issue_station_and_valid_time(tmp_path):
+    from scripts.collect_aligned_dataset import append_unique_forecast_rows
+
+    row = {
+        "forecast_issued_at_utc": "2026-12-28T04:30:00Z",
+        "station_id": "station-1",
+        "forecast_valid_time": "2026-12-28T11:00",
+    }
+    output = tmp_path / "forecast.csv"
+    assert append_unique_forecast_rows(output, [row]) == 1
+    assert append_unique_forecast_rows(output, [row]) == 0

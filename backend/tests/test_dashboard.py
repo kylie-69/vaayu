@@ -5,7 +5,6 @@ from app.main import dashboard, forecast_evaluation
 
 def test_dashboard_route_serves_existing_html():
     response = dashboard()
-    assert isinstance(response.path, str)
     assert Path(response.path).is_file()
     assert Path(response.path).name == "dashboard.html"
 

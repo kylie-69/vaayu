@@ -54,3 +54,12 @@ def test_historical_aqi_endpoint_filters_station_and_handles_missing_archive(tmp
     assert result["status"] == "unavailable"
     assert result["record_count"] == 0
     assert result["series"] == []
+
+
+def test_dashboard_contains_historical_aqi_controls():
+    dashboard_file = Path(__file__).resolve().parents[1] / "app" / "dashboard.html"
+    content = dashboard_file.read_text(encoding="utf-8")
+    assert 'id="historyDays"' in content
+    assert 'id="historyStation"' in content
+    assert 'id="historyChart"' in content
+    assert "loadHistory" in content

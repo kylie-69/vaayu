@@ -181,7 +181,7 @@ def main():
 
     try:
         air_payload = fetch_air_quality(args.city)
-        weather_payload = fetch_weather_forecast(args.latitude, args.longitude, 72)
+        weather_payload = fetch_weather_forecast(args.latitude, args.longitude, 72, past_hours=2)
     except (AirQualityDataSourceError, WeatherDataSourceError) as exc:
         print(f"Dataset collection failed: {exc}", file=sys.stderr)
         raise SystemExit(1)

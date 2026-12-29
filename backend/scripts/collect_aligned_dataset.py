@@ -55,19 +55,19 @@ def build_rows(alignment, retrieved_at, city, air_quality_source="OAQ Data Broke
 
 def append_unique_rows(output, rows):
     output.parent.mkdir(parents=True, exist_ok=True)
-    existing_keys = set()
+    stored = {}
     if output.exists() and output.stat().st_size:
         with output.open("r", newline="", encoding="utf-8") as file:
-            reader = csv.DictReader(file)
-            for old in reader:
-                existing_keys.add((
-                    old.get("station_id"),
-                    old.get("observation_time"),
-                    old.get("weather_valid_time"),
-                    old.get("weather_match_status"),
-                ))
+            for old in csv.DictReader(file):
+                key = (
+                    str(old.get("station_id") or ""),
+                    str(old.get("observation_time") or ""),
+                    str(old.get("weather_valid_time") or ""),
+                    str(old.get("weather_match_status") or ""),
+                )
+                stored[key] = old
 
-    new_rows = []
+    added = 0
     for row in rows:
         key = (
             str(row.get("station_id") or ""),
@@ -75,19 +75,16 @@ def append_unique_rows(output, rows):
             str(row.get("weather_valid_time") or ""),
             str(row.get("weather_match_status") or ""),
         )
-        if key in existing_keys:
-            continue
-        new_rows.append(row)
-        existing_keys.add(key)
+        if key not in stored:
+            added += 1
+        # Refresh an existing observation if its provider payload or metadata changed.
+        stored[key] = row
 
-    write_header = not output.exists() or output.stat().st_size == 0
-    if new_rows:
-        with output.open("a", newline="", encoding="utf-8") as file:
-            writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
-            if write_header:
-                writer.writeheader()
-            writer.writerows(new_rows)
-    return len(new_rows)
+    with output.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=FIELDNAMES)
+        writer.writeheader()
+        writer.writerows(stored.values())
+    return added
 
 
 

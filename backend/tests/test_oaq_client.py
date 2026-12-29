@@ -74,7 +74,7 @@ def test_normalize_cpcb_station_maps_station_and_pollutant_fields():
     assert station["aqi"] == 287
     assert station["band"] == "Poor"
     assert station["ts"] == "2026-12-29T18:00:00+05:30"
-    assert station["pollutants"]["pm25"] == {"value": 280}
-    assert station["pollutants"]["pm10"] == {"value": 180}
-    assert station["pollutants"]["no2"] == {"value": 55}
-    assert station["pollutants"]["so2"] == {}
+    assert station["pollutants"]["pm25"] == 280
+    assert station["pollutants"]["pm10"] == 180
+    assert station["pollutants"]["no2"] == 55
+    assert station["pollutants"]["so2"] is None

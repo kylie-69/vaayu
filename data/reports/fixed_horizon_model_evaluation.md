@@ -5,12 +5,12 @@
 
 ## +1 hour
 
-**Status:** evaluated | **Samples:** 890 (train: 712, test: 178)
+**Status:** evaluated | **Samples:** 979 (train: 712, test: 267)
 
 | Model | Samples | MAE | RMSE |
 |---|---:|---:|---:|
-| random_forest | 178 | 3.636 | 4.741 |
-| persistence | 178 | 4.798 | 5.967 |
+| random_forest | 267 | 3.655 | 4.712 |
+| persistence | 267 | 4.708 | 5.851 |
 
 ### Permutation feature importance
 
@@ -18,110 +18,110 @@ Positive MAE increase means shuffling that feature worsened test predictions. Th
 
 | Feature | MAE increase | Variation |
 |---|---:|---:|
-| origin_aqi | 70.2076 | 1.7141 |
-| origin_observation_age_minutes | 0.0133 | 0.0079 |
+| origin_aqi | 70.332 | 2.4324 |
+| forecast_lead_minutes | 0.0118 | 0.0075 |
+| origin_observation_age_minutes | 0.009 | 0.0095 |
+| forecast_wind_speed_10m | 0.0008 | 0.0018 |
 | weather_grid_latitude | -0.0 | 0.0 |
-| weather_grid_longitude | 0.0 | 0.0 |
+| weather_grid_longitude | -0.0 | 0.0 |
 | forecast_temperature_2m | -0.0 | 0.0 |
-| forecast_relative_humidity_2m | 0.0 | 0.0 |
+| forecast_relative_humidity_2m | -0.0 | 0.0 |
 | forecast_wind_direction_10m | -0.0 | 0.0 |
 | forecast_surface_pressure | -0.0 | 0.0 |
-| forecast_precipitation | -0.0 | 0.0 |
-| forecast_cloud_cover | -0.0 | 0.0 |
 
 ### Test error by station
 
 | Station ID | Samples | MAE | RMSE |
 |---|---:|---:|---:|
-| Alipur, Delhi - DPCC | 2 | 11.869 | 12.099 |
-| Anand Vihar, Delhi - DPCC | 2 | 1.507 | 1.958 |
-| Ashok Vihar, Delhi - DPCC | 2 | 4.641 | 4.641 |
-| Aya Nagar, Delhi - IITM | 2 | 5.359 | 5.372 |
-| Badarpur, Delhi-DPCC | 2 | 3.644 | 3.69 |
-| Bawana, Delhi - DPCC | 2 | 1.9 | 2.588 |
-| Burari Crossing, Delhi - IITM | 2 | 3.36 | 3.632 |
-| Burari, Delhi-DPCC | 2 | 0.672 | 0.75 |
-| CRRI Mathura Road, Delhi - IITM | 2 | 2.363 | 3.28 |
-| Cantonment Area, Delhi - DPCC | 2 | 5.415 | 5.892 |
-| Chandni Chowk, Delhi - IITM | 2 | 3.926 | 4.004 |
-| Chhawla, Delhi-DPCC | 2 | 4.185 | 4.186 |
-| Commonwealth Sports Complex, Delhi - DPCC | 2 | 7.892 | 8.04 |
-| DTU, Delhi - CPCB | 2 | 1.784 | 2.017 |
-| Dasna Dehat, Ghaziabad-UPPCB | 2 | 0.876 | 1.075 |
-| Duhai, Ghaziabad-UPPCB | 2 | 1.123 | 1.2 |
-| Dwarka-Sector 8, Delhi - DPCC | 2 | 3.645 | 3.656 |
-| Gaur Yamuna City, Greater Noida-UPPCB | 2 | 1.153 | 1.155 |
-| Gautam Buddha University, Greater Noida-UPPCB | 2 | 1.619 | 1.914 |
-| Ghodi Bachheda, Greater Noida-UPPCB | 2 | 1.623 | 1.625 |
-| Ghoga, Delhi-DPCC | 2 | 1.972 | 1.972 |
-| Ghummanhera, Delhi-DPCC | 2 | 4.953 | 4.987 |
-| Govindpuram, Ghaziabad - UPPCB | 2 | 2.801 | 2.803 |
-| IGI Airport (T3), Delhi - IITM | 2 | 2.476 | 2.718 |
-| IGNOU_Maidan Garhi, Delhi - DPCC | 2 | 2.739 | 2.91 |
-| IHBAS, Dilshad Garden, Delhi - CPCB | 2 | 0.35 | 0.429 |
-| IIT Delhi, Delhi - IITM | 2 | 4.701 | 4.794 |
-| IMD Lodhi Road, Delhi - IITM | 2 | 1.488 | 1.662 |
-| ITO, Delhi - CPCB | 2 | 0.484 | 0.553 |
-| Indirapuram, Ghaziabad - UPPCB | 2 | 3.056 | 3.056 |
-| JNU, Delhi - DPCC | 2 | 11.28 | 11.295 |
-| Jahangirpuri, Delhi - DPCC | 2 | 8.176 | 8.436 |
-| Jawaharlal Nehru Stadium, Delhi - DPCC | 2 | 3.056 | 3.5 |
-| Jharoda Kalan, Delhi-DPCC | 2 | 7.344 | 7.396 |
-| Karala, Delhi-DPCC | 2 | 3.45 | 3.452 |
-| Knowledge Park - V, Greater Noida - UPPCB | 2 | 3.41 | 3.414 |
-| Knowledge Park-III, Greater Noida - UPPCB | 2 | 1.858 | 2.252 |
-| Lodhi Road, Delhi - IITM | 2 | 1.293 | 1.541 |
-| Loni, Ghaziabad - UPPCB | 2 | 1.202 | 1.316 |
-| Maidan Garhi, Delhi-DPCC | 2 | 0.659 | 0.662 |
-| Major Dhyan Chand National Stadium, Delhi - DPCC | 2 | 10.627 | 10.993 |
-| Mandir Marg, Delhi - DPCC | 2 | 5.511 | 5.663 |
-| Mundka, Delhi - DPCC | 2 | 5.272 | 5.806 |
-| NIH Narela, Delhi - DPCC | 2 | 0.897 | 0.899 |
-| NISE Gwal Pahari, Gurugram - IITM | 2 | 1.847 | 1.847 |
-| NSIT Dwarka, Delhi - CPCB | 2 | 2.16 | 2.161 |
-| NSUT Jaffarpur, Delhi - DPCC | 2 | 2.24 | 2.378 |
-| Najafgarh, Delhi - DPCC | 2 | 3.344 | 4.114 |
-| Nangloi, Delhi-DPCC | 2 | 1.942 | 2.015 |
-| Narela, Delhi - DPCC | 2 | 3.824 | 3.99 |
-| Nehru Nagar, Delhi - DPCC | 2 | 1.493 | 1.895 |
-| New Industrial Town, Faridabad - HSPCB | 2 | 1.235 | 1.371 |
-| New Tehsil-Loni, Ghaziabad-UPPCB | 2 | 6.676 | 6.86 |
-| North Campus, DU, Delhi - IITM | 2 | 13.473 | 13.68 |
-| Okhla Phase-2, Delhi - DPCC | 2 | 5.765 | 5.769 |
-| Patparganj, Delhi - DPCC | 2 | 5.151 | 5.189 |
-| Punjabi Bagh, Delhi - DPCC | 2 | 5.444 | 7.234 |
-| Pusa, Delhi - DPCC | 2 | 3.659 | 3.659 |
-| Pusa, Delhi - IITM | 2 | 1.149 | 1.186 |
-| R K Puram, Delhi - DPCC | 2 | 3.159 | 3.24 |
-| Rauni, Greater Noida-UPPCB | 2 | 1.91 | 1.929 |
-| Rohini, Delhi - DPCC | 2 | 5.809 | 5.817 |
-| Sanjay Nagar, Ghaziabad - UPPCB | 2 | 2.557 | 2.616 |
-| Sector 11, Faridabad - HSPCB | 2 | 0.431 | 0.437 |
-| Sector 30, Faridabad - HSPCB | 2 | 0.299 | 0.361 |
-| Sector-1, Noida - UPPCB | 2 | 2.222 | 2.334 |
-| Sector-110, Noida-UPPCB | 2 | 2.093 | 2.161 |
-| Sector-116, Noida - UPPCB | 2 | 1.225 | 1.73 |
-| Sector-125, Noida - UPPCB | 2 | 2.433 | 2.477 |
-| Sector-143, Noida-UPPCB | 2 | 6.439 | 6.511 |
-| Sector-150, Noida-UPPCB | 2 | 4.309 | 4.309 |
-| Sector-39, Noida-UPPCB | 2 | 1.993 | 2.07 |
-| Sector-51, Gurugram - HSPCB | 2 | 4.923 | 5.446 |
-| Sector-62, Noida - IITM | 2 | 6.042 | 6.082 |
-| Shadipur, Delhi - CPCB | 2 | 1.297 | 1.331 |
-| Shiv Nadar University, Greater Noida-UPPCB | 2 | 2.388 | 2.757 |
-| Sirifort, Delhi - CPCB | 2 | 2.159 | 2.206 |
-| Sonia Vihar, Delhi - DPCC | 2 | 3.151 | 3.181 |
-| Sri Aurobindo Marg, Delhi - DPCC | 2 | 5.538 | 5.54 |
-| Talkatora Garden, Delhi - DPCC | 2 | 7.05 | 7.185 |
-| Teri Gram, Gurugram - HSPCB | 2 | 3.869 | 3.871 |
-| Tikri Kalan, Delhi-DPCC | 2 | 9.23 | 9.471 |
-| Uttam Nagar, Delhi-DPCC | 2 | 0.629 | 0.692 |
-| Vasundhara Enclave, Delhi - DPCC | 2 | 3.683 | 4.265 |
-| Vasundhara, Ghaziabad - UPPCB | 2 | 1.356 | 1.357 |
-| Vikas Sadan, Gurugram - HSPCB | 2 | 9.422 | 10.718 |
-| Vivek Vihar, Delhi - DPCC | 2 | 4.369 | 4.369 |
-| Wave City, Ghaziabad - UPPCB | 2 | 1.487 | 1.781 |
-| Wazirpur, Delhi - DPCC | 2 | 5.092 | 5.198 |
+| Alipur, Delhi - DPCC | 3 | 8.062 | 9.883 |
+| Anand Vihar, Delhi - DPCC | 3 | 1.879 | 2.203 |
+| Ashok Vihar, Delhi - DPCC | 3 | 5.779 | 5.999 |
+| Aya Nagar, Delhi - IITM | 3 | 4.815 | 4.885 |
+| Badarpur, Delhi-DPCC | 3 | 3.398 | 3.448 |
+| Bawana, Delhi - DPCC | 3 | 2.42 | 2.908 |
+| Burari Crossing, Delhi - IITM | 3 | 4.784 | 5.311 |
+| Burari, Delhi-DPCC | 3 | 0.984 | 1.112 |
+| CRRI Mathura Road, Delhi - IITM | 3 | 1.869 | 2.726 |
+| Cantonment Area, Delhi - DPCC | 3 | 5.409 | 5.732 |
+| Chandni Chowk, Delhi - IITM | 3 | 2.817 | 3.288 |
+| Chhawla, Delhi-DPCC | 3 | 4.189 | 4.189 |
+| Commonwealth Sports Complex, Delhi - DPCC | 3 | 7.362 | 7.505 |
+| DTU, Delhi - CPCB | 3 | 2.87 | 3.344 |
+| Dasna Dehat, Ghaziabad-UPPCB | 3 | 0.867 | 1.006 |
+| Duhai, Ghaziabad-UPPCB | 3 | 0.877 | 1.005 |
+| Dwarka-Sector 8, Delhi - DPCC | 3 | 4.174 | 4.247 |
+| Gaur Yamuna City, Greater Noida-UPPCB | 3 | 1.368 | 1.402 |
+| Gautam Buddha University, Greater Noida-UPPCB | 3 | 1.122 | 1.565 |
+| Ghodi Bachheda, Greater Noida-UPPCB | 3 | 1.211 | 1.345 |
+| Ghoga, Delhi-DPCC | 3 | 4.051 | 5.006 |
+| Ghummanhera, Delhi-DPCC | 3 | 3.481 | 4.084 |
+| Govindpuram, Ghaziabad - UPPCB | 3 | 3.114 | 3.146 |
+| IGI Airport (T3), Delhi - IITM | 3 | 2.416 | 2.586 |
+| IGNOU_Maidan Garhi, Delhi - DPCC | 3 | 2.386 | 2.566 |
+| IHBAS, Dilshad Garden, Delhi - CPCB | 3 | 0.775 | 1.002 |
+| IIT Delhi, Delhi - IITM | 3 | 4.279 | 4.388 |
+| IMD Lodhi Road, Delhi - IITM | 3 | 1.376 | 1.511 |
+| ITO, Delhi - CPCB | 3 | 0.375 | 0.461 |
+| Indirapuram, Ghaziabad - UPPCB | 3 | 3.366 | 3.394 |
+| JNU, Delhi - DPCC | 3 | 10.287 | 10.394 |
+| Jahangirpuri, Delhi - DPCC | 3 | 9.438 | 9.754 |
+| Jawaharlal Nehru Stadium, Delhi - DPCC | 3 | 3.047 | 3.35 |
+| Jharoda Kalan, Delhi-DPCC | 3 | 7.67 | 7.717 |
+| Karala, Delhi-DPCC | 3 | 3.542 | 3.546 |
+| Knowledge Park - V, Greater Noida - UPPCB | 3 | 3.479 | 3.483 |
+| Knowledge Park-III, Greater Noida - UPPCB | 3 | 1.777 | 2.062 |
+| Lodhi Road, Delhi - IITM | 3 | 1.675 | 1.888 |
+| Loni, Ghaziabad - UPPCB | 3 | 1.057 | 1.163 |
+| Maidan Garhi, Delhi-DPCC | 3 | 0.73 | 0.739 |
+| Major Dhyan Chand National Stadium, Delhi - DPCC | 3 | 9.205 | 9.698 |
+| Mandir Marg, Delhi - DPCC | 3 | 4.752 | 4.986 |
+| Mundka, Delhi - DPCC | 3 | 7.618 | 8.543 |
+| NIH Narela, Delhi - DPCC | 3 | 2.233 | 2.925 |
+| NISE Gwal Pahari, Gurugram - IITM | 3 | 1.235 | 1.508 |
+| NSIT Dwarka, Delhi - CPCB | 3 | 2.518 | 2.569 |
+| NSUT Jaffarpur, Delhi - DPCC | 3 | 3.034 | 3.3 |
+| Najafgarh, Delhi - DPCC | 3 | 2.982 | 3.603 |
+| Nangloi, Delhi-DPCC | 3 | 1.422 | 1.66 |
+| Narela, Delhi - DPCC | 3 | 3.72 | 3.837 |
+| Nehru Nagar, Delhi - DPCC | 3 | 2.253 | 2.672 |
+| New Industrial Town, Faridabad - HSPCB | 3 | 1.43 | 1.535 |
+| New Tehsil-Loni, Ghaziabad-UPPCB | 3 | 8.438 | 8.892 |
+| North Campus, DU, Delhi - IITM | 3 | 9.047 | 11.17 |
+| Okhla Phase-2, Delhi - DPCC | 3 | 5.612 | 5.618 |
+| Patparganj, Delhi - DPCC | 3 | 4.731 | 4.796 |
+| Punjabi Bagh, Delhi - DPCC | 3 | 5.942 | 7.137 |
+| Pusa, Delhi - DPCC | 3 | 3.595 | 3.597 |
+| Pusa, Delhi - IITM | 3 | 1.869 | 2.142 |
+| R K Puram, Delhi - DPCC | 3 | 3.309 | 3.367 |
+| Rauni, Greater Noida-UPPCB | 3 | 1.969 | 1.983 |
+| Rohini, Delhi - DPCC | 3 | 5.386 | 5.425 |
+| Sanjay Nagar, Ghaziabad - UPPCB | 3 | 3.079 | 3.198 |
+| Sector 11, Faridabad - HSPCB | 3 | 1.917 | 2.845 |
+| Sector 30, Faridabad - HSPCB | 3 | 0.224 | 0.298 |
+| Sector-1, Noida - UPPCB | 3 | 2.766 | 2.93 |
+| Sector-110, Noida-UPPCB | 3 | 1.907 | 1.974 |
+| Sector-116, Noida - UPPCB | 3 | 1.99 | 2.475 |
+| Sector-125, Noida - UPPCB | 3 | 2.33 | 2.365 |
+| Sector-143, Noida-UPPCB | 3 | 6.002 | 6.085 |
+| Sector-150, Noida-UPPCB | 3 | 4.664 | 4.691 |
+| Sector-39, Noida-UPPCB | 3 | 1.871 | 1.934 |
+| Sector-51, Gurugram - HSPCB | 3 | 5.899 | 6.35 |
+| Sector-62, Noida - IITM | 3 | 6.842 | 6.958 |
+| Shadipur, Delhi - CPCB | 3 | 1.351 | 1.375 |
+| Shiv Nadar University, Greater Noida-UPPCB | 3 | 2.883 | 3.172 |
+| Sirifort, Delhi - CPCB | 3 | 2.551 | 2.636 |
+| Sonia Vihar, Delhi - DPCC | 3 | 2.6 | 2.737 |
+| Sri Aurobindo Marg, Delhi - DPCC | 3 | 4.887 | 4.975 |
+| Talkatora Garden, Delhi - DPCC | 3 | 6.004 | 6.286 |
+| Teri Gram, Gurugram - HSPCB | 3 | 3.182 | 3.328 |
+| Tikri Kalan, Delhi-DPCC | 3 | 8.396 | 8.654 |
+| Uttam Nagar, Delhi-DPCC | 3 | 0.896 | 1.0 |
+| Vasundhara Enclave, Delhi - DPCC | 3 | 5.525 | 6.356 |
+| Vasundhara, Ghaziabad - UPPCB | 3 | 0.908 | 1.108 |
+| Vikas Sadan, Gurugram - HSPCB | 3 | 7.93 | 9.206 |
+| Vivek Vihar, Delhi - DPCC | 3 | 3.434 | 3.68 |
+| Wave City, Ghaziabad - UPPCB | 3 | 1.955 | 2.213 |
+| Wazirpur, Delhi - DPCC | 3 | 6.413 | 6.734 |
 
 ### Limitations
 
@@ -132,12 +132,12 @@ Positive MAE increase means shuffling that feature worsened test predictions. Th
 
 ## +3 hour
 
-**Status:** evaluated | **Samples:** 712 (train: 267, test: 178)
+**Status:** evaluated | **Samples:** 801 (train: 445, test: 178)
 
 | Model | Samples | MAE | RMSE |
 |---|---:|---:|---:|
-| random_forest | 178 | 7.256 | 9.795 |
-| persistence | 178 | 8.904 | 10.819 |
+| random_forest | 178 | 7.351 | 9.682 |
+| persistence | 178 | 9.18 | 11.131 |
 
 ### Permutation feature importance
 
@@ -145,7 +145,8 @@ Positive MAE increase means shuffling that feature worsened test predictions. Th
 
 | Feature | MAE increase | Variation |
 |---|---:|---:|
-| origin_aqi | 66.0916 | 1.4176 |
+| origin_aqi | 66.5581 | 1.4681 |
+| forecast_wind_speed_10m | 0.0033 | 0.0035 |
 | origin_observation_age_minutes | -0.0 | 0.0 |
 | forecast_lead_minutes | -0.0 | 0.0 |
 | weather_grid_latitude | -0.0 | 0.0 |
@@ -154,101 +155,100 @@ Positive MAE increase means shuffling that feature worsened test predictions. Th
 | forecast_relative_humidity_2m | -0.0 | 0.0 |
 | forecast_dew_point_2m | -0.0 | 0.0 |
 | forecast_wind_direction_10m | -0.0 | 0.0 |
-| forecast_surface_pressure | -0.0 | 0.0 |
 
 ### Test error by station
 
 | Station ID | Samples | MAE | RMSE |
 |---|---:|---:|---:|
-| Alipur, Delhi - DPCC | 2 | 15.301 | 15.508 |
-| Anand Vihar, Delhi - DPCC | 2 | 7.865 | 7.925 |
-| Ashok Vihar, Delhi - DPCC | 2 | 7.627 | 7.629 |
-| Aya Nagar, Delhi - IITM | 2 | 3.676 | 4.891 |
-| Badarpur, Delhi-DPCC | 2 | 4.908 | 5.127 |
-| Bawana, Delhi - DPCC | 2 | 2.271 | 3.041 |
-| Burari Crossing, Delhi - IITM | 2 | 7.582 | 8.348 |
-| Burari, Delhi-DPCC | 2 | 1.733 | 1.741 |
-| CRRI Mathura Road, Delhi - IITM | 2 | 13.323 | 13.404 |
-| Cantonment Area, Delhi - DPCC | 2 | 11.439 | 11.619 |
-| Chandni Chowk, Delhi - IITM | 2 | 6.649 | 6.667 |
-| Chhawla, Delhi-DPCC | 2 | 3.791 | 3.903 |
-| Commonwealth Sports Complex, Delhi - DPCC | 2 | 15.437 | 15.467 |
-| DTU, Delhi - CPCB | 2 | 10.132 | 10.266 |
-| Dasna Dehat, Ghaziabad-UPPCB | 2 | 4.356 | 4.384 |
-| Duhai, Ghaziabad-UPPCB | 2 | 0.953 | 1.068 |
-| Dwarka-Sector 8, Delhi - DPCC | 2 | 12.351 | 12.361 |
-| Gaur Yamuna City, Greater Noida-UPPCB | 2 | 0.408 | 0.409 |
-| Gautam Buddha University, Greater Noida-UPPCB | 2 | 3.542 | 3.574 |
-| Ghodi Bachheda, Greater Noida-UPPCB | 2 | 3.454 | 4.565 |
-| Ghoga, Delhi-DPCC | 2 | 15.854 | 15.886 |
-| Ghummanhera, Delhi-DPCC | 2 | 0.987 | 1.017 |
-| Govindpuram, Ghaziabad - UPPCB | 2 | 1.362 | 1.362 |
-| IGI Airport (T3), Delhi - IITM | 2 | 9.068 | 9.081 |
-| IGNOU_Maidan Garhi, Delhi - DPCC | 2 | 5.948 | 6.012 |
-| IHBAS, Dilshad Garden, Delhi - CPCB | 2 | 1.581 | 1.616 |
-| IIT Delhi, Delhi - IITM | 2 | 5.674 | 6.161 |
-| IMD Lodhi Road, Delhi - IITM | 2 | 3.705 | 3.705 |
-| ITO, Delhi - CPCB | 2 | 2.048 | 2.049 |
-| Indirapuram, Ghaziabad - UPPCB | 2 | 4.5 | 4.534 |
-| JNU, Delhi - DPCC | 2 | 19.939 | 20.25 |
-| Jahangirpuri, Delhi - DPCC | 2 | 10.563 | 10.744 |
-| Jawaharlal Nehru Stadium, Delhi - DPCC | 2 | 7.576 | 7.954 |
-| Jharoda Kalan, Delhi-DPCC | 2 | 10.791 | 10.839 |
-| Karala, Delhi-DPCC | 2 | 1.199 | 1.199 |
-| Knowledge Park - V, Greater Noida - UPPCB | 2 | 6.027 | 7.586 |
-| Knowledge Park-III, Greater Noida - UPPCB | 2 | 2.954 | 3.306 |
-| Lodhi Road, Delhi - IITM | 2 | 5.431 | 5.452 |
-| Loni, Ghaziabad - UPPCB | 2 | 10.632 | 11.09 |
-| Maidan Garhi, Delhi-DPCC | 2 | 6.529 | 6.53 |
-| Major Dhyan Chand National Stadium, Delhi - DPCC | 2 | 13.361 | 13.802 |
-| Mandir Marg, Delhi - DPCC | 2 | 9.58 | 9.722 |
-| Mundka, Delhi - DPCC | 2 | 8.4 | 8.656 |
-| NIH Narela, Delhi - DPCC | 2 | 2.0 | 2.212 |
-| NISE Gwal Pahari, Gurugram - IITM | 2 | 3.939 | 3.976 |
-| NSIT Dwarka, Delhi - CPCB | 2 | 8.231 | 8.231 |
-| NSUT Jaffarpur, Delhi - DPCC | 2 | 4.43 | 4.861 |
-| Najafgarh, Delhi - DPCC | 2 | 7.094 | 7.346 |
-| Nangloi, Delhi-DPCC | 2 | 2.492 | 2.532 |
-| Narela, Delhi - DPCC | 2 | 11.971 | 12.015 |
-| Nehru Nagar, Delhi - DPCC | 2 | 4.22 | 4.366 |
-| New Industrial Town, Faridabad - HSPCB | 2 | 3.176 | 3.216 |
-| New Tehsil-Loni, Ghaziabad-UPPCB | 2 | 9.063 | 9.181 |
-| North Campus, DU, Delhi - IITM | 2 | 16.022 | 16.141 |
-| Okhla Phase-2, Delhi - DPCC | 2 | 9.593 | 9.781 |
-| Patparganj, Delhi - DPCC | 2 | 9.095 | 9.548 |
-| Punjabi Bagh, Delhi - DPCC | 2 | 39.471 | 39.611 |
-| Pusa, Delhi - DPCC | 2 | 2.491 | 3.065 |
-| Pusa, Delhi - IITM | 2 | 7.498 | 7.508 |
-| R K Puram, Delhi - DPCC | 2 | 7.41 | 7.816 |
-| Rauni, Greater Noida-UPPCB | 2 | 11.386 | 11.386 |
-| Rohini, Delhi - DPCC | 2 | 9.127 | 9.132 |
-| Sanjay Nagar, Ghaziabad - UPPCB | 2 | 4.519 | 4.547 |
-| Sector 11, Faridabad - HSPCB | 2 | 2.856 | 3.023 |
-| Sector 30, Faridabad - HSPCB | 2 | 1.491 | 1.491 |
-| Sector-1, Noida - UPPCB | 2 | 2.16 | 2.381 |
-| Sector-110, Noida-UPPCB | 2 | 2.878 | 2.917 |
-| Sector-116, Noida - UPPCB | 2 | 1.587 | 1.73 |
-| Sector-125, Noida - UPPCB | 2 | 2.585 | 2.633 |
-| Sector-143, Noida-UPPCB | 2 | 5.09 | 5.09 |
-| Sector-150, Noida-UPPCB | 2 | 5.538 | 5.538 |
-| Sector-39, Noida-UPPCB | 2 | 1.176 | 1.28 |
-| Sector-51, Gurugram - HSPCB | 2 | 11.459 | 11.466 |
-| Sector-62, Noida - IITM | 2 | 14.417 | 14.634 |
-| Shadipur, Delhi - CPCB | 2 | 6.356 | 6.374 |
-| Shiv Nadar University, Greater Noida-UPPCB | 2 | 0.825 | 0.847 |
-| Sirifort, Delhi - CPCB | 2 | 2.363 | 2.606 |
-| Sonia Vihar, Delhi - DPCC | 2 | 2.481 | 3.319 |
-| Sri Aurobindo Marg, Delhi - DPCC | 2 | 24.686 | 29.431 |
-| Talkatora Garden, Delhi - DPCC | 2 | 12.939 | 13.03 |
-| Teri Gram, Gurugram - HSPCB | 2 | 2.335 | 2.387 |
-| Tikri Kalan, Delhi-DPCC | 2 | 17.917 | 17.945 |
-| Uttam Nagar, Delhi-DPCC | 2 | 2.757 | 2.996 |
-| Vasundhara Enclave, Delhi - DPCC | 2 | 4.32 | 5.022 |
-| Vasundhara, Ghaziabad - UPPCB | 2 | 4.503 | 5.806 |
-| Vikas Sadan, Gurugram - HSPCB | 2 | 21.146 | 21.165 |
-| Vivek Vihar, Delhi - DPCC | 2 | 8.583 | 8.591 |
-| Wave City, Ghaziabad - UPPCB | 2 | 1.16 | 1.533 |
-| Wazirpur, Delhi - DPCC | 2 | 8.46 | 8.523 |
+| Alipur, Delhi - DPCC | 2 | 17.463 | 17.469 |
+| Anand Vihar, Delhi - DPCC | 2 | 6.085 | 6.183 |
+| Ashok Vihar, Delhi - DPCC | 2 | 12.753 | 13.018 |
+| Aya Nagar, Delhi - IITM | 2 | 2.735 | 3.701 |
+| Badarpur, Delhi-DPCC | 2 | 7.678 | 7.743 |
+| Bawana, Delhi - DPCC | 2 | 3.715 | 3.762 |
+| Burari Crossing, Delhi - IITM | 2 | 12.709 | 13.39 |
+| Burari, Delhi-DPCC | 2 | 2.044 | 2.09 |
+| CRRI Mathura Road, Delhi - IITM | 2 | 7.151 | 7.354 |
+| Cantonment Area, Delhi - DPCC | 2 | 10.542 | 10.79 |
+| Chandni Chowk, Delhi - IITM | 2 | 10.933 | 10.944 |
+| Chhawla, Delhi-DPCC | 2 | 5.226 | 5.373 |
+| Commonwealth Sports Complex, Delhi - DPCC | 2 | 16.402 | 16.402 |
+| DTU, Delhi - CPCB | 2 | 6.216 | 6.216 |
+| Dasna Dehat, Ghaziabad-UPPCB | 2 | 2.502 | 2.531 |
+| Duhai, Ghaziabad-UPPCB | 2 | 3.911 | 5.051 |
+| Dwarka-Sector 8, Delhi - DPCC | 2 | 9.445 | 9.511 |
+| Gaur Yamuna City, Greater Noida-UPPCB | 2 | 1.178 | 1.281 |
+| Gautam Buddha University, Greater Noida-UPPCB | 2 | 2.181 | 2.259 |
+| Ghodi Bachheda, Greater Noida-UPPCB | 2 | 7.73 | 7.755 |
+| Ghoga, Delhi-DPCC | 2 | 10.606 | 11.131 |
+| Ghummanhera, Delhi-DPCC | 2 | 5.047 | 5.056 |
+| Govindpuram, Ghaziabad - UPPCB | 2 | 2.792 | 2.838 |
+| IGI Airport (T3), Delhi - IITM | 2 | 5.944 | 8.162 |
+| IGNOU_Maidan Garhi, Delhi - DPCC | 2 | 4.608 | 4.871 |
+| IHBAS, Dilshad Garden, Delhi - CPCB | 2 | 1.432 | 1.769 |
+| IIT Delhi, Delhi - IITM | 2 | 7.463 | 7.718 |
+| IMD Lodhi Road, Delhi - IITM | 2 | 2.194 | 2.26 |
+| ITO, Delhi - CPCB | 2 | 1.42 | 1.421 |
+| Indirapuram, Ghaziabad - UPPCB | 2 | 6.841 | 6.857 |
+| JNU, Delhi - DPCC | 2 | 20.311 | 20.415 |
+| Jahangirpuri, Delhi - DPCC | 2 | 12.385 | 12.426 |
+| Jawaharlal Nehru Stadium, Delhi - DPCC | 2 | 2.918 | 3.085 |
+| Jharoda Kalan, Delhi-DPCC | 2 | 7.712 | 7.718 |
+| Karala, Delhi-DPCC | 2 | 1.057 | 1.057 |
+| Knowledge Park - V, Greater Noida - UPPCB | 2 | 5.429 | 6.68 |
+| Knowledge Park-III, Greater Noida - UPPCB | 2 | 5.764 | 5.797 |
+| Lodhi Road, Delhi - IITM | 2 | 4.75 | 4.764 |
+| Loni, Ghaziabad - UPPCB | 2 | 3.872 | 4.075 |
+| Maidan Garhi, Delhi-DPCC | 2 | 6.931 | 6.949 |
+| Major Dhyan Chand National Stadium, Delhi - DPCC | 2 | 18.185 | 18.573 |
+| Mandir Marg, Delhi - DPCC | 2 | 7.539 | 7.591 |
+| Mundka, Delhi - DPCC | 2 | 13.486 | 14.27 |
+| NIH Narela, Delhi - DPCC | 2 | 2.036 | 2.065 |
+| NISE Gwal Pahari, Gurugram - IITM | 2 | 1.022 | 1.056 |
+| NSIT Dwarka, Delhi - CPCB | 2 | 13.314 | 13.314 |
+| NSUT Jaffarpur, Delhi - DPCC | 2 | 6.343 | 6.417 |
+| Najafgarh, Delhi - DPCC | 2 | 25.344 | 27.601 |
+| Nangloi, Delhi-DPCC | 2 | 1.292 | 1.5 |
+| Narela, Delhi - DPCC | 2 | 5.154 | 5.16 |
+| Nehru Nagar, Delhi - DPCC | 2 | 4.391 | 4.525 |
+| New Industrial Town, Faridabad - HSPCB | 2 | 2.387 | 2.387 |
+| New Tehsil-Loni, Ghaziabad-UPPCB | 2 | 11.385 | 11.561 |
+| North Campus, DU, Delhi - IITM | 2 | 16.08 | 16.085 |
+| Okhla Phase-2, Delhi - DPCC | 2 | 13.8 | 14.819 |
+| Patparganj, Delhi - DPCC | 2 | 16.762 | 16.774 |
+| Punjabi Bagh, Delhi - DPCC | 2 | 26.516 | 31.705 |
+| Pusa, Delhi - DPCC | 2 | 2.33 | 2.372 |
+| Pusa, Delhi - IITM | 2 | 5.271 | 5.355 |
+| R K Puram, Delhi - DPCC | 2 | 8.879 | 8.883 |
+| Rauni, Greater Noida-UPPCB | 2 | 8.364 | 8.365 |
+| Rohini, Delhi - DPCC | 2 | 11.945 | 11.972 |
+| Sanjay Nagar, Ghaziabad - UPPCB | 2 | 4.557 | 4.588 |
+| Sector 11, Faridabad - HSPCB | 2 | 3.122 | 3.358 |
+| Sector 30, Faridabad - HSPCB | 2 | 7.22 | 8.49 |
+| Sector-1, Noida - UPPCB | 2 | 3.414 | 3.438 |
+| Sector-110, Noida-UPPCB | 2 | 1.401 | 1.436 |
+| Sector-116, Noida - UPPCB | 2 | 2.168 | 2.314 |
+| Sector-125, Noida - UPPCB | 2 | 3.694 | 3.729 |
+| Sector-143, Noida-UPPCB | 2 | 9.762 | 10.028 |
+| Sector-150, Noida-UPPCB | 2 | 3.538 | 3.541 |
+| Sector-39, Noida-UPPCB | 2 | 1.916 | 1.99 |
+| Sector-51, Gurugram - HSPCB | 2 | 11.152 | 11.217 |
+| Sector-62, Noida - IITM | 2 | 11.337 | 11.434 |
+| Shadipur, Delhi - CPCB | 2 | 3.914 | 3.915 |
+| Shiv Nadar University, Greater Noida-UPPCB | 2 | 1.579 | 1.579 |
+| Sirifort, Delhi - CPCB | 2 | 1.421 | 1.56 |
+| Sonia Vihar, Delhi - DPCC | 2 | 3.952 | 4.121 |
+| Sri Aurobindo Marg, Delhi - DPCC | 2 | 7.127 | 7.405 |
+| Talkatora Garden, Delhi - DPCC | 2 | 10.925 | 11.052 |
+| Teri Gram, Gurugram - HSPCB | 2 | 1.889 | 2.211 |
+| Tikri Kalan, Delhi-DPCC | 2 | 11.103 | 11.709 |
+| Uttam Nagar, Delhi-DPCC | 2 | 1.47 | 1.509 |
+| Vasundhara Enclave, Delhi - DPCC | 2 | 8.019 | 8.076 |
+| Vasundhara, Ghaziabad - UPPCB | 2 | 3.137 | 3.148 |
+| Vikas Sadan, Gurugram - HSPCB | 2 | 21.306 | 21.493 |
+| Vivek Vihar, Delhi - DPCC | 2 | 8.417 | 8.55 |
+| Wave City, Ghaziabad - UPPCB | 2 | 2.414 | 2.447 |
+| Wazirpur, Delhi - DPCC | 2 | 14.424 | 14.61 |
 
 ### Limitations
 

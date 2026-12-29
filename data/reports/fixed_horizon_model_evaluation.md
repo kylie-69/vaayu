@@ -5,9 +5,9 @@
 
 ## +1 hour
 
-**Status:** skipped | **Samples:** 0 (train: 0, test: 0)
+**Status:** skipped | **Samples:** 267 (train: 0, test: 89)
 
-Training skipped: Need at least 20 training samples and one test sample; got 0 train and 0 test.
+Training skipped: Need at least 20 training samples and one test sample; got 0 train and 89 test.
 
 ## +3 hour
 

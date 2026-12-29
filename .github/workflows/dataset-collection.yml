@@ -4,6 +4,16 @@ on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "backend/app/services/oaq_client.py"
+      - "backend/app/services/normalizer.py"
+      - "backend/app/services/weather_client.py"
+      - "backend/app/services/alignment.py"
+      - "backend/scripts/collect_aligned_dataset.py"
+      - ".github/workflows/dataset-collection.yml"
 
 permissions:
   contents: write

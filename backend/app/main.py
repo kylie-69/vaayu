@@ -54,7 +54,7 @@ def live_air_quality(
     except AirQualityDataSourceError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
-    records = normalize_stations(payload["stations"], payload.get("generated_at"))
+    records = normalize_stations(payload["stations"], payload.get("generated_at"), payload.get("source", "Unknown air-quality source"))
     return {
         "source": payload["source"],
         "source_url": payload["source_url"],
@@ -62,10 +62,9 @@ def live_air_quality(
         "city_filter": city,
         "station_count": len(records),
         "records": records,
-        "notice": (
-            "This is an hourly mirrored snapshot of upstream station readings, "
-            "not a continuous sensor stream. Check each station timestamp and "
-            "pollutant availability before analysis."
+        "notice": payload.get("notice") or (
+            "Station readings are periodically refreshed upstream, not a continuous sensor stream. "
+            "Check each station timestamp and pollutant availability before analysis."
         ),
     }
 
@@ -104,7 +103,9 @@ def live_pollution_weather_alignment(
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     stations = normalize_stations(
-        air_payload["stations"], air_payload.get("generated_at")
+        air_payload["stations"],
+        air_payload.get("generated_at"),
+        air_payload.get("source", "Unknown air-quality source"),
     )
     result = align_station_weather(
         stations,

@@ -2,7 +2,11 @@ from datetime import datetime, timezone
 from typing import Any
 
 
-def normalize_stations(stations: list[dict[str, Any]], source_time: str | None) -> list[dict[str, Any]]:
+def normalize_stations(
+    stations: list[dict[str, Any]],
+    source_time: str | None,
+    source_name: str = "OAQ Data Broker mirror",
+) -> list[dict[str, Any]]:
     retrieved_at = datetime.now(timezone.utc).isoformat()
     normalized = []
 
@@ -12,7 +16,7 @@ def normalize_stations(stations: list[dict[str, Any]], source_time: str | None) 
             pollutants = {}
 
         normalized.append({
-            "source": "OAQ Data Broker mirror",
+            "source": source_name,
             "retrieved_at_utc": retrieved_at,
             "source_snapshot_time": source_time,
             "station_id": station.get("id"),

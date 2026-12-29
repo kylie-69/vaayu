@@ -24,13 +24,13 @@ FIELDNAMES = [
 ]
 
 
-def build_rows(alignment, retrieved_at, city):
+def build_rows(alignment, retrieved_at, city, air_quality_source="OAQ Data Broker mirror (CPCB / Airnet / Aurassure)"):
     rows = []
     for record in alignment["records"]:
         match = record["weather_match"]
         rows.append({
             "retrieved_at_utc": retrieved_at,
-            "air_quality_source": "OAQ Data Broker mirror (CPCB / Airnet / Aurassure)",
+            "air_quality_source": air_quality_source,
             "weather_source": "Open-Meteo Forecast API",
             "city_filter": city,
             "station_id": record.get("station_id"),
@@ -186,14 +186,14 @@ def main():
         print(f"Dataset collection failed: {exc}", file=sys.stderr)
         raise SystemExit(1)
 
-    stations = normalize_stations(air_payload["stations"], air_payload.get("generated_at"))
+    stations = normalize_stations(air_payload["stations"], air_payload.get("generated_at"), air_payload.get("source", "Unknown air-quality source"))
     alignment = align_station_weather(
         stations,
         weather_payload,
         max_time_difference_minutes=args.max_time_difference_minutes,
     )
     retrieved_at = datetime.now(timezone.utc).isoformat()
-    rows = build_rows(alignment, retrieved_at, args.city)
+    rows = build_rows(alignment, retrieved_at, args.city, air_payload.get("source", "Unknown air-quality source"))
 
     output = Path(args.output)
     if not output.is_absolute():

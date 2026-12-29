@@ -10,6 +10,7 @@ on:
     paths:
       - "backend/app/services/**"
       - "backend/scripts/**"
+      - "backend/tests/**"
       - ".github/workflows/dataset-collection.yml"
 
 permissions:

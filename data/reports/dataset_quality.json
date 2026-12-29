@@ -122,62 +122,62 @@
     },
     "pollutants": {
       "co": {
-        "count": 0,
-        "min": null,
-        "max": null,
-        "mean": null,
-        "median": null
+        "count": 88,
+        "min": 3.0,
+        "max": 129.0,
+        "mean": 38.625,
+        "median": 34.0
       },
       "nh3": {
-        "count": 0,
-        "min": null,
-        "max": null,
-        "mean": null,
-        "median": null
+        "count": 75,
+        "min": 1.0,
+        "max": 19.0,
+        "mean": 9.187,
+        "median": 9.0
       },
       "no2": {
-        "count": 0,
-        "min": null,
-        "max": null,
-        "mean": null,
-        "median": null
+        "count": 88,
+        "min": 4.0,
+        "max": 106.0,
+        "mean": 36.17,
+        "median": 33.5
       },
       "o3": {
-        "count": 0,
-        "min": null,
-        "max": null,
-        "mean": null,
-        "median": null
+        "count": 89,
+        "min": 2.0,
+        "max": 101.0,
+        "mean": 34.258,
+        "median": 30.0
       },
       "pm10": {
-        "count": 0,
-        "min": null,
-        "max": null,
-        "mean": null,
-        "median": null
+        "count": 88,
+        "min": 42.0,
+        "max": 218.0,
+        "mean": 116.068,
+        "median": 117.0
       },
       "pm25": {
-        "count": 0,
-        "min": null,
-        "max": null,
-        "mean": null,
-        "median": null
+        "count": 86,
+        "min": 50.0,
+        "max": 282.0,
+        "mean": 141.116,
+        "median": 121.0
       },
       "so2": {
-        "count": 0,
-        "min": null,
-        "max": null,
-        "mean": null,
-        "median": null
+        "count": 76,
+        "min": 1.0,
+        "max": 74.0,
+        "mean": 13.289,
+        "median": 9.0
       }
     },
     "weather": {
       "boundary_layer_height": {
         "count": 91,
-        "min": 505.0,
-        "max": 505.0,
-        "mean": 505.0,
-        "median": 505.0
+        "min": 650.0,
+        "max": 650.0,
+        "mean": 650.0,
+        "median": 650.0
       },
       "cloud_cover": {
         "count": 91,
@@ -216,10 +216,10 @@
       },
       "surface_pressure": {
         "count": 91,
-        "min": 997.7,
-        "max": 997.7,
-        "mean": 997.7,
-        "median": 997.7
+        "min": 998.2,
+        "max": 998.2,
+        "mean": 998.2,
+        "median": 998.2
       },
       "temperature_2m": {
         "count": 91,
@@ -230,17 +230,17 @@
       },
       "wind_direction_10m": {
         "count": 91,
-        "min": 319.0,
-        "max": 319.0,
-        "mean": 319.0,
-        "median": 319.0
+        "min": 328.0,
+        "max": 328.0,
+        "mean": 328.0,
+        "median": 328.0
       },
       "wind_speed_10m": {
         "count": 91,
-        "min": 2.3,
-        "max": 2.3,
-        "mean": 2.3,
-        "median": 2.3
+        "min": 2.72,
+        "max": 2.72,
+        "mean": 2.72,
+        "median": 2.72
       }
     }
   }

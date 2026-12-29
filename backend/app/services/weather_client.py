@@ -47,6 +47,7 @@ def fetch_weather_forecast(
     latitude: float = 28.6139,
     longitude: float = 77.2090,
     forecast_hours: int = 72,
+    past_hours: int = 0,
 ) -> dict[str, Any]:
     params = {
         "latitude": latitude,
@@ -56,6 +57,8 @@ def fetch_weather_forecast(
         "timezone": "Asia/Kolkata",
         "wind_speed_unit": "ms",
     }
+    if past_hours > 0:
+        params["past_hours"] = past_hours
 
     try:
         with httpx.Client(
@@ -89,6 +92,7 @@ def fetch_weather_forecast(
         "timezone": payload.get("timezone"),
         "timezone_abbreviation": payload.get("timezone_abbreviation"),
         "forecast_hours": forecast_hours,
+        "past_hours": past_hours,
         "units": payload.get("hourly_units", {}),
         "records": normalize_hourly(payload["hourly"]),
         "generation_time_ms": payload.get("generationtime_ms"),

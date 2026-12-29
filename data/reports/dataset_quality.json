@@ -1,0 +1,247 @@
+{
+  "row_count": 91,
+  "unique_station_count": 91,
+  "rows_per_station": {
+    "Alipur, Delhi - DPCC": 1,
+    "Anand Vihar, Delhi - DPCC": 1,
+    "Ashok Vihar, Delhi - DPCC": 1,
+    "Aya Nagar, Delhi - IITM": 1,
+    "Badarpur, Delhi-DPCC": 1,
+    "Bawana, Delhi - DPCC": 1,
+    "Burari Crossing, Delhi - IITM": 1,
+    "Burari, Delhi-DPCC": 1,
+    "CRRI Mathura Road, Delhi - IITM": 1,
+    "Cantonment Area, Delhi - DPCC": 1,
+    "Chandni Chowk, Delhi - IITM": 1,
+    "Chhawla, Delhi-DPCC": 1,
+    "Commonwealth Sports Complex, Delhi - DPCC": 1,
+    "DTU, Delhi - CPCB": 1,
+    "Dasna Dehat, Ghaziabad-UPPCB": 1,
+    "Dr. Karni Singh Shooting Range, Delhi - DPCC": 1,
+    "Duhai, Ghaziabad-UPPCB": 1,
+    "Dwarka-Sector 8, Delhi - DPCC": 1,
+    "Gaur Yamuna City, Greater Noida-UPPCB": 1,
+    "Gautam Buddha University, Greater Noida-UPPCB": 1,
+    "Ghodi Bachheda, Greater Noida-UPPCB": 1,
+    "Ghoga, Delhi-DPCC": 1,
+    "Ghummanhera, Delhi-DPCC": 1,
+    "Govindpuram, Ghaziabad - UPPCB": 1,
+    "IGI Airport (T3), Delhi - IITM": 1,
+    "IGNOU_Maidan Garhi, Delhi - DPCC": 1,
+    "IHBAS, Dilshad Garden, Delhi - CPCB": 1,
+    "IIT Delhi, Delhi - IITM": 1,
+    "IMD Lodhi Road, Delhi - IITM": 1,
+    "ITO, Delhi - CPCB": 1,
+    "Indirapuram, Ghaziabad - UPPCB": 1,
+    "JNU, Delhi - DPCC": 1,
+    "Jahangirpuri, Delhi - DPCC": 1,
+    "Jawaharlal Nehru Stadium, Delhi - DPCC": 1,
+    "Jharoda Kalan, Delhi-DPCC": 1,
+    "Karala, Delhi-DPCC": 1,
+    "Knowledge Park - V, Greater Noida - UPPCB": 1,
+    "Knowledge Park-III, Greater Noida - UPPCB": 1,
+    "Lodhi Road, Delhi - IITM": 1,
+    "Loni, Ghaziabad - UPPCB": 1,
+    "Maidan Garhi, Delhi-DPCC": 1,
+    "Major Dhyan Chand National Stadium, Delhi - DPCC": 1,
+    "Mandir Marg, Delhi - DPCC": 1,
+    "Mundka, Delhi - DPCC": 1,
+    "NIH Narela, Delhi - DPCC": 1,
+    "NISE Gwal Pahari, Gurugram - IITM": 1,
+    "NSIT Dwarka, Delhi - CPCB": 1,
+    "NSUT Jaffarpur, Delhi - DPCC": 1,
+    "Najafgarh, Delhi - DPCC": 1,
+    "Nangloi, Delhi-DPCC": 1,
+    "Narela, Delhi - DPCC": 1,
+    "Nehru Nagar, Delhi - DPCC": 1,
+    "New Industrial Town, Faridabad - HSPCB": 1,
+    "New Tehsil-Loni, Ghaziabad-UPPCB": 1,
+    "North Campus, DU, Delhi - IITM": 1,
+    "Okhla Phase-2, Delhi - DPCC": 1,
+    "Patparganj, Delhi - DPCC": 1,
+    "Punjabi Bagh, Delhi - DPCC": 1,
+    "Pusa, Delhi - DPCC": 1,
+    "Pusa, Delhi - IITM": 1,
+    "R K Puram, Delhi - DPCC": 1,
+    "Rauni, Greater Noida-UPPCB": 1,
+    "Rohini, Delhi - DPCC": 1,
+    "Sanjay Nagar, Ghaziabad - UPPCB": 1,
+    "Sector 11, Faridabad - HSPCB": 1,
+    "Sector 30, Faridabad - HSPCB": 1,
+    "Sector-1, Noida - UPPCB": 1,
+    "Sector-110, Noida-UPPCB": 1,
+    "Sector-116, Noida - UPPCB": 1,
+    "Sector-125, Noida - UPPCB": 1,
+    "Sector-143, Noida-UPPCB": 1,
+    "Sector-150, Noida-UPPCB": 1,
+    "Sector-39, Noida-UPPCB": 1,
+    "Sector-51, Gurugram - HSPCB": 1,
+    "Sector-62, Noida - IITM": 1,
+    "Shadipur, Delhi - CPCB": 1,
+    "Shiv Nadar University, Greater Noida-UPPCB": 1,
+    "Sirifort, Delhi - CPCB": 1,
+    "Sonia Vihar, Delhi - DPCC": 1,
+    "Sri Aurobindo Marg, Delhi - DPCC": 1,
+    "Talkatora Garden, Delhi - DPCC": 1,
+    "Teri Gram, Gurugram - HSPCB": 1,
+    "Tikri Kalan, Delhi-DPCC": 1,
+    "Uttam Nagar, Delhi-DPCC": 1,
+    "Vasundhara Enclave, Delhi - DPCC": 1,
+    "Vasundhara, Ghaziabad - UPPCB": 1,
+    "Ved Vihar-Loni, Ghaziabad - UPPCB": 1,
+    "Vikas Sadan, Gurugram - HSPCB": 1,
+    "Vivek Vihar, Delhi - DPCC": 1,
+    "Wave City, Ghaziabad - UPPCB": 1,
+    "Wazirpur, Delhi - DPCC": 1
+  },
+  "missing_values": {
+    "aqi": {
+      "count": 2,
+      "percentage": 2.2
+    },
+    "aqi_band": {
+      "count": 2,
+      "percentage": 2.2
+    }
+  },
+  "duplicate_key_count": 0,
+  "invalid_observation_timestamp_count": 0,
+  "invalid_weather_timestamp_count": 0,
+  "weather_match": {
+    "matched_rows": 91,
+    "unmatched_rows": 0,
+    "coverage_percentage": 100.0
+  },
+  "numeric_summary": {
+    "aqi": {
+      "count": 89,
+      "min": 54.0,
+      "max": 282.0,
+      "mean": 148.82,
+      "median": 134.0
+    },
+    "pollutants": {
+      "co": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "median": null
+      },
+      "nh3": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "median": null
+      },
+      "no2": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "median": null
+      },
+      "o3": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "median": null
+      },
+      "pm10": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "median": null
+      },
+      "pm25": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "median": null
+      },
+      "so2": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "median": null
+      }
+    },
+    "weather": {
+      "boundary_layer_height": {
+        "count": 91,
+        "min": 505.0,
+        "max": 505.0,
+        "mean": 505.0,
+        "median": 505.0
+      },
+      "cloud_cover": {
+        "count": 91,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "dew_point_2m": {
+        "count": 91,
+        "min": 6.0,
+        "max": 6.0,
+        "mean": 6.0,
+        "median": 6.0
+      },
+      "precipitation": {
+        "count": 91,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "relative_humidity_2m": {
+        "count": 91,
+        "min": 60.0,
+        "max": 60.0,
+        "mean": 60.0,
+        "median": 60.0
+      },
+      "shortwave_radiation": {
+        "count": 91,
+        "min": 53.0,
+        "max": 53.0,
+        "mean": 53.0,
+        "median": 53.0
+      },
+      "surface_pressure": {
+        "count": 91,
+        "min": 997.7,
+        "max": 997.7,
+        "mean": 997.7,
+        "median": 997.7
+      },
+      "temperature_2m": {
+        "count": 91,
+        "min": 13.6,
+        "max": 13.6,
+        "mean": 13.6,
+        "median": 13.6
+      },
+      "wind_direction_10m": {
+        "count": 91,
+        "min": 319.0,
+        "max": 319.0,
+        "mean": 319.0,
+        "median": 319.0
+      },
+      "wind_speed_10m": {
+        "count": 91,
+        "min": 2.3,
+        "max": 2.3,
+        "mean": 2.3,
+        "median": 2.3
+      }
+    }
+  }
+}

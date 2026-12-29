@@ -1,0 +1,30 @@
+{
+  "task": "next_available_observation_AQI",
+  "split": "chronological per station; final 20% of pairs used for testing",
+  "train_fraction": 0.8,
+  "test_pair_count": 0,
+  "horizon_minutes": {
+    "min": null,
+    "median": null,
+    "max": null
+  },
+  "baselines": {
+    "persistence": {
+      "count": 0,
+      "mae": null,
+      "rmse": null
+    },
+    "rolling_mean_3": {
+      "count": 0,
+      "mae": null,
+      "rmse": null
+    }
+  },
+  "stations": {},
+  "limitations": [
+    "This predicts the next available station observation, not a fixed one-hour horizon.",
+    "Only past and current AQI values are used; this is a baseline, not a trained weather-aware model.",
+    "Stations with too few observations may have no test pairs.",
+    "Metrics are descriptive and depend on upstream AQI conventions and observation cadence."
+  ]
+}

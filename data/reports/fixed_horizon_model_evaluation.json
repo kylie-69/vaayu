@@ -1,0 +1,58 @@
+{
+  "task": "fixed_horizon_AQI_forecasting",
+  "status": "skipped",
+  "horizons": {
+    "60": {
+      "horizon_minutes": 60,
+      "model": "RandomForestRegressor",
+      "feature_names": [
+        "origin_aqi",
+        "origin_observation_age_minutes",
+        "forecast_lead_minutes",
+        "weather_grid_latitude",
+        "weather_grid_longitude",
+        "forecast_temperature_2m",
+        "forecast_relative_humidity_2m",
+        "forecast_dew_point_2m",
+        "forecast_wind_speed_10m",
+        "forecast_wind_direction_10m",
+        "forecast_surface_pressure",
+        "forecast_precipitation",
+        "forecast_cloud_cover",
+        "forecast_boundary_layer_height",
+        "forecast_shortwave_radiation"
+      ],
+      "sample_count": 0,
+      "train_count": 0,
+      "test_count": 0,
+      "status": "skipped",
+      "reason": "Need at least 20 training samples and one test sample; got 0 train and 0 test."
+    },
+    "180": {
+      "horizon_minutes": 180,
+      "model": "RandomForestRegressor",
+      "feature_names": [
+        "origin_aqi",
+        "origin_observation_age_minutes",
+        "forecast_lead_minutes",
+        "weather_grid_latitude",
+        "weather_grid_longitude",
+        "forecast_temperature_2m",
+        "forecast_relative_humidity_2m",
+        "forecast_dew_point_2m",
+        "forecast_wind_speed_10m",
+        "forecast_wind_direction_10m",
+        "forecast_surface_pressure",
+        "forecast_precipitation",
+        "forecast_cloud_cover",
+        "forecast_boundary_layer_height",
+        "forecast_shortwave_radiation"
+      ],
+      "sample_count": 0,
+      "train_count": 0,
+      "test_count": 0,
+      "status": "skipped",
+      "reason": "Need at least 20 training samples and one test sample; got 0 train and 0 test."
+    }
+  }
+}

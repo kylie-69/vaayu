@@ -67,7 +67,7 @@ def normalize_cpcb_station(record: dict[str, Any]) -> dict[str, Any]:
             if not key or not isinstance(values, dict):
                 continue
             average = values.get("avg")
-            pollutants[key] = {"value": average} if average is not None else {}
+            pollutants[key] = average
     station_name = record.get("station") or "Unknown CPCB station"
     return {
         "id": station_name,

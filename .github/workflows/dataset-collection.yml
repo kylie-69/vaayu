@@ -8,11 +8,8 @@ on:
     branches:
       - main
     paths:
-      - "backend/app/services/oaq_client.py"
-      - "backend/app/services/normalizer.py"
-      - "backend/app/services/weather_client.py"
-      - "backend/app/services/alignment.py"
-      - "backend/scripts/collect_aligned_dataset.py"
+      - "backend/app/services/**"
+      - "backend/scripts/**"
       - ".github/workflows/dataset-collection.yml"
 
 permissions:

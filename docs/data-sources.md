@@ -11,22 +11,31 @@ This note records candidate providers and current integration status. Provider c
 - Data-source notes: https://oaq.pages.dev/docs/data-sources/
 - **Access:** public read-only JSON; no API key required.
 - **Coverage:** the mirror reports roughly 650 stations across India and refreshes its snapshot hourly.
-- **Current VAAYU use:** the FastAPI endpoint and CSV downloader read the station snapshot and filter Delhi NCR locations.
-- **Important limitation:** this is an unofficial mirror, not the original monitoring authority. Its snapshot is hourly and may omit stations or pollutants. VAAYU preserves source snapshot time and station timestamps; users should cross-check important results against original provider records.
+- **Current VAAYU use:** primary source for station snapshots.
+- **Observed reliability issue:** GitHub Actions returned HTTP 404 for the documented JSON snapshot endpoint on 29 December 2026. VAAYU now falls back to CPCB station data if this source errors or returns no matching stations.
+- **Important limitation:** this is an unofficial mirror, not the original monitoring authority. Its snapshot is hourly and may omit stations or pollutants.
 
-### CPCB / data.gov.in — alternative official API
+### CPCB stations via India API (data.gov.in) — fallback integration
+
+- API documentation: https://api.dharun.dev/docs/air-quality
+- Endpoint: https://api.dharun.dev/v1/air-quality?city=Delhi
+- **Access:** no API key required for normal use; the provider documents rate limits.
+- **Underlying source:** CPCB real-time monitoring data published on data.gov.in under the Government Open Data License - India.
+- **Current VAAYU use:** fallback for Delhi, Gurugram, Faridabad, Ghaziabad, Noida, and Greater Noida when the OAQ mirror is unavailable.
+- **Important limitation:** this is a third-party API serving CPCB data, not a direct CPCB endpoint. The pollutant min/max/avg values are CPCB pollutant sub-indices, not raw concentration measurements. VAAYU retains them as sub-index values and does not label them as µg/m³ concentrations.
+
+### CPCB / data.gov.in — direct API option
 
 - Catalogue: https://data.gov.in/catalog/real-time-air-quality-index
 - Resource page: https://data.gov.in/resource/real-time-air-quality-index-various-locations
-- The resource API uses a data.gov.in API key.
-- **Potential use:** direct official resource access and independent cross-checking once credentials are available.
-- **Status:** not required by the current prototype integration.
+- The direct resource API requires a data.gov.in API key.
+- **Potential use:** remove the third-party fallback dependency once credentials and direct-response normalization are configured.
 
 ### OpenAQ — supplementary source
 
 - API documentation: https://docs.openaq.org/
 - **Potential use:** additional measurements and station metadata where coverage is available.
-- **Caution:** confirm current API access requirements, Delhi/NCR coverage, units, and provider history before depending on it.
+- **Caution:** OpenAQ reports pollutant concentrations rather than CPCB AQI. Confirm access requirements, Delhi/NCR coverage, units, and provider history before using it as a separate source.
 
 ## 2. Meteorology
 
@@ -60,18 +69,19 @@ Potential variables include 2 m temperature, dew point, surface pressure, 10 m w
 
 ## 4. Ingestion and data-quality rules
 
-- Preserve provider, station ID, coordinates, observation timestamp, source snapshot timestamp, pollutant parameter, unit, and retrieval time wherever supplied.
+- Preserve provider, station ID, coordinates, observation timestamp, source snapshot time, pollutant parameter, unit or index type, and retrieval time wherever supplied.
 - Normalize timestamps to UTC internally while retaining original timestamps and timezone metadata.
 - Do not silently interpolate long gaps or merge different averaging periods.
-- Keep AQI, pollutant concentrations, reanalysis, forecast products, fire detections, and VAAYU-derived indicators distinct.
+- Keep AQI, pollutant concentrations, pollutant sub-indices, reanalysis, forecast products, fire detections, and VAAYU-derived indicators distinct.
 - Record retrieval time separately from observation/valid time.
 - Do not treat missing pollutant values as zero.
-- Verify provider terms, API limits, and attribution requirements before production use.
+- Verify provider terms, API limits, and attribution requirements before scientific or production use.
 
 ## References
 
 - OAQ API: https://oaq.pages.dev/docs/api/
 - OAQ data sources and refresh process: https://oaq.pages.dev/docs/data-sources/
+- India API CPCB air quality endpoint: https://api.dharun.dev/docs/air-quality
 - CPCB / data.gov.in: https://data.gov.in/catalog/real-time-air-quality-index
 - OpenAQ: https://docs.openaq.org/
 - Copernicus ERA5: https://confluence.ecmwf.int/pages/viewpage.action?pageId=638829720

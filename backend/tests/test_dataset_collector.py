@@ -111,3 +111,19 @@ def test_build_rows_records_selected_air_quality_source():
     )
 
     assert rows[0]["air_quality_source"] == "CPCB monitoring stations via India API (data.gov.in)"
+
+
+
+def test_append_unique_rows_refreshes_existing_observation_payload(tmp_path):
+    output = tmp_path / "history.csv"
+    first = build_rows(sample_alignment(), "2026-12-28T04:30:00+00:00", "Delhi NCR")
+    changed_alignment = sample_alignment()
+    changed_alignment["records"][0]["pollutants"] = {"pm25": 91}
+    changed = build_rows(changed_alignment, "2026-12-28T05:30:00+00:00", "Delhi NCR")
+
+    assert append_unique_rows(output, first) == 1
+    assert append_unique_rows(output, changed) == 0
+
+    content = output.read_text(encoding="utf-8")
+    assert '"pm25": 91' in content
+    assert '"pm25": 75' not in content

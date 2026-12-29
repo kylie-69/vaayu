@@ -99,3 +99,15 @@ def test_forecast_archive_deduplicates_same_issue_station_and_valid_time(tmp_pat
     output = tmp_path / "forecast.csv"
     assert append_unique_forecast_rows(output, [row]) == 1
     assert append_unique_forecast_rows(output, [row]) == 0
+
+
+
+def test_build_rows_records_selected_air_quality_source():
+    rows = build_rows(
+        sample_alignment(),
+        "2026-12-29T12:30:00Z",
+        "Delhi NCR",
+        "CPCB monitoring stations via India API (data.gov.in)",
+    )
+
+    assert rows[0]["air_quality_source"] == "CPCB monitoring stations via India API (data.gov.in)"

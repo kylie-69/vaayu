@@ -1,3 +1,6 @@
+import csv
+import json
+
 from scripts.collect_aligned_dataset import append_unique_rows, build_rows
 
 
@@ -124,6 +127,7 @@ def test_append_unique_rows_refreshes_existing_observation_payload(tmp_path):
     assert append_unique_rows(output, first) == 1
     assert append_unique_rows(output, changed) == 0
 
-    content = output.read_text(encoding="utf-8")
-    assert '"pm25": 91' in content
-    assert '"pm25": 75' not in content
+    with output.open("r", newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    assert len(rows) == 1
+    assert json.loads(rows[0]["pollutants"])["pm25"] == 91

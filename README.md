@@ -67,7 +67,8 @@ Candidate providers and their intended roles are documented in **[Data Sources](
 
 | Source | Intended use |
 |---|---|
-| OAQ public mirror (CPCB / Airnet / Aurassure) | Hourly station snapshots |
+| OAQ public mirror (CPCB / Airnet / Aurassure) | Primary hourly station snapshot; availability is monitored |
+| CPCB station data via India API (data.gov.in) | Fallback station AQI and pollutant sub-index snapshot |
 | OpenAQ | Supplementary measurements and cross-checks |
 | Open-Meteo | 72-hour hourly weather-model forecast fields |
 | Copernicus ERA5 | Historical meteorology and atmospheric context |
@@ -154,17 +155,25 @@ vaayu/
    - Delhi NCR air-quality snapshot: http://127.0.0.1:8000/api/v1/air-quality/live
    - API documentation: http://127.0.0.1:8000/docs
 
-### Collect air-quality history
+### Collect aligned pollution-weather history
 
 From the `backend/` directory:
 
 ```bash
-python scripts/fetch_air_quality.py --city "Delhi NCR"
+python scripts/collect_aligned_dataset.py --city "Delhi NCR" --output ../../data/history/pollution_weather_history.csv
 ```
 
-The collector appends new station observations to `data/raw/air_quality_history.csv` and skips records already present for the same station, source snapshot, and observation timestamp. Use `--overwrite` only when you intentionally want to replace the local file.
+The collector retrieves a station snapshot, fetches recent and forecast weather, aligns records by timestamp, and stores provider and retrieval metadata. Existing station-observation/weather keys are refreshed when their payload changes; new keys are appended. The scheduled GitHub Actions workflow runs hourly and persists the history, feature tables, and quality/model reports. The primary OAQ mirror may be unavailable; the CPCB fallback is retried for transient HTTP 429, 5xx, and transport failures.
 
-Run the command periodically (the upstream mirror refreshes hourly) to build a time series. This does not recover observations from before collection began.
+### Run backend tests
+
+From the `backend/` directory:
+
+```bash
+pytest -q
+```
+
+A separate GitHub Actions workflow runs the backend test suite on backend code changes and pull requests, without triggering a live dataset collection.
 
 ### Run tests
 
@@ -177,7 +186,7 @@ pytest -q
 ## Current implementation
 
 - FastAPI application with root, health-check, live air-quality, 72-hour weather forecast, and live pollution-weather alignment endpoints.
-- Keyless OAQ public snapshot client for station-level readings.
+- Keyless OAQ public snapshot client with a retried CPCB/data.gov.in fallback for station-level readings.
 - Delhi NCR / city filtering with isolated unit tests.
 - Station and pollutant snapshot normalization with unit tests.
 - Open-Meteo hourly weather ingestion for temperature, humidity, dew point, wind, pressure, precipitation, cloud cover, boundary-layer height, and solar radiation.

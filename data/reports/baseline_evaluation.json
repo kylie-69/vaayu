@@ -2,7 +2,7 @@
   "task": "next_available_observation_AQI",
   "split": "chronological per station; final 20% of pairs used for testing",
   "train_fraction": 0.8,
-  "test_pair_count": 269,
+  "test_pair_count": 357,
   "horizon_minutes": {
     "min": 60.0,
     "median": 60.0,
@@ -10,869 +10,869 @@
   },
   "baselines": {
     "persistence": {
-      "count": 269,
-      "mae": 1.755,
-      "rmse": 2.272
+      "count": 357,
+      "mae": 1.731,
+      "rmse": 2.308
     },
     "rolling_mean_3": {
-      "count": 269,
-      "mae": 3.985,
-      "rmse": 5.38
+      "count": 357,
+      "mae": 3.735,
+      "rmse": 5.017
     }
   },
   "stations": {
     "Alipur, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 2.333,
-        "rmse": 2.38
+        "count": 4,
+        "mae": 2.25,
+        "rmse": 2.291
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 5.333,
-        "rmse": 5.464
+        "count": 4,
+        "mae": 5.0,
+        "rmse": 5.137
       }
     },
     "Anand Vihar, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 2.333,
-        "rmse": 2.517
+        "count": 4,
+        "mae": 2.5,
+        "rmse": 2.646
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 5.778,
-        "rmse": 5.938
+        "count": 4,
+        "mae": 5.5,
+        "rmse": 5.647
       }
     },
     "Ashok Vihar, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.667,
-        "rmse": 1.732
+        "count": 4,
+        "mae": 1.5,
+        "rmse": 1.581
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 4.333,
-        "rmse": 4.468
+        "count": 4,
+        "mae": 3.833,
+        "rmse": 4.041
       }
     },
     "Aya Nagar, Delhi - IITM": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 4.0,
-        "rmse": 4.546
+        "count": 4,
+        "mae": 3.5,
+        "rmse": 4.062
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 5.333,
-        "rmse": 6.572
+        "count": 4,
+        "mae": 5.917,
+        "rmse": 6.862
       }
     },
     "Badarpur, Delhi-DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 2.0,
-        "rmse": 2.0
+        "count": 4,
+        "mae": 2.25,
+        "rmse": 2.291
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 4.333,
-        "rmse": 4.359
+        "count": 4,
+        "mae": 4.5,
+        "rmse": 4.528
       }
     },
     "Bawana, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.333,
-        "rmse": 1.633
+        "count": 4,
+        "mae": 1.25,
+        "rmse": 1.5
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 3.778,
-        "rmse": 4.018
+        "count": 4,
+        "mae": 3.25,
+        "rmse": 3.578
       }
     },
     "Burari Crossing, Delhi - IITM": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.333,
-        "rmse": 1.826
+        "count": 4,
+        "mae": 2.0,
+        "rmse": 2.55
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.111,
-        "rmse": 2.95
+        "count": 4,
+        "mae": 2.5,
+        "rmse": 3.145
       }
     },
     "Burari, Delhi-DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 1.0,
         "rmse": 1.0
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.222,
-        "rmse": 2.244
+        "count": 4,
+        "mae": 2.167,
+        "rmse": 2.186
       }
     },
     "CRRI Mathura Road, Delhi - IITM": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 3.333,
-        "rmse": 3.742
+        "count": 4,
+        "mae": 3.5,
+        "rmse": 3.808
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 6.778,
-        "rmse": 6.973
+        "count": 4,
+        "mae": 7.0,
+        "rmse": 7.153
       }
     },
     "Cantonment Area, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 3.0,
-        "rmse": 3.109
+        "rmse": 3.082
       },
       "rolling_mean_3": {
-        "count": 3,
+        "count": 4,
         "mae": 6.333,
-        "rmse": 6.426
+        "rmse": 6.403
       }
     },
     "Chandni Chowk, Delhi - IITM": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.667,
-        "rmse": 1.732
+        "count": 4,
+        "mae": 2.25,
+        "rmse": 2.5
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.889,
-        "rmse": 2.969
+        "count": 4,
+        "mae": 3.667,
+        "rmse": 3.951
       }
     },
     "Chhawla, Delhi-DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.333,
-        "rmse": 1.826
+        "count": 4,
+        "mae": 1.0,
+        "rmse": 1.581
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 3.0,
-        "rmse": 3.967
+        "count": 4,
+        "mae": 2.417,
+        "rmse": 3.452
       }
     },
     "Commonwealth Sports Complex, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 2.0,
-        "rmse": 2.449
+        "rmse": 2.345
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 5.333,
-        "rmse": 5.598
+        "count": 4,
+        "mae": 4.75,
+        "rmse": 5.074
       }
     },
     "DTU, Delhi - CPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 3.333,
-        "rmse": 3.367
+        "count": 4,
+        "mae": 2.75,
+        "rmse": 2.958
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 6.778,
-        "rmse": 6.801
+        "count": 4,
+        "mae": 6.25,
+        "rmse": 6.336
       }
     },
     "Dasna Dehat, Ghaziabad-UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.0,
-        "rmse": 1.0
+        "count": 4,
+        "mae": 1.25,
+        "rmse": 1.323
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.667,
-        "rmse": 2.762
+        "count": 4,
+        "mae": 2.75,
+        "rmse": 2.824
       }
     },
     "Dr. Karni Singh Shooting Range, Delhi - DPCC": {
-      "available_pairs": 4,
+      "available_pairs": 5,
       "test_pairs": 1,
       "persistence": {
         "count": 1,
-        "mae": 2.0,
-        "rmse": 2.0
+        "mae": 4.0,
+        "rmse": 4.0
       },
       "rolling_mean_3": {
         "count": 1,
-        "mae": 5.0,
-        "rmse": 5.0
+        "mae": 6.667,
+        "rmse": 6.667
       }
     },
     "Duhai, Ghaziabad-UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 1.0,
         "rmse": 1.0
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.222,
-        "rmse": 2.244
+        "count": 4,
+        "mae": 2.167,
+        "rmse": 2.186
       }
     },
     "Dwarka-Sector 8, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.667,
-        "rmse": 2.38
+        "count": 4,
+        "mae": 1.25,
+        "rmse": 2.062
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 3.333,
-        "rmse": 4.405
+        "count": 4,
+        "mae": 2.583,
+        "rmse": 3.819
       }
     },
     "Gaur Yamuna City, Greater Noida-UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 0.667,
-        "rmse": 0.816
+        "count": 4,
+        "mae": 1.0,
+        "rmse": 1.225
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 1.444,
-        "rmse": 1.453
+        "count": 4,
+        "mae": 1.833,
+        "rmse": 1.958
       }
     },
     "Gautam Buddha University, Greater Noida-UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 0.667,
-        "rmse": 0.816
+        "count": 4,
+        "mae": 0.5,
+        "rmse": 0.707
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 1.667,
-        "rmse": 1.816
+        "count": 4,
+        "mae": 1.417,
+        "rmse": 1.607
       }
     },
     "Ghodi Bachheda, Greater Noida-UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 1.0,
         "rmse": 1.0
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 1.667,
-        "rmse": 1.689
+        "count": 4,
+        "mae": 1.75,
+        "rmse": 1.772
       }
     },
     "Ghoga, Delhi-DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 5.0,
-        "rmse": 5.26
+        "count": 4,
+        "mae": 6.75,
+        "rmse": 7.533
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 5.111,
-        "rmse": 5.263
+        "count": 4,
+        "mae": 5.917,
+        "rmse": 6.176
       }
     },
     "Ghummanhera, Delhi-DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 1.0,
-        "rmse": 1.291
+        "rmse": 1.225
       },
       "rolling_mean_3": {
-        "count": 3,
+        "count": 4,
         "mae": 1.667,
-        "rmse": 1.991
+        "rmse": 1.915
       }
     },
     "Govindpuram, Ghaziabad - UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 1.0,
         "rmse": 1.0
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.111,
-        "rmse": 2.117
+        "count": 4,
+        "mae": 2.083,
+        "rmse": 2.088
       }
     },
     "IGI Airport (T3), Delhi - IITM": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.0,
-        "rmse": 1.291
+        "count": 4,
+        "mae": 0.75,
+        "rmse": 1.118
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 1.667,
-        "rmse": 2.046
+        "count": 4,
+        "mae": 1.417,
+        "rmse": 1.803
       }
     },
     "IGNOU_Maidan Garhi, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 3.0,
-        "rmse": 3.317
+        "count": 4,
+        "mae": 2.25,
+        "rmse": 2.872
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 6.111,
-        "rmse": 6.495
+        "count": 4,
+        "mae": 4.75,
+        "rmse": 5.635
       }
     },
     "IHBAS, Dilshad Garden, Delhi - CPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.0,
-        "rmse": 1.0
+        "count": 4,
+        "mae": 1.25,
+        "rmse": 1.323
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.111,
-        "rmse": 2.117
+        "count": 4,
+        "mae": 2.333,
+        "rmse": 2.369
       }
     },
     "IIT Delhi, Delhi - IITM": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 2.0,
-        "rmse": 2.16
+        "rmse": 2.121
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 4.111,
-        "rmse": 5.088
+        "count": 4,
+        "mae": 3.333,
+        "rmse": 4.435
       }
     },
     "IMD Lodhi Road, Delhi - IITM": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 1.0,
-        "rmse": 1.291
+        "rmse": 1.225
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.556,
-        "rmse": 2.755
+        "count": 4,
+        "mae": 2.0,
+        "rmse": 2.392
       }
     },
     "ITO, Delhi - CPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 2.333,
-        "rmse": 2.38
+        "count": 4,
+        "mae": 2.25,
+        "rmse": 2.291
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 16.444,
-        "rmse": 23.578
+        "count": 4,
+        "mae": 13.5,
+        "rmse": 20.552
       }
     },
     "Indirapuram, Ghaziabad - UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.333,
-        "rmse": 1.633
+        "count": 4,
+        "mae": 1.75,
+        "rmse": 2.062
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.0,
-        "rmse": 2.126
+        "count": 4,
+        "mae": 2.583,
+        "rmse": 2.843
       }
     },
     "JNU, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.667,
-        "rmse": 1.915
+        "count": 4,
+        "mae": 1.5,
+        "rmse": 1.732
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 4.778,
-        "rmse": 5.866
+        "count": 4,
+        "mae": 3.917,
+        "rmse": 5.123
       }
     },
     "Jahangirpuri, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 2.0,
-        "rmse": 2.582
+        "count": 4,
+        "mae": 1.5,
+        "rmse": 2.236
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 6.0,
-        "rmse": 6.588
+        "count": 4,
+        "mae": 4.667,
+        "rmse": 5.715
       }
     },
     "Jawaharlal Nehru Stadium, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 2.667,
-        "rmse": 2.944
+        "count": 4,
+        "mae": 2.0,
+        "rmse": 2.55
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 6.778,
-        "rmse": 7.042
+        "count": 4,
+        "mae": 5.5,
+        "rmse": 6.155
       }
     },
     "Jharoda Kalan, Delhi-DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 1.0,
         "rmse": 1.0
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 1.111,
-        "rmse": 1.247
+        "count": 4,
+        "mae": 1.333,
+        "rmse": 1.472
       }
     },
     "Karala, Delhi-DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 0.0,
         "rmse": 0.0
       },
       "rolling_mean_3": {
-        "count": 3,
+        "count": 4,
         "mae": 0.0,
         "rmse": 0.0
       }
     },
     "Knowledge Park - V, Greater Noida - UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 3.333,
-        "rmse": 3.464
+        "count": 4,
+        "mae": 3.5,
+        "rmse": 3.606
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 8.222,
-        "rmse": 8.576
+        "count": 4,
+        "mae": 8.0,
+        "rmse": 8.283
       }
     },
     "Knowledge Park-III, Greater Noida - UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 0.667,
-        "rmse": 0.816
+        "count": 4,
+        "mae": 0.5,
+        "rmse": 0.707
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 1.111,
-        "rmse": 1.155
+        "count": 4,
+        "mae": 1.0,
+        "rmse": 1.054
       }
     },
     "Lodhi Road, Delhi - IITM": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.0,
-        "rmse": 1.0
+        "count": 4,
+        "mae": 0.75,
+        "rmse": 0.866
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.0,
-        "rmse": 2.0
+        "count": 4,
+        "mae": 1.75,
+        "rmse": 1.803
       }
     },
     "Loni, Ghaziabad - UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.0,
-        "rmse": 1.0
+        "count": 4,
+        "mae": 1.25,
+        "rmse": 1.323
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.111,
-        "rmse": 2.117
+        "count": 4,
+        "mae": 2.333,
+        "rmse": 2.369
       }
     },
     "Maidan Garhi, Delhi-DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.333,
-        "rmse": 1.414
+        "count": 4,
+        "mae": 1.25,
+        "rmse": 1.323
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 3.0,
-        "rmse": 3.085
+        "count": 4,
+        "mae": 2.75,
+        "rmse": 2.853
       }
     },
     "Major Dhyan Chand National Stadium, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 3.667,
-        "rmse": 3.873
+        "count": 4,
+        "mae": 3.25,
+        "rmse": 3.5
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 8.556,
-        "rmse": 8.737
+        "count": 4,
+        "mae": 7.583,
+        "rmse": 7.918
       }
     },
     "Mandir Marg, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 3.667,
-        "rmse": 3.873
+        "count": 4,
+        "mae": 3.25,
+        "rmse": 3.5
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 8.333,
-        "rmse": 8.47
+        "count": 4,
+        "mae": 7.417,
+        "rmse": 7.697
       }
     },
     "Mundka, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 0.667,
-        "rmse": 0.816
+        "count": 4,
+        "mae": 0.75,
+        "rmse": 0.866
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 0.778,
-        "rmse": 0.793
+        "count": 4,
+        "mae": 1.0,
+        "rmse": 1.08
       }
     },
     "NIH Narela, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 2.667,
-        "rmse": 2.708
+        "count": 4,
+        "mae": 2.75,
+        "rmse": 2.784
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 5.778,
-        "rmse": 5.793
+        "count": 4,
+        "mae": 5.833,
+        "rmse": 5.845
       }
     },
     "NISE Gwal Pahari, Gurugram - IITM": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.0,
-        "rmse": 1.732
+        "count": 4,
+        "mae": 0.75,
+        "rmse": 1.5
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 3.667,
-        "rmse": 4.435
+        "count": 4,
+        "mae": 2.75,
+        "rmse": 3.841
       }
     },
     "NSIT Dwarka, Delhi - CPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 0.333,
-        "rmse": 0.577
+        "count": 4,
+        "mae": 1.0,
+        "rmse": 1.581
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 0.889,
-        "rmse": 0.981
+        "count": 4,
+        "mae": 1.583,
+        "rmse": 2.021
       }
     },
     "NSUT Jaffarpur, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 3.0,
-        "rmse": 3.109
+        "rmse": 3.082
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 4.889,
-        "rmse": 5.142
+        "count": 4,
+        "mae": 5.25,
+        "rmse": 5.465
       }
     },
     "Najafgarh, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.667,
-        "rmse": 1.732
+        "count": 4,
+        "mae": 1.5,
+        "rmse": 1.581
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.556,
+        "count": 4,
+        "mae": 2.667,
         "rmse": 3.0
       }
     },
     "Nangloi, Delhi-DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 1.0,
         "rmse": 1.0
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.111,
-        "rmse": 2.117
+        "count": 4,
+        "mae": 2.083,
+        "rmse": 2.088
       }
     },
     "Narela, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.333,
-        "rmse": 1.633
-      },
-      "rolling_mean_3": {
-        "count": 3,
-        "mae": 4.444,
-        "rmse": 5.106
-      }
-    },
-    "Nehru Nagar, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
-      "persistence": {
-        "count": 3,
-        "mae": 1.667,
+        "count": 4,
+        "mae": 1.5,
         "rmse": 1.732
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 3.889,
-        "rmse": 4.468
+        "count": 4,
+        "mae": 4.167,
+        "rmse": 4.726
+      }
+    },
+    "Nehru Nagar, Delhi - DPCC": {
+      "available_pairs": 16,
+      "test_pairs": 4,
+      "persistence": {
+        "count": 4,
+        "mae": 1.75,
+        "rmse": 1.803
+      },
+      "rolling_mean_3": {
+        "count": 4,
+        "mae": 3.417,
+        "rmse": 3.997
       }
     },
     "New Industrial Town, Faridabad - HSPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.333,
-        "rmse": 1.414
+        "count": 4,
+        "mae": 1.25,
+        "rmse": 1.323
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.444,
-        "rmse": 2.449
+        "count": 4,
+        "mae": 2.333,
+        "rmse": 2.345
       }
     },
     "New Tehsil-Loni, Ghaziabad-UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 2.667,
-        "rmse": 2.708
+        "count": 4,
+        "mae": 2.0,
+        "rmse": 2.345
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 6.222,
-        "rmse": 6.319
+        "count": 4,
+        "mae": 5.25,
+        "rmse": 5.595
       }
     },
     "North Campus, DU, Delhi - IITM": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 3.0,
-        "rmse": 3.109
+        "count": 4,
+        "mae": 3.5,
+        "rmse": 3.674
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 6.556,
-        "rmse": 6.697
+        "count": 4,
+        "mae": 7.0,
+        "rmse": 7.141
       }
     },
     "Okhla Phase-2, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 4.333,
-        "rmse": 4.435
+        "count": 4,
+        "mae": 3.75,
+        "rmse": 3.969
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 10.111,
-        "rmse": 10.243
+        "count": 4,
+        "mae": 9.0,
+        "rmse": 9.312
       }
     },
     "Patparganj, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 4.0,
-        "rmse": 4.082
+        "count": 4,
+        "mae": 3.75,
+        "rmse": 3.841
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 8.889,
-        "rmse": 8.994
+        "count": 4,
+        "mae": 8.25,
+        "rmse": 8.408
       }
     },
     "Punjabi Bagh, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 3.0,
-        "rmse": 4.123
+        "count": 4,
+        "mae": 2.5,
+        "rmse": 3.606
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 8.444,
-        "rmse": 8.637
+        "count": 4,
+        "mae": 7.333,
+        "rmse": 7.742
       }
     },
     "Pusa, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 2.667,
-        "rmse": 3.559
+        "count": 4,
+        "mae": 2.25,
+        "rmse": 3.122
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 6.889,
-        "rmse": 7.538
+        "count": 4,
+        "mae": 5.667,
+        "rmse": 6.604
       }
     },
     "Pusa, Delhi - IITM": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.0,
-        "rmse": 1.291
+        "count": 4,
+        "mae": 1.5,
+        "rmse": 1.871
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.111,
-        "rmse": 2.269
+        "count": 4,
+        "mae": 2.667,
+        "rmse": 2.925
       }
     },
     "R K Puram, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 2.667,
-        "rmse": 2.828
+        "count": 4,
+        "mae": 2.5,
+        "rmse": 2.646
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 6.889,
-        "rmse": 7.252
+        "count": 4,
+        "mae": 6.167,
+        "rmse": 6.591
       }
     },
     "Rauni, Greater Noida-UPPCB": {
@@ -890,409 +890,409 @@
       }
     },
     "Rohini, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 2.333,
-        "rmse": 2.38
+        "count": 4,
+        "mae": 2.0,
+        "rmse": 2.121
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 5.889,
-        "rmse": 6.089
+        "count": 4,
+        "mae": 5.167,
+        "rmse": 5.482
       }
     },
     "Sanjay Nagar, Ghaziabad - UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 1.0,
-        "rmse": 1.291
+        "rmse": 1.225
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 1.556,
-        "rmse": 1.7
+        "count": 4,
+        "mae": 1.75,
+        "rmse": 1.878
       }
     },
     "Sector 11, Faridabad - HSPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.333,
-        "rmse": 1.414
+        "count": 4,
+        "mae": 1.0,
+        "rmse": 1.225
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.667,
-        "rmse": 2.708
+        "count": 4,
+        "mae": 2.417,
+        "rmse": 2.489
       }
     },
     "Sector 30, Faridabad - HSPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 0.667,
-        "rmse": 0.816
+        "count": 4,
+        "mae": 0.75,
+        "rmse": 0.866
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 1.667,
-        "rmse": 1.753
+        "count": 4,
+        "mae": 1.583,
+        "rmse": 1.658
       }
     },
     "Sector-1, Noida - UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 1.0,
         "rmse": 1.0
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.111,
-        "rmse": 2.117
+        "count": 4,
+        "mae": 2.083,
+        "rmse": 2.088
       }
     },
     "Sector-110, Noida-UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 1.0,
         "rmse": 1.0
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.111,
-        "rmse": 2.117
+        "count": 4,
+        "mae": 2.083,
+        "rmse": 2.088
       }
     },
     "Sector-116, Noida - UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.667,
-        "rmse": 1.732
+        "count": 4,
+        "mae": 1.75,
+        "rmse": 1.803
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 3.444,
-        "rmse": 3.448
+        "count": 4,
+        "mae": 3.583,
+        "rmse": 3.594
       }
     },
     "Sector-125, Noida - UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.0,
-        "rmse": 1.0
+        "count": 4,
+        "mae": 0.75,
+        "rmse": 0.866
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.0,
-        "rmse": 2.0
+        "count": 4,
+        "mae": 1.75,
+        "rmse": 1.803
       }
     },
     "Sector-143, Noida-UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 0.0,
         "rmse": 0.0
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 0.444,
-        "rmse": 0.609
+        "count": 4,
+        "mae": 0.333,
+        "rmse": 0.527
       }
     },
     "Sector-150, Noida-UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 0.0,
         "rmse": 0.0
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 0.222,
-        "rmse": 0.272
+        "count": 4,
+        "mae": 0.167,
+        "rmse": 0.236
       }
     },
     "Sector-39, Noida-UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 1.0,
-        "rmse": 1.291
+        "rmse": 1.225
       },
       "rolling_mean_3": {
-        "count": 3,
+        "count": 4,
         "mae": 2.333,
-        "rmse": 2.349
+        "rmse": 2.345
       }
     },
     "Sector-51, Gurugram - HSPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 4.333,
-        "rmse": 4.359
+        "count": 4,
+        "mae": 4.25,
+        "rmse": 4.272
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 9.444,
-        "rmse": 9.512
+        "count": 4,
+        "mae": 9.083,
+        "rmse": 9.158
       }
     },
     "Sector-62, Noida - IITM": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 3.0,
-        "rmse": 3.697
+        "count": 4,
+        "mae": 2.25,
+        "rmse": 3.202
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 7.333,
-        "rmse": 7.572
+        "count": 4,
+        "mae": 5.917,
+        "rmse": 6.61
       }
     },
     "Shadipur, Delhi - CPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.0,
-        "rmse": 1.0
+        "count": 4,
+        "mae": 0.75,
+        "rmse": 0.866
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.444,
-        "rmse": 2.48
+        "count": 4,
+        "mae": 2.083,
+        "rmse": 2.205
       }
     },
     "Shiv Nadar University, Greater Noida-UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 0.333,
-        "rmse": 0.577
+        "count": 4,
+        "mae": 0.5,
+        "rmse": 0.707
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 1.111,
-        "rmse": 1.155
+        "count": 4,
+        "mae": 1.167,
+        "rmse": 1.202
       }
     },
     "Sirifort, Delhi - CPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 2.0,
-        "rmse": 2.449
+        "rmse": 2.345
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 5.444,
-        "rmse": 5.941
+        "count": 4,
+        "mae": 4.833,
+        "rmse": 5.359
       }
     },
     "Sonia Vihar, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 0.667,
-        "rmse": 0.816
+        "count": 4,
+        "mae": 0.5,
+        "rmse": 0.707
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 3.0,
-        "rmse": 3.416
+        "count": 4,
+        "mae": 2.333,
+        "rmse": 2.963
       }
     },
     "Sri Aurobindo Marg, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 2.0,
-        "rmse": 2.16
+        "count": 4,
+        "mae": 1.5,
+        "rmse": 1.871
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 3.111,
-        "rmse": 3.682
+        "count": 4,
+        "mae": 2.417,
+        "rmse": 3.193
       }
     },
     "Talkatora Garden, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 2.0,
-        "rmse": 2.16
+        "count": 4,
+        "mae": 1.5,
+        "rmse": 1.871
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 5.333,
-        "rmse": 5.624
+        "count": 4,
+        "mae": 4.333,
+        "rmse": 4.916
       }
     },
     "Teri Gram, Gurugram - HSPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
+        "count": 4,
         "mae": 1.0,
         "rmse": 1.0
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.111,
-        "rmse": 2.117
+        "count": 4,
+        "mae": 2.083,
+        "rmse": 2.088
       }
     },
     "Tikri Kalan, Delhi-DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 3.333,
-        "rmse": 3.916
+        "count": 4,
+        "mae": 4.25,
+        "rmse": 4.873
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 8.444,
-        "rmse": 9.361
+        "count": 4,
+        "mae": 8.0,
+        "rmse": 8.765
       }
     },
     "Uttam Nagar, Delhi-DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 0.667,
-        "rmse": 0.816
+        "count": 4,
+        "mae": 0.75,
+        "rmse": 0.866
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 1.778,
-        "rmse": 1.866
+        "count": 4,
+        "mae": 1.667,
+        "rmse": 1.748
       }
     },
     "Vasundhara Enclave, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.667,
-        "rmse": 1.915
+        "count": 4,
+        "mae": 1.75,
+        "rmse": 1.936
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.222,
-        "rmse": 2.568
+        "count": 4,
+        "mae": 2.75,
+        "rmse": 3.105
       }
     },
     "Vasundhara, Ghaziabad - UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.667,
-        "rmse": 1.732
+        "count": 4,
+        "mae": 1.75,
+        "rmse": 1.803
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 2.889,
-        "rmse": 2.944
+        "count": 4,
+        "mae": 3.167,
+        "rmse": 3.24
       }
     },
     "Ved Vihar-Loni, Ghaziabad - UPPCB": {
-      "available_pairs": 4,
+      "available_pairs": 5,
       "test_pairs": 1,
       "persistence": {
         "count": 1,
-        "mae": 0.0,
-        "rmse": 0.0
+        "mae": 1.0,
+        "rmse": 1.0
       },
       "rolling_mean_3": {
         "count": 1,
-        "mae": 1.0,
-        "rmse": 1.0
+        "mae": 0.667,
+        "rmse": 0.667
       }
     },
     "Vikas Sadan, Gurugram - HSPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 0.667,
-        "rmse": 0.816
+        "count": 4,
+        "mae": 0.75,
+        "rmse": 0.866
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 0.889,
-        "rmse": 1.122
+        "count": 4,
+        "mae": 1.0,
+        "rmse": 1.179
       }
     },
     "Vivek Vihar, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 2.0,
-        "rmse": 2.449
+        "count": 4,
+        "mae": 1.75,
+        "rmse": 2.179
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 5.778,
-        "rmse": 6.14
+        "count": 4,
+        "mae": 4.833,
+        "rmse": 5.411
       }
     },
     "Wave City, Ghaziabad - UPPCB": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 1.667,
-        "rmse": 1.915
+        "count": 4,
+        "mae": 2.25,
+        "rmse": 2.598
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 3.0,
-        "rmse": 3.109
+        "count": 4,
+        "mae": 3.833,
+        "rmse": 4.157
       }
     },
     "Wazirpur, Delhi - DPCC": {
-      "available_pairs": 15,
-      "test_pairs": 3,
+      "available_pairs": 16,
+      "test_pairs": 4,
       "persistence": {
-        "count": 3,
-        "mae": 2.0,
-        "rmse": 2.16
+        "count": 4,
+        "mae": 1.75,
+        "rmse": 1.936
       },
       "rolling_mean_3": {
-        "count": 3,
-        "mae": 5.333,
-        "rmse": 5.578
+        "count": 4,
+        "mae": 4.583,
+        "rmse": 4.969
       }
     }
   },

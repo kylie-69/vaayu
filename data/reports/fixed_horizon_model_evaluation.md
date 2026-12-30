@@ -26,10 +26,10 @@ Positive MAE increase means shuffling that feature worsened test predictions. Th
 | forecast_shortwave_radiation | 0.0349 | 0.0133 |
 | weather_grid_latitude | -0.0 | 0.0 |
 | weather_grid_longitude | -0.0 | 0.0 |
-| forecast_temperature_2m | 0.0 | 0.0 |
-| forecast_dew_point_2m | 0.0 | 0.0 |
-| forecast_surface_pressure | 0.0 | 0.0 |
-| forecast_precipitation | 0.0 | 0.0 |
+| forecast_temperature_2m | -0.0 | 0.0 |
+| forecast_dew_point_2m | -0.0 | 0.0 |
+| forecast_surface_pressure | -0.0 | 0.0 |
+| forecast_precipitation | -0.0 | 0.0 |
 | forecast_cloud_cover | -0.0 | 0.0 |
 | origin_observation_age_minutes | -0.0006 | 0.0136 |
 
@@ -157,11 +157,11 @@ Positive MAE increase means shuffling that feature worsened test predictions. Th
 | origin_aqi | 76.3905 | 1.4561 |
 | forecast_wind_direction_10m | 0.0372 | 0.0246 |
 | forecast_wind_speed_10m | 0.0108 | 0.0169 |
-| weather_grid_latitude | 0.0 | 0.0 |
+| weather_grid_latitude | -0.0 | 0.0 |
 | weather_grid_longitude | -0.0 | 0.0 |
 | forecast_temperature_2m | 0.0 | 0.0 |
 | forecast_relative_humidity_2m | 0.0 | 0.0 |
-| forecast_dew_point_2m | -0.0 | 0.0 |
+| forecast_dew_point_2m | 0.0 | 0.0 |
 | forecast_surface_pressure | -0.0 | 0.0 |
 | forecast_precipitation | -0.0 | 0.0 |
 

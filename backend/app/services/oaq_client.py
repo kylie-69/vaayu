@@ -1,4 +1,5 @@
 import logging
+import time
 from datetime import datetime, timezone
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -95,12 +96,38 @@ def _cpcb_city_queries(city: str) -> tuple[str, ...]:
     return (city.strip(),)
 
 
+def _get_with_retries(
+    client: httpx.Client,
+    url: str,
+    params: dict[str, str],
+    attempts: int = 3,
+) -> httpx.Response:
+    for attempt in range(attempts):
+        try:
+            response = client.get(url, params=params)
+            response.raise_for_status()
+            return response
+        except httpx.HTTPStatusError as exc:
+            status = exc.response.status_code
+            retryable = status == 429 or status >= 500
+            if not retryable or attempt == attempts - 1:
+                raise
+        except httpx.TransportError:
+            if attempt == attempts - 1:
+                raise
+        time.sleep(2 ** attempt)
+    raise RuntimeError("Air-quality request retry loop exited unexpectedly.")
+
+
 def _fetch_cpcb_fallback(client: httpx.Client, city: str) -> list[dict[str, Any]]:
     stations = []
     seen = set()
     for city_query in _cpcb_city_queries(city):
-        response = client.get(CPCB_API_URL, params={"city": city_query})
-        response.raise_for_status()
+        response = _get_with_retries(
+            client,
+            CPCB_API_URL,
+            params={"city": city_query},
+        )
         payload = response.json()
         if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
             raise DataSourceError("CPCB fallback response did not contain a data list.")

@@ -7,6 +7,10 @@
 
 **Status:** evaluated | **Samples:** 2146 (train: 1696, test: 450)
 
+**Deployment recommendation:** `random_forest_candidate`
+**Baseline comparison:** MAE improvement = 0.544; RMSE improvement = 0.634.
+**Promotion check:** PASS — Promote only when both MAE and RMSE improve on the same chronological test set.
+
 | Model | Samples | MAE | RMSE |
 |---|---:|---:|---:|
 | random_forest | 450 | 3.916 | 5.12 |
@@ -135,6 +139,10 @@ Positive MAE increase means shuffling that feature worsened test predictions. Th
 
 **Status:** evaluated | **Samples:** 1784 (train: 1244, test: 360)
 
+**Deployment recommendation:** `random_forest_candidate`
+**Baseline comparison:** MAE improvement = 1.093; RMSE improvement = 0.627.
+**Promotion check:** PASS — Promote only when both MAE and RMSE improve on the same chronological test set.
+
 | Model | Samples | MAE | RMSE |
 |---|---:|---:|---:|
 | random_forest | 360 | 6.679 | 9.398 |
@@ -149,13 +157,13 @@ Positive MAE increase means shuffling that feature worsened test predictions. Th
 | origin_aqi | 76.3905 | 1.4561 |
 | forecast_wind_direction_10m | 0.0372 | 0.0246 |
 | forecast_wind_speed_10m | 0.0108 | 0.0169 |
-| weather_grid_latitude | -0.0 | 0.0 |
-| weather_grid_longitude | -0.0 | 0.0 |
-| forecast_temperature_2m | -0.0 | 0.0 |
-| forecast_relative_humidity_2m | -0.0 | 0.0 |
-| forecast_dew_point_2m | -0.0 | 0.0 |
+| weather_grid_latitude | 0.0 | 0.0 |
+| weather_grid_longitude | 0.0 | 0.0 |
+| forecast_temperature_2m | 0.0 | 0.0 |
+| forecast_relative_humidity_2m | 0.0 | 0.0 |
+| forecast_dew_point_2m | 0.0 | 0.0 |
 | forecast_surface_pressure | 0.0 | 0.0 |
-| forecast_precipitation | -0.0 | 0.0 |
+| forecast_precipitation | 0.0 | 0.0 |
 
 ### Test error by station
 

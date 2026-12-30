@@ -1,43 +1,43 @@
 # VAAYU dataset quality and EDA report
 
 **Input:** `/home/runner/work/vaayu/vaayu/backend/scripts/../../data/history/pollution_weather_history.csv`
-**Rows:** 1902
+**Rows:** 1992
 **Unique stations:** 91
 
 ## Data quality
 - Duplicate observation keys: 0
 - Invalid observation timestamps: 0
 - Invalid weather timestamps: 0
-- Weather match coverage: 100.0% (1902/1902)
+- Weather match coverage: 100.0% (1992/1992)
 
 ### Missing values
 | Field | Missing | Percentage |
 |---|---:|---:|
-| aqi | 22 | 1.16% |
-| aqi_band | 22 | 1.16% |
+| aqi | 22 | 1.1% |
+| aqi_band | 22 | 1.1% |
 
 ## Numeric summaries
 
 | Variable | Count | Min | Mean | Median | Max |
 |---|---:|---:|---:|---:|---:|
-| AQI | 1880 | 52.0 | 164.455 | 150.0 | 320.0 |
-| Pollutant: co | 1838 | 3.0 | 42.97 | 39.0 | 141.0 |
-| Pollutant: nh3 | 1580 | 1.0 | 8.974 | 9.0 | 24.0 |
-| Pollutant: no2 | 1853 | 3.0 | 36.62 | 35.0 | 106.0 |
-| Pollutant: o3 | 1859 | 0.0 | 24.373 | 20.0 | 103.0 |
-| Pollutant: pm10 | 1869 | 42.0 | 123.372 | 123.0 | 244.0 |
-| Pollutant: pm25 | 1812 | 50.0 | 158.738 | 144.0 | 320.0 |
-| Pollutant: so2 | 1611 | 1.0 | 13.407 | 9.0 | 74.0 |
-| Weather: boundary_layer_height | 1902 | 210.0 | 357.05 | 300.0 | 650.0 |
-| Weather: cloud_cover | 1902 | 0.0 | 11.924 | 0.0 | 98.0 |
-| Weather: dew_point_2m | 1902 | 4.3 | 5.474 | 5.0 | 7.3 |
-| Weather: precipitation | 1902 | 0.0 | 0.0 | 0.0 | 0.0 |
-| Weather: relative_humidity_2m | 1902 | 56.0 | 73.435 | 73.0 | 88.0 |
-| Weather: shortwave_radiation | 1902 | 0.0 | 110.99 | 0.0 | 576.0 |
-| Weather: surface_pressure | 1902 | 995.0 | 998.119 | 998.2 | 1000.2 |
-| Weather: temperature_2m | 1902 | 6.2 | 10.172 | 9.4 | 15.8 |
-| Weather: wind_direction_10m | 1902 | 288.0 | 304.149 | 301.0 | 328.0 |
-| Weather: wind_speed_10m | 1902 | 2.37 | 2.693 | 2.72 | 3.11 |
+| AQI | 1970 | 52.0 | 165.393 | 151.0 | 323.0 |
+| Pollutant: co | 1925 | 3.0 | 42.992 | 39.0 | 141.0 |
+| Pollutant: nh3 | 1656 | 1.0 | 8.966 | 9.0 | 24.0 |
+| Pollutant: no2 | 1942 | 3.0 | 36.692 | 35.0 | 106.0 |
+| Pollutant: o3 | 1947 | 0.0 | 24.778 | 20.0 | 105.0 |
+| Pollutant: pm10 | 1959 | 42.0 | 123.749 | 123.0 | 244.0 |
+| Pollutant: pm25 | 1899 | 50.0 | 159.752 | 145.0 | 323.0 |
+| Pollutant: so2 | 1687 | 1.0 | 13.421 | 9.0 | 74.0 |
+| Weather: boundary_layer_height | 1992 | 210.0 | 361.024 | 300.0 | 650.0 |
+| Weather: cloud_cover | 1992 | 0.0 | 15.858 | 0.0 | 99.0 |
+| Weather: dew_point_2m | 1992 | 4.3 | 5.584 | 5.0 | 7.9 |
+| Weather: precipitation | 1992 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Weather: relative_humidity_2m | 1992 | 56.0 | 73.054 | 72.0 | 88.0 |
+| Weather: shortwave_radiation | 1992 | 0.0 | 107.602 | 0.0 | 576.0 |
+| Weather: surface_pressure | 1992 | 994.6 | 997.96 | 998.2 | 1000.2 |
+| Weather: temperature_2m | 1992 | 6.2 | 10.359 | 9.4 | 15.8 |
+| Weather: wind_direction_10m | 1992 | 288.0 | 303.6 | 301.0 | 328.0 |
+| Weather: wind_speed_10m | 1992 | 2.27 | 2.674 | 2.69 | 3.11 |
 
 ## Interpretation notes
 - Descriptive summaries are not causal evidence or a trained forecast.

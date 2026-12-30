@@ -58,12 +58,12 @@
         },
         {
           "feature": "weather_grid_latitude",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
           "feature": "weather_grid_longitude",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
@@ -88,7 +88,7 @@
         },
         {
           "feature": "forecast_cloud_cover",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
@@ -655,7 +655,7 @@
         },
         {
           "feature": "weather_grid_longitude",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
@@ -670,27 +670,27 @@
         },
         {
           "feature": "forecast_dew_point_2m",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
           "feature": "forecast_surface_pressure",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
           "feature": "forecast_precipitation",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
           "feature": "forecast_cloud_cover",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
           "feature": "forecast_boundary_layer_height",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {

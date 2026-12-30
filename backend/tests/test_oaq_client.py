@@ -1,4 +1,7 @@
+import httpx
+
 from app.services.oaq_client import (
+    _fetch_cpcb_fallback,
     _cpcb_city_queries,
     _cpcb_timestamp,
     filter_stations,
@@ -78,3 +81,62 @@ def test_normalize_cpcb_station_maps_station_and_pollutant_fields():
     assert station["pollutants"]["pm10"] == 180
     assert station["pollutants"]["no2"] == 55
     assert station["pollutants"]["so2"] is None
+
+
+
+def test_cpcb_fallback_retries_transient_server_errors(monkeypatch):
+    import app.services.oaq_client as client_module
+
+    monkeypatch.setattr(client_module.time, "sleep", lambda _: None)
+
+    class FakeClient:
+        def __init__(self):
+            self.calls = 0
+
+        def get(self, url, params):
+            self.calls += 1
+            if self.calls == 1:
+                request = httpx.Request("GET", url)
+                response = httpx.Response(530, request=request)
+                raise httpx.HTTPStatusError("provider unavailable", request=request, response=response)
+            return httpx.Response(
+                200,
+                request=httpx.Request("GET", url),
+                json={"data": [{
+                    "station": "Anand Vihar, Delhi - DPCC",
+                    "city": "Delhi",
+                    "aqi": 287,
+                    "pollutants": {},
+                }]},
+            )
+
+    fake = FakeClient()
+    stations = _fetch_cpcb_fallback(fake, "Delhi")
+
+    assert fake.calls == 2
+    assert len(stations) == 1
+    assert stations[0]["id"] == "Anand Vihar, Delhi - DPCC"
+
+
+def test_cpcb_fallback_does_not_retry_client_errors(monkeypatch):
+    import app.services.oaq_client as client_module
+
+    monkeypatch.setattr(client_module.time, "sleep", lambda _: None)
+
+    class FakeClient:
+        calls = 0
+
+        def get(self, url, params):
+            self.calls += 1
+            request = httpx.Request("GET", url)
+            response = httpx.Response(404, request=request)
+            raise httpx.HTTPStatusError("not found", request=request, response=response)
+
+    fake = FakeClient()
+    try:
+        _fetch_cpcb_fallback(fake, "Delhi")
+        assert False, "Expected HTTPStatusError"
+    except httpx.HTTPStatusError:
+        pass
+
+    assert fake.calls == 1

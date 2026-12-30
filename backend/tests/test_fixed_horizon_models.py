@@ -75,3 +75,27 @@ def test_evaluated_model_reports_feature_importance_and_station_errors():
     markdown = render_markdown(report, "fixed.csv")
     assert "Permutation feature importance" in markdown
     assert "Test error by station" in markdown
+
+
+def test_model_promotion_requires_both_metrics_to_beat_persistence():
+    from datetime import datetime, timedelta, timezone
+    from scripts.train_fixed_horizon_models import train_horizon
+    start = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    samples = []
+    for index in range(40):
+        issued = start + timedelta(hours=index)
+        samples.append({
+            "station_id": "station-a",
+            "origin_time": issued,
+            "target_time": issued + timedelta(hours=1),
+            "actual_aqi": 84 + index,
+            "persistence_prediction": 80 + index,
+            "features": [80 + index] + [0.0] * (len(FEATURES) - 1),
+            "forecast_valid_time": issued + timedelta(hours=1),
+        })
+    result = train_horizon(samples, 60, minimum_training_samples=5)
+    assert result["status"] == "evaluated"
+    assert result["deployment_recommendation"] in {"random_forest_candidate", "retain_persistence_baseline"}
+    assert result["baseline_comparison"]["beats_baseline_on_both_metrics"] == (
+        result["deployment_recommendation"] == "random_forest_candidate"
+    )

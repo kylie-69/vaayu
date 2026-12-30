@@ -1,43 +1,43 @@
 # VAAYU dataset quality and EDA report
 
 **Input:** `/home/runner/work/vaayu/vaayu/backend/scripts/../../data/history/pollution_weather_history.csv`
-**Rows:** 1001
+**Rows:** 1092
 **Unique stations:** 91
 
 ## Data quality
 - Duplicate observation keys: 0
 - Invalid observation timestamps: 0
 - Invalid weather timestamps: 0
-- Weather match coverage: 100.0% (1001/1001)
+- Weather match coverage: 100.0% (1092/1092)
 
 ### Missing values
 | Field | Missing | Percentage |
 |---|---:|---:|
-| aqi | 22 | 2.2% |
-| aqi_band | 22 | 2.2% |
+| aqi | 22 | 2.01% |
+| aqi_band | 22 | 2.01% |
 
 ## Numeric summaries
 
 | Variable | Count | Min | Mean | Median | Max |
 |---|---:|---:|---:|---:|---:|
-| AQI | 979 | 52.0 | 153.821 | 139.0 | 297.0 |
-| Pollutant: co | 968 | 3.0 | 43.439 | 39.0 | 136.0 |
-| Pollutant: nh3 | 825 | 1.0 | 9.088 | 9.0 | 19.0 |
-| Pollutant: no2 | 968 | 3.0 | 36.157 | 34.0 | 106.0 |
-| Pollutant: o3 | 979 | 2.0 | 29.637 | 25.0 | 103.0 |
-| Pollutant: pm10 | 968 | 42.0 | 118.649 | 119.0 | 218.0 |
-| Pollutant: pm25 | 941 | 50.0 | 147.057 | 127.0 | 297.0 |
-| Pollutant: so2 | 838 | 1.0 | 13.339 | 9.0 | 74.0 |
-| Weather: boundary_layer_height | 1001 | 240.0 | 352.727 | 300.0 | 650.0 |
-| Weather: cloud_cover | 1001 | 0.0 | 0.0 | 0.0 | 0.0 |
-| Weather: dew_point_2m | 1001 | 4.3 | 5.155 | 4.9 | 6.2 |
-| Weather: precipitation | 1001 | 0.0 | 0.0 | 0.0 | 0.0 |
-| Weather: relative_humidity_2m | 1001 | 60.0 | 73.273 | 71.0 | 84.0 |
-| Weather: shortwave_radiation | 1001 | 0.0 | 4.818 | 0.0 | 53.0 |
-| Weather: surface_pressure | 1001 | 997.7 | 999.082 | 999.0 | 1000.2 |
-| Weather: temperature_2m | 1001 | 7.2 | 9.773 | 9.4 | 13.6 |
-| Weather: wind_direction_10m | 1001 | 300.0 | 313.273 | 313.0 | 328.0 |
-| Weather: wind_speed_10m | 1001 | 2.5 | 2.662 | 2.62 | 2.96 |
+| AQI | 1070 | 52.0 | 155.066 | 140.0 | 305.0 |
+| Pollutant: co | 1055 | 3.0 | 43.495 | 39.0 | 136.0 |
+| Pollutant: nh3 | 900 | 1.0 | 9.077 | 9.0 | 19.0 |
+| Pollutant: no2 | 1056 | 3.0 | 36.187 | 34.0 | 106.0 |
+| Pollutant: o3 | 1067 | 1.0 | 28.602 | 24.0 | 103.0 |
+| Pollutant: pm10 | 1059 | 42.0 | 119.161 | 120.0 | 218.0 |
+| Pollutant: pm25 | 1029 | 50.0 | 148.454 | 129.0 | 305.0 |
+| Pollutant: so2 | 915 | 1.0 | 13.341 | 9.0 | 74.0 |
+| Weather: boundary_layer_height | 1092 | 230.0 | 342.5 | 285.0 | 650.0 |
+| Weather: cloud_cover | 1092 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Weather: dew_point_2m | 1092 | 4.3 | 5.125 | 4.9 | 6.2 |
+| Weather: precipitation | 1092 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Weather: relative_humidity_2m | 1092 | 60.0 | 74.5 | 72.5 | 88.0 |
+| Weather: shortwave_radiation | 1092 | 0.0 | 4.417 | 0.0 | 53.0 |
+| Weather: surface_pressure | 1092 | 996.9 | 998.9 | 998.95 | 1000.2 |
+| Weather: temperature_2m | 1092 | 6.7 | 9.517 | 9.1 | 13.6 |
+| Weather: wind_direction_10m | 1092 | 300.0 | 312.583 | 311.5 | 328.0 |
+| Weather: wind_speed_10m | 1092 | 2.37 | 2.638 | 2.605 | 2.96 |
 
 ## Interpretation notes
 - Descriptive summaries are not causal evidence or a trained forecast.

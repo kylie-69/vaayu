@@ -207,6 +207,14 @@ def render_markdown(report, source):
             f"**Status:** {horizon_report['status']} | **Samples:** {horizon_report['sample_count']} (train: {horizon_report['train_count']}, test: {horizon_report['test_count']})",
             "",
         ])
+        if horizon_report["status"] == "evaluated":
+            comparison = horizon_report["baseline_comparison"]
+            lines.extend([
+                f"**Deployment recommendation:** `{horizon_report['deployment_recommendation']}`",
+                f"**Baseline comparison:** MAE improvement = {comparison['mae_improvement']}; RMSE improvement = {comparison['rmse_improvement']}.",
+                f"**Promotion check:** {'PASS' if comparison['beats_baseline_on_both_metrics'] else 'NOT MET'} — {comparison['note']}",
+                "",
+            ])
         if horizon_report["status"] != "evaluated":
             lines.extend([f"Training skipped: {horizon_report['reason']}", ""])
             continue

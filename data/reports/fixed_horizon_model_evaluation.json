@@ -63,22 +63,22 @@
         },
         {
           "feature": "weather_grid_latitude",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
           "feature": "weather_grid_longitude",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
           "feature": "forecast_precipitation",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
           "feature": "forecast_shortwave_radiation",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {

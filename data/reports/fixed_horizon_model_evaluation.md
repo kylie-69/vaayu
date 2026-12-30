@@ -21,10 +21,10 @@ Positive MAE increase means shuffling that feature worsened test predictions. Th
 | origin_aqi | 77.0014 | 1.5882 |
 | forecast_wind_speed_10m | 0.0079 | 0.0042 |
 | forecast_wind_direction_10m | 0.0031 | 0.0032 |
-| weather_grid_latitude | 0.0 | 0.0 |
-| weather_grid_longitude | 0.0 | 0.0 |
-| forecast_precipitation | 0.0 | 0.0 |
-| forecast_shortwave_radiation | 0.0 | 0.0 |
+| weather_grid_latitude | -0.0 | 0.0 |
+| weather_grid_longitude | -0.0 | 0.0 |
+| forecast_precipitation | -0.0 | 0.0 |
+| forecast_shortwave_radiation | -0.0 | 0.0 |
 | forecast_relative_humidity_2m | -0.0023 | 0.0174 |
 | origin_observation_age_minutes | -0.0024 | 0.0069 |
 | forecast_dew_point_2m | -0.0048 | 0.002 |

@@ -22,78 +22,73 @@
         "forecast_boundary_layer_height",
         "forecast_shortwave_radiation"
       ],
-      "sample_count": 1068,
-      "train_count": 801,
-      "test_count": 267,
+      "sample_count": 1156,
+      "train_count": 890,
+      "test_count": 266,
       "status": "evaluated",
       "reason": null,
       "split": "global chronological; training target timestamps strictly precede the test-origin cutoff",
       "test_target_horizon_minutes": {
-        "min": 33.25,
-        "median": 36.89,
+        "min": 36.89,
+        "median": 45.37,
         "max": 46.26
       },
       "metrics": {
         "random_forest": {
-          "count": 267,
-          "mae": 4.228,
-          "rmse": 8.321
+          "count": 266,
+          "mae": 4.636,
+          "rmse": 10.769
         },
         "persistence": {
-          "count": 267,
-          "mae": 5.757,
-          "rmse": 9.52
+          "count": 266,
+          "mae": 6.778,
+          "rmse": 12.147
         }
       },
       "permutation_feature_importance": [
         {
           "feature": "origin_aqi",
-          "mae_increase": 71.437,
-          "std": 2.2994
-        },
-        {
-          "feature": "forecast_wind_speed_10m",
-          "mae_increase": 0.0148,
-          "std": 0.0058
-        },
-        {
-          "feature": "forecast_dew_point_2m",
-          "mae_increase": 0.0051,
-          "std": 0.012
+          "mae_increase": 71.7725,
+          "std": 3.267
         },
         {
           "feature": "origin_observation_age_minutes",
-          "mae_increase": 0.0031,
-          "std": 0.0266
+          "mae_increase": 0.0256,
+          "std": 0.022
+        },
+        {
+          "feature": "forecast_dew_point_2m",
+          "mae_increase": 0.0174,
+          "std": 0.011
         },
         {
           "feature": "forecast_lead_minutes",
-          "mae_increase": 0.0025,
-          "std": 0.0067
+          "mae_increase": -0.0,
+          "std": 0.0
         },
         {
           "feature": "weather_grid_latitude",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
           "feature": "weather_grid_longitude",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
           "feature": "forecast_temperature_2m",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
           "feature": "forecast_relative_humidity_2m",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
           "feature": "forecast_surface_pressure",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
@@ -103,12 +98,12 @@
         },
         {
           "feature": "forecast_cloud_cover",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
           "feature": "forecast_boundary_layer_height",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
@@ -117,456 +112,461 @@
           "std": 0.0
         },
         {
+          "feature": "forecast_wind_speed_10m",
+          "mae_increase": -0.0021,
+          "std": 0.0051
+        },
+        {
           "feature": "forecast_wind_direction_10m",
-          "mae_increase": -0.0009,
-          "std": 0.0014
+          "mae_increase": -0.0037,
+          "std": 0.0033
         }
       ],
       "station_test_metrics": {
         "Alipur, Delhi - DPCC": {
           "count": 3,
-          "mae": 5.982,
-          "rmse": 7.623
+          "mae": 3.028,
+          "rmse": 3.67
         },
         "Anand Vihar, Delhi - DPCC": {
           "count": 3,
-          "mae": 2.922,
-          "rmse": 3.71
+          "mae": 3.556,
+          "rmse": 3.699
         },
         "Ashok Vihar, Delhi - DPCC": {
           "count": 3,
-          "mae": 6.354,
-          "rmse": 7.188
+          "mae": 7.502,
+          "rmse": 8.022
         },
         "Aya Nagar, Delhi - IITM": {
           "count": 3,
-          "mae": 2.213,
-          "rmse": 2.701
+          "mae": 1.48,
+          "rmse": 1.505
         },
         "Badarpur, Delhi-DPCC": {
           "count": 3,
-          "mae": 3.307,
-          "rmse": 3.313
+          "mae": 4.404,
+          "rmse": 4.523
         },
         "Bawana, Delhi - DPCC": {
           "count": 3,
-          "mae": 4.236,
-          "rmse": 4.42
+          "mae": 4.874,
+          "rmse": 5.551
         },
         "Burari Crossing, Delhi - IITM": {
           "count": 3,
-          "mae": 6.588,
-          "rmse": 6.595
+          "mae": 4.56,
+          "rmse": 5.424
         },
         "Burari, Delhi-DPCC": {
           "count": 3,
-          "mae": 1.352,
-          "rmse": 1.578
+          "mae": 1.48,
+          "rmse": 1.969
         },
         "CRRI Mathura Road, Delhi - IITM": {
           "count": 3,
-          "mae": 3.904,
-          "rmse": 5.299
+          "mae": 5.932,
+          "rmse": 6.835
         },
         "Cantonment Area, Delhi - DPCC": {
           "count": 3,
-          "mae": 6.262,
-          "rmse": 6.819
+          "mae": 5.265,
+          "rmse": 6.417
         },
         "Chandni Chowk, Delhi - IITM": {
           "count": 3,
-          "mae": 1.386,
-          "rmse": 1.631
+          "mae": 2.794,
+          "rmse": 4.343
         },
         "Chhawla, Delhi-DPCC": {
           "count": 3,
-          "mae": 3.641,
-          "rmse": 3.969
+          "mae": 5.87,
+          "rmse": 5.945
         },
         "Commonwealth Sports Complex, Delhi - DPCC": {
           "count": 3,
-          "mae": 6.307,
-          "rmse": 6.309
+          "mae": 6.671,
+          "rmse": 6.801
         },
         "DTU, Delhi - CPCB": {
           "count": 3,
-          "mae": 2.765,
-          "rmse": 3.538
+          "mae": 2.468,
+          "rmse": 2.719
         },
         "Dasna Dehat, Ghaziabad-UPPCB": {
           "count": 3,
-          "mae": 1.357,
-          "rmse": 1.864
+          "mae": 2.142,
+          "rmse": 2.556
         },
         "Duhai, Ghaziabad-UPPCB": {
           "count": 3,
-          "mae": 0.286,
-          "rmse": 0.329
+          "mae": 0.299,
+          "rmse": 0.432
         },
         "Dwarka-Sector 8, Delhi - DPCC": {
           "count": 3,
-          "mae": 3.931,
-          "rmse": 4.267
+          "mae": 3.732,
+          "rmse": 4.134
         },
         "Gaur Yamuna City, Greater Noida-UPPCB": {
           "count": 3,
-          "mae": 0.845,
-          "rmse": 1.139
+          "mae": 1.534,
+          "rmse": 1.723
         },
         "Gautam Buddha University, Greater Noida-UPPCB": {
           "count": 3,
-          "mae": 0.66,
-          "rmse": 0.747
+          "mae": 1.359,
+          "rmse": 1.545
         },
         "Ghodi Bachheda, Greater Noida-UPPCB": {
           "count": 3,
-          "mae": 0.514,
-          "rmse": 0.613
+          "mae": 0.998,
+          "rmse": 1.366
         },
         "Ghoga, Delhi-DPCC": {
           "count": 3,
-          "mae": 4.603,
-          "rmse": 6.762
+          "mae": 5.115,
+          "rmse": 7.251
         },
         "Ghummanhera, Delhi-DPCC": {
           "count": 3,
-          "mae": 2.554,
-          "rmse": 2.909
+          "mae": 1.293,
+          "rmse": 1.764
         },
         "Govindpuram, Ghaziabad - UPPCB": {
           "count": 3,
-          "mae": 3.015,
-          "rmse": 3.226
+          "mae": 3.431,
+          "rmse": 3.601
         },
         "IGI Airport (T3), Delhi - IITM": {
           "count": 3,
-          "mae": 2.035,
-          "rmse": 2.267
+          "mae": 1.613,
+          "rmse": 1.756
         },
         "IGNOU_Maidan Garhi, Delhi - DPCC": {
           "count": 3,
-          "mae": 2.758,
-          "rmse": 3.003
+          "mae": 1.678,
+          "rmse": 1.866
         },
         "IHBAS, Dilshad Garden, Delhi - CPCB": {
           "count": 3,
-          "mae": 1.315,
-          "rmse": 1.487
+          "mae": 1.246,
+          "rmse": 1.437
         },
         "IIT Delhi, Delhi - IITM": {
           "count": 3,
-          "mae": 5.127,
-          "rmse": 5.343
+          "mae": 5.837,
+          "rmse": 6.447
         },
         "IMD Lodhi Road, Delhi - IITM": {
           "count": 3,
-          "mae": 0.916,
-          "rmse": 0.925
+          "mae": 1.117,
+          "rmse": 1.373
         },
         "ITO, Delhi - CPCB": {
           "count": 3,
-          "mae": 36.32,
-          "rmse": 62.753
+          "mae": 73.085,
+          "rmse": 89.056
         },
         "Indirapuram, Ghaziabad - UPPCB": {
           "count": 3,
-          "mae": 2.613,
-          "rmse": 2.775
+          "mae": 1.828,
+          "rmse": 2.15
         },
         "JNU, Delhi - DPCC": {
           "count": 3,
-          "mae": 9.395,
-          "rmse": 9.465
+          "mae": 9.322,
+          "rmse": 9.477
         },
         "Jahangirpuri, Delhi - DPCC": {
           "count": 3,
-          "mae": 10.818,
-          "rmse": 11.605
+          "mae": 12.65,
+          "rmse": 13.609
         },
         "Jawaharlal Nehru Stadium, Delhi - DPCC": {
           "count": 3,
-          "mae": 3.239,
-          "rmse": 3.258
+          "mae": 2.907,
+          "rmse": 3.302
         },
         "Jharoda Kalan, Delhi-DPCC": {
           "count": 3,
-          "mae": 4.703,
-          "rmse": 5.093
+          "mae": 4.549,
+          "rmse": 5.064
         },
         "Karala, Delhi-DPCC": {
           "count": 3,
-          "mae": 2.379,
-          "rmse": 2.393
+          "mae": 1.498,
+          "rmse": 1.51
         },
         "Knowledge Park - V, Greater Noida - UPPCB": {
           "count": 3,
-          "mae": 6.963,
-          "rmse": 8.572
+          "mae": 10.563,
+          "rmse": 12.148
         },
         "Knowledge Park-III, Greater Noida - UPPCB": {
           "count": 3,
-          "mae": 1.824,
-          "rmse": 1.876
+          "mae": 0.943,
+          "rmse": 0.945
         },
         "Lodhi Road, Delhi - IITM": {
           "count": 3,
-          "mae": 1.755,
-          "rmse": 1.903
+          "mae": 0.874,
+          "rmse": 1.111
         },
         "Loni, Ghaziabad - UPPCB": {
           "count": 3,
-          "mae": 2.494,
-          "rmse": 2.525
+          "mae": 4.031,
+          "rmse": 4.083
         },
         "Maidan Garhi, Delhi-DPCC": {
           "count": 3,
-          "mae": 1.301,
-          "rmse": 1.838
+          "mae": 2.984,
+          "rmse": 3.127
         },
         "Major Dhyan Chand National Stadium, Delhi - DPCC": {
           "count": 3,
-          "mae": 8.616,
-          "rmse": 8.952
+          "mae": 6.39,
+          "rmse": 7.018
         },
         "Mandir Marg, Delhi - DPCC": {
           "count": 3,
-          "mae": 3.928,
-          "rmse": 4.233
+          "mae": 2.322,
+          "rmse": 2.782
         },
         "Mundka, Delhi - DPCC": {
           "count": 3,
-          "mae": 5.478,
-          "rmse": 6.755
+          "mae": 6.698,
+          "rmse": 7.851
         },
         "NIH Narela, Delhi - DPCC": {
           "count": 3,
-          "mae": 4.735,
-          "rmse": 5.481
+          "mae": 6.142,
+          "rmse": 6.273
         },
         "NISE Gwal Pahari, Gurugram - IITM": {
           "count": 3,
-          "mae": 2.211,
-          "rmse": 2.266
+          "mae": 1.864,
+          "rmse": 1.95
         },
         "NSIT Dwarka, Delhi - CPCB": {
           "count": 3,
-          "mae": 3.756,
-          "rmse": 4.158
+          "mae": 5.532,
+          "rmse": 5.788
         },
         "NSUT Jaffarpur, Delhi - DPCC": {
           "count": 3,
-          "mae": 2.639,
-          "rmse": 3.016
+          "mae": 1.925,
+          "rmse": 2.268
         },
         "Najafgarh, Delhi - DPCC": {
           "count": 3,
-          "mae": 3.036,
-          "rmse": 3.653
+          "mae": 3.262,
+          "rmse": 3.689
         },
         "Nangloi, Delhi-DPCC": {
           "count": 3,
-          "mae": 1.046,
-          "rmse": 1.232
+          "mae": 0.729,
+          "rmse": 1.071
         },
         "Narela, Delhi - DPCC": {
           "count": 3,
-          "mae": 3.329,
-          "rmse": 3.385
+          "mae": 4.878,
+          "rmse": 5.234
         },
         "Nehru Nagar, Delhi - DPCC": {
           "count": 3,
-          "mae": 4.474,
-          "rmse": 5.201
+          "mae": 6.373,
+          "rmse": 7.665
         },
         "New Industrial Town, Faridabad - HSPCB": {
           "count": 3,
-          "mae": 2.063,
-          "rmse": 2.237
+          "mae": 1.857,
+          "rmse": 2.124
         },
         "New Tehsil-Loni, Ghaziabad-UPPCB": {
           "count": 3,
-          "mae": 10.151,
-          "rmse": 11.262
+          "mae": 12.317,
+          "rmse": 13.176
         },
         "North Campus, DU, Delhi - IITM": {
           "count": 3,
-          "mae": 6.1,
-          "rmse": 8.159
+          "mae": 3.262,
+          "rmse": 4.101
         },
         "Okhla Phase-2, Delhi - DPCC": {
           "count": 3,
-          "mae": 6.367,
-          "rmse": 6.609
+          "mae": 6.347,
+          "rmse": 6.773
         },
         "Patparganj, Delhi - DPCC": {
           "count": 3,
-          "mae": 4.694,
-          "rmse": 5.3
+          "mae": 3.966,
+          "rmse": 4.467
         },
         "Punjabi Bagh, Delhi - DPCC": {
           "count": 3,
-          "mae": 8.01,
-          "rmse": 8.133
+          "mae": 6.751,
+          "rmse": 6.881
         },
         "Pusa, Delhi - DPCC": {
           "count": 3,
-          "mae": 4.099,
-          "rmse": 4.572
+          "mae": 5.529,
+          "rmse": 6.075
         },
         "Pusa, Delhi - IITM": {
           "count": 3,
-          "mae": 3.624,
-          "rmse": 3.96
+          "mae": 3.199,
+          "rmse": 3.761
         },
         "R K Puram, Delhi - DPCC": {
           "count": 3,
-          "mae": 4.858,
-          "rmse": 5.575
+          "mae": 5.518,
+          "rmse": 6.239
         },
         "Rauni, Greater Noida-UPPCB": {
-          "count": 3,
-          "mae": 1.005,
-          "rmse": 1.086
+          "count": 2,
+          "mae": 0.512,
+          "rmse": 0.709
         },
         "Rohini, Delhi - DPCC": {
           "count": 3,
-          "mae": 5.148,
-          "rmse": 5.864
+          "mae": 7.302,
+          "rmse": 8.975
         },
         "Sanjay Nagar, Ghaziabad - UPPCB": {
           "count": 3,
-          "mae": 2.398,
-          "rmse": 2.617
+          "mae": 1.077,
+          "rmse": 1.127
         },
         "Sector 11, Faridabad - HSPCB": {
           "count": 3,
-          "mae": 3.175,
-          "rmse": 3.479
+          "mae": 3.296,
+          "rmse": 3.339
         },
         "Sector 30, Faridabad - HSPCB": {
           "count": 3,
-          "mae": 1.109,
-          "rmse": 1.331
+          "mae": 1.631,
+          "rmse": 1.736
         },
         "Sector-1, Noida - UPPCB": {
           "count": 3,
-          "mae": 2.974,
-          "rmse": 3.017
+          "mae": 1.773,
+          "rmse": 1.825
         },
         "Sector-110, Noida-UPPCB": {
           "count": 3,
-          "mae": 0.345,
-          "rmse": 0.411
+          "mae": 0.612,
+          "rmse": 0.69
         },
         "Sector-116, Noida - UPPCB": {
           "count": 3,
-          "mae": 2.625,
-          "rmse": 2.849
+          "mae": 2.573,
+          "rmse": 2.817
         },
         "Sector-125, Noida - UPPCB": {
           "count": 3,
-          "mae": 2.025,
-          "rmse": 2.072
+          "mae": 0.908,
+          "rmse": 1.001
         },
         "Sector-143, Noida-UPPCB": {
           "count": 3,
-          "mae": 5.409,
-          "rmse": 5.413
+          "mae": 4.6,
+          "rmse": 4.64
         },
         "Sector-150, Noida-UPPCB": {
           "count": 3,
-          "mae": 6.176,
-          "rmse": 6.233
+          "mae": 5.105,
+          "rmse": 5.145
         },
         "Sector-39, Noida-UPPCB": {
           "count": 3,
-          "mae": 2.095,
-          "rmse": 2.115
+          "mae": 2.342,
+          "rmse": 2.499
         },
         "Sector-51, Gurugram - HSPCB": {
           "count": 3,
-          "mae": 8.687,
-          "rmse": 8.909
+          "mae": 9.158,
+          "rmse": 9.326
         },
         "Sector-62, Noida - IITM": {
           "count": 3,
-          "mae": 8.26,
-          "rmse": 9.308
+          "mae": 3.086,
+          "rmse": 3.748
         },
         "Shadipur, Delhi - CPCB": {
           "count": 3,
-          "mae": 0.99,
-          "rmse": 1.016
+          "mae": 1.115,
+          "rmse": 1.161
         },
         "Shiv Nadar University, Greater Noida-UPPCB": {
           "count": 3,
-          "mae": 2.676,
-          "rmse": 3.04
+          "mae": 1.796,
+          "rmse": 2.074
         },
         "Sirifort, Delhi - CPCB": {
           "count": 3,
-          "mae": 3.293,
-          "rmse": 4.274
+          "mae": 5.056,
+          "rmse": 5.409
         },
         "Sonia Vihar, Delhi - DPCC": {
           "count": 3,
-          "mae": 2.655,
-          "rmse": 2.764
+          "mae": 2.94,
+          "rmse": 3.52
         },
         "Sri Aurobindo Marg, Delhi - DPCC": {
           "count": 3,
-          "mae": 4.779,
-          "rmse": 5.427
+          "mae": 2.358,
+          "rmse": 3.171
         },
         "Talkatora Garden, Delhi - DPCC": {
           "count": 3,
-          "mae": 5.827,
-          "rmse": 6.319
+          "mae": 5.365,
+          "rmse": 6.407
         },
         "Teri Gram, Gurugram - HSPCB": {
           "count": 3,
-          "mae": 1.859,
-          "rmse": 2.079
+          "mae": 1.088,
+          "rmse": 1.219
         },
         "Tikri Kalan, Delhi-DPCC": {
           "count": 3,
-          "mae": 5.179,
-          "rmse": 5.449
+          "mae": 3.731,
+          "rmse": 4.801
         },
         "Uttam Nagar, Delhi-DPCC": {
           "count": 3,
-          "mae": 0.725,
-          "rmse": 0.875
+          "mae": 0.605,
+          "rmse": 0.722
         },
         "Vasundhara Enclave, Delhi - DPCC": {
           "count": 3,
-          "mae": 9.501,
-          "rmse": 9.782
+          "mae": 8.163,
+          "rmse": 8.962
         },
         "Vasundhara, Ghaziabad - UPPCB": {
           "count": 3,
-          "mae": 2.277,
-          "rmse": 3.193
+          "mae": 2.005,
+          "rmse": 3.013
         },
         "Vikas Sadan, Gurugram - HSPCB": {
           "count": 3,
-          "mae": 7.605,
-          "rmse": 7.746
+          "mae": 7.992,
+          "rmse": 8.194
         },
         "Vivek Vihar, Delhi - DPCC": {
           "count": 3,
-          "mae": 2.913,
-          "rmse": 3.528
+          "mae": 3.35,
+          "rmse": 3.966
         },
         "Wave City, Ghaziabad - UPPCB": {
           "count": 3,
-          "mae": 2.972,
-          "rmse": 3.205
+          "mae": 2.906,
+          "rmse": 3.182
         },
         "Wazirpur, Delhi - DPCC": {
           "count": 3,
-          "mae": 7.446,
-          "rmse": 8.0
+          "mae": 7.431,
+          "rmse": 7.845
         }
       },
       "explainability_note": "Permutation importance measures how much test MAE worsens when one feature is shuffled. It is predictive association, not causation; correlated features can share or mask importance.",
@@ -597,49 +597,44 @@
         "forecast_boundary_layer_height",
         "forecast_shortwave_radiation"
       ],
-      "sample_count": 890,
+      "sample_count": 978,
       "train_count": 534,
-      "test_count": 178,
+      "test_count": 266,
       "status": "evaluated",
       "reason": null,
       "split": "global chronological; training target timestamps strictly precede the test-origin cutoff",
       "test_target_horizon_minutes": {
         "min": 150.04,
         "median": 156.89,
-        "max": 156.89
+        "max": 159.99
       },
       "metrics": {
         "random_forest": {
-          "count": 178,
-          "mae": 7.871,
-          "rmse": 12.277
+          "count": 266,
+          "mae": 8.114,
+          "rmse": 13.409
         },
         "persistence": {
-          "count": 178,
-          "mae": 9.669,
-          "rmse": 13.824
+          "count": 266,
+          "mae": 9.748,
+          "rmse": 14.556
         }
       },
       "permutation_feature_importance": [
         {
           "feature": "origin_aqi",
-          "mae_increase": 68.0824,
-          "std": 1.9327
+          "mae_increase": 67.1837,
+          "std": 3.599
         },
         {
           "feature": "forecast_lead_minutes",
-          "mae_increase": 0.0211,
-          "std": 0.0077
+          "mae_increase": 0.0105,
+          "std": 0.0122
         },
         {
           "feature": "forecast_wind_speed_10m",
-          "mae_increase": 0.0151,
-          "std": 0.005
-        },
-        {
-          "feature": "origin_observation_age_minutes",
-          "mae_increase": 0.0071,
-          "std": 0.0052
+          "mae_increase": 0.0022,
+          "std": 0.0049
         },
         {
           "feature": "weather_grid_latitude",
@@ -668,7 +663,7 @@
         },
         {
           "feature": "forecast_wind_direction_10m",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
@@ -683,320 +678,325 @@
         },
         {
           "feature": "forecast_cloud_cover",
-          "mae_increase": 0.0,
+          "mae_increase": -0.0,
           "std": 0.0
         },
         {
           "feature": "forecast_boundary_layer_height",
-          "mae_increase": -0.0,
+          "mae_increase": 0.0,
           "std": 0.0
         },
         {
           "feature": "forecast_shortwave_radiation",
           "mae_increase": 0.0,
           "std": 0.0
+        },
+        {
+          "feature": "origin_observation_age_minutes",
+          "mae_increase": -0.0008,
+          "std": 0.0014
         }
       ],
       "station_test_metrics": {
         "Alipur, Delhi - DPCC": {
-          "count": 2,
-          "mae": 12.372,
-          "rmse": 15.193
+          "count": 3,
+          "mae": 9.306,
+          "rmse": 12.539
         },
         "Anand Vihar, Delhi - DPCC": {
-          "count": 2,
-          "mae": 7.204,
-          "rmse": 7.408
+          "count": 3,
+          "mae": 9.68,
+          "rmse": 10.39
         },
         "Ashok Vihar, Delhi - DPCC": {
-          "count": 2,
-          "mae": 17.103,
-          "rmse": 17.206
+          "count": 3,
+          "mae": 18.769,
+          "rmse": 18.979
         },
         "Aya Nagar, Delhi - IITM": {
-          "count": 2,
-          "mae": 3.333,
-          "rmse": 4.278
+          "count": 3,
+          "mae": 2.747,
+          "rmse": 3.609
         },
         "Badarpur, Delhi-DPCC": {
-          "count": 2,
-          "mae": 7.384,
-          "rmse": 7.384
+          "count": 3,
+          "mae": 6.641,
+          "rmse": 6.724
         },
         "Bawana, Delhi - DPCC": {
-          "count": 2,
-          "mae": 8.028,
-          "rmse": 9.458
+          "count": 3,
+          "mae": 11.432,
+          "rmse": 13.06
         },
         "Burari Crossing, Delhi - IITM": {
-          "count": 2,
-          "mae": 12.011,
-          "rmse": 13.043
+          "count": 3,
+          "mae": 9.816,
+          "rmse": 11.101
         },
         "Burari, Delhi-DPCC": {
-          "count": 2,
-          "mae": 1.007,
-          "rmse": 1.184
+          "count": 3,
+          "mae": 1.144,
+          "rmse": 1.267
         },
         "CRRI Mathura Road, Delhi - IITM": {
-          "count": 2,
-          "mae": 3.254,
-          "rmse": 4.592
+          "count": 3,
+          "mae": 3.238,
+          "rmse": 4.182
         },
         "Cantonment Area, Delhi - DPCC": {
-          "count": 2,
-          "mae": 10.936,
-          "rmse": 10.962
+          "count": 3,
+          "mae": 10.781,
+          "rmse": 10.801
         },
         "Chandni Chowk, Delhi - IITM": {
-          "count": 2,
-          "mae": 8.073,
-          "rmse": 8.131
+          "count": 3,
+          "mae": 8.303,
+          "rmse": 8.347
         },
         "Chhawla, Delhi-DPCC": {
-          "count": 2,
-          "mae": 5.738,
-          "rmse": 5.79
+          "count": 3,
+          "mae": 4.371,
+          "rmse": 4.821
         },
         "Commonwealth Sports Complex, Delhi - DPCC": {
-          "count": 2,
-          "mae": 14.078,
-          "rmse": 14.35
+          "count": 3,
+          "mae": 9.388,
+          "rmse": 11.717
         },
         "DTU, Delhi - CPCB": {
-          "count": 2,
-          "mae": 8.553,
-          "rmse": 9.875
+          "count": 3,
+          "mae": 8.427,
+          "rmse": 9.343
         },
         "Dasna Dehat, Ghaziabad-UPPCB": {
-          "count": 2,
-          "mae": 4.292,
-          "rmse": 4.477
+          "count": 3,
+          "mae": 5.539,
+          "rmse": 5.905
         },
         "Duhai, Ghaziabad-UPPCB": {
-          "count": 2,
-          "mae": 5.705,
-          "rmse": 5.85
+          "count": 3,
+          "mae": 5.626,
+          "rmse": 5.725
         },
         "Dwarka-Sector 8, Delhi - DPCC": {
-          "count": 2,
-          "mae": 9.859,
-          "rmse": 10.015
+          "count": 3,
+          "mae": 6.589,
+          "rmse": 8.177
         },
         "Gaur Yamuna City, Greater Noida-UPPCB": {
-          "count": 2,
-          "mae": 0.439,
-          "rmse": 0.458
+          "count": 3,
+          "mae": 0.473,
+          "rmse": 0.487
         },
         "Gautam Buddha University, Greater Noida-UPPCB": {
-          "count": 2,
-          "mae": 1.72,
-          "rmse": 1.743
+          "count": 3,
+          "mae": 1.428,
+          "rmse": 1.504
         },
         "Ghodi Bachheda, Greater Noida-UPPCB": {
-          "count": 2,
-          "mae": 6.705,
-          "rmse": 6.712
+          "count": 3,
+          "mae": 6.532,
+          "rmse": 6.541
         },
         "Ghoga, Delhi-DPCC": {
-          "count": 2,
-          "mae": 4.173,
-          "rmse": 5.672
+          "count": 3,
+          "mae": 3.166,
+          "rmse": 4.679
         },
         "Ghummanhera, Delhi-DPCC": {
-          "count": 2,
-          "mae": 4.005,
-          "rmse": 4.362
+          "count": 3,
+          "mae": 4.706,
+          "rmse": 5.013
         },
         "Govindpuram, Ghaziabad - UPPCB": {
-          "count": 2,
-          "mae": 3.782,
-          "rmse": 3.865
+          "count": 3,
+          "mae": 4.413,
+          "rmse": 4.548
         },
         "IGI Airport (T3), Delhi - IITM": {
-          "count": 2,
-          "mae": 0.058,
-          "rmse": 0.076
+          "count": 3,
+          "mae": 0.58,
+          "rmse": 0.94
         },
         "IGNOU_Maidan Garhi, Delhi - DPCC": {
-          "count": 2,
-          "mae": 4.924,
-          "rmse": 4.944
+          "count": 3,
+          "mae": 7.16,
+          "rmse": 7.836
         },
         "IHBAS, Dilshad Garden, Delhi - CPCB": {
-          "count": 2,
-          "mae": 2.029,
-          "rmse": 2.136
+          "count": 3,
+          "mae": 2.734,
+          "rmse": 2.961
         },
         "IIT Delhi, Delhi - IITM": {
-          "count": 2,
-          "mae": 6.741,
-          "rmse": 7.715
+          "count": 3,
+          "mae": 5.703,
+          "rmse": 6.638
         },
         "IMD Lodhi Road, Delhi - IITM": {
-          "count": 2,
-          "mae": 1.331,
-          "rmse": 1.351
+          "count": 3,
+          "mae": 2.114,
+          "rmse": 2.394
         },
         "ITO, Delhi - CPCB": {
-          "count": 2,
-          "mae": 54.994,
-          "rmse": 76.647
+          "count": 3,
+          "mae": 73.469,
+          "rmse": 89.334
         },
         "Indirapuram, Ghaziabad - UPPCB": {
-          "count": 2,
-          "mae": 9.169,
-          "rmse": 9.174
+          "count": 3,
+          "mae": 8.708,
+          "rmse": 8.736
         },
         "JNU, Delhi - DPCC": {
-          "count": 2,
-          "mae": 18.987,
-          "rmse": 19.342
+          "count": 3,
+          "mae": 14.345,
+          "rmse": 16.061
         },
         "Jahangirpuri, Delhi - DPCC": {
-          "count": 2,
-          "mae": 15.422,
-          "rmse": 15.876
+          "count": 3,
+          "mae": 18.052,
+          "rmse": 18.686
         },
         "Jawaharlal Nehru Stadium, Delhi - DPCC": {
-          "count": 2,
-          "mae": 2.251,
-          "rmse": 2.507
+          "count": 3,
+          "mae": 2.342,
+          "rmse": 2.513
         },
         "Jharoda Kalan, Delhi-DPCC": {
-          "count": 2,
-          "mae": 14.532,
-          "rmse": 14.71
+          "count": 3,
+          "mae": 10.186,
+          "rmse": 12.041
         },
         "Karala, Delhi-DPCC": {
-          "count": 2,
-          "mae": 3.088,
-          "rmse": 3.099
+          "count": 3,
+          "mae": 3.11,
+          "rmse": 3.117
         },
         "Knowledge Park - V, Greater Noida - UPPCB": {
-          "count": 2,
-          "mae": 12.121,
-          "rmse": 12.957
+          "count": 3,
+          "mae": 15.432,
+          "rmse": 16.554
         },
         "Knowledge Park-III, Greater Noida - UPPCB": {
-          "count": 2,
-          "mae": 5.853,
-          "rmse": 5.909
+          "count": 3,
+          "mae": 6.073,
+          "rmse": 6.117
         },
         "Lodhi Road, Delhi - IITM": {
-          "count": 2,
-          "mae": 5.873,
-          "rmse": 5.938
+          "count": 3,
+          "mae": 4.733,
+          "rmse": 5.051
         },
         "Loni, Ghaziabad - UPPCB": {
-          "count": 2,
-          "mae": 3.011,
-          "rmse": 3.029
+          "count": 3,
+          "mae": 2.624,
+          "rmse": 2.694
         },
         "Maidan Garhi, Delhi-DPCC": {
-          "count": 2,
-          "mae": 4.991,
-          "rmse": 5.088
+          "count": 3,
+          "mae": 4.275,
+          "rmse": 4.467
         },
         "Major Dhyan Chand National Stadium, Delhi - DPCC": {
-          "count": 2,
-          "mae": 17.292,
-          "rmse": 17.533
+          "count": 3,
+          "mae": 15.806,
+          "rmse": 16.12
         },
         "Mandir Marg, Delhi - DPCC": {
-          "count": 2,
-          "mae": 7.355,
-          "rmse": 7.464
+          "count": 3,
+          "mae": 5.303,
+          "rmse": 6.133
         },
         "Mundka, Delhi - DPCC": {
-          "count": 2,
-          "mae": 18.897,
-          "rmse": 19.056
+          "count": 3,
+          "mae": 13.835,
+          "rmse": 15.706
         },
         "NIH Narela, Delhi - DPCC": {
-          "count": 2,
-          "mae": 4.767,
-          "rmse": 5.566
+          "count": 3,
+          "mae": 4.621,
+          "rmse": 5.186
         },
         "NISE Gwal Pahari, Gurugram - IITM": {
-          "count": 2,
-          "mae": 4.435,
-          "rmse": 5.385
+          "count": 3,
+          "mae": 6.501,
+          "rmse": 7.551
         },
         "NSIT Dwarka, Delhi - CPCB": {
-          "count": 2,
-          "mae": 13.648,
-          "rmse": 13.729
+          "count": 3,
+          "mae": 14.412,
+          "rmse": 14.503
         },
         "NSUT Jaffarpur, Delhi - DPCC": {
-          "count": 2,
-          "mae": 3.159,
-          "rmse": 4.468
+          "count": 3,
+          "mae": 5.753,
+          "rmse": 7.294
         },
         "Najafgarh, Delhi - DPCC": {
-          "count": 2,
-          "mae": 8.611,
-          "rmse": 11.872
+          "count": 3,
+          "mae": 6.28,
+          "rmse": 9.738
         },
         "Nangloi, Delhi-DPCC": {
-          "count": 2,
-          "mae": 2.598,
-          "rmse": 2.749
+          "count": 3,
+          "mae": 2.625,
+          "rmse": 2.726
         },
         "Narela, Delhi - DPCC": {
-          "count": 2,
-          "mae": 3.407,
-          "rmse": 3.982
+          "count": 3,
+          "mae": 3.173,
+          "rmse": 3.607
         },
         "Nehru Nagar, Delhi - DPCC": {
-          "count": 2,
-          "mae": 10.81,
-          "rmse": 13.041
+          "count": 3,
+          "mae": 14.125,
+          "rmse": 16.031
         },
         "New Industrial Town, Faridabad - HSPCB": {
-          "count": 2,
-          "mae": 2.925,
-          "rmse": 3.092
+          "count": 3,
+          "mae": 2.592,
+          "rmse": 2.759
         },
         "New Tehsil-Loni, Ghaziabad-UPPCB": {
-          "count": 2,
-          "mae": 15.422,
-          "rmse": 15.876
+          "count": 3,
+          "mae": 17.718,
+          "rmse": 18.274
         },
         "North Campus, DU, Delhi - IITM": {
-          "count": 2,
-          "mae": 12.645,
-          "rmse": 14.758
+          "count": 3,
+          "mae": 8.484,
+          "rmse": 12.05
         },
         "Okhla Phase-2, Delhi - DPCC": {
-          "count": 2,
-          "mae": 12.979,
-          "rmse": 12.982
+          "count": 3,
+          "mae": 12.113,
+          "rmse": 12.177
         },
         "Patparganj, Delhi - DPCC": {
-          "count": 2,
-          "mae": 8.157,
-          "rmse": 8.587
+          "count": 3,
+          "mae": 8.556,
+          "rmse": 8.85
         },
         "Punjabi Bagh, Delhi - DPCC": {
-          "count": 2,
-          "mae": 10.074,
-          "rmse": 10.44
+          "count": 3,
+          "mae": 11.209,
+          "rmse": 11.543
         },
         "Pusa, Delhi - DPCC": {
-          "count": 2,
-          "mae": 6.229,
-          "rmse": 6.753
+          "count": 3,
+          "mae": 8.919,
+          "rmse": 9.927
         },
         "Pusa, Delhi - IITM": {
-          "count": 2,
-          "mae": 4.763,
-          "rmse": 4.774
+          "count": 3,
+          "mae": 3.471,
+          "rmse": 3.932
         },
         "R K Puram, Delhi - DPCC": {
-          "count": 2,
-          "mae": 8.217,
-          "rmse": 8.266
+          "count": 3,
+          "mae": 8.383,
+          "rmse": 8.418
         },
         "Rauni, Greater Noida-UPPCB": {
           "count": 2,
@@ -1004,144 +1004,144 @@
           "rmse": 4.233
         },
         "Rohini, Delhi - DPCC": {
-          "count": 2,
-          "mae": 15.15,
-          "rmse": 15.412
+          "count": 3,
+          "mae": 17.467,
+          "rmse": 17.921
         },
         "Sanjay Nagar, Ghaziabad - UPPCB": {
-          "count": 2,
-          "mae": 5.385,
-          "rmse": 5.46
+          "count": 3,
+          "mae": 3.925,
+          "rmse": 4.496
         },
         "Sector 11, Faridabad - HSPCB": {
-          "count": 2,
-          "mae": 3.928,
-          "rmse": 4.368
+          "count": 3,
+          "mae": 4.512,
+          "rmse": 4.844
         },
         "Sector 30, Faridabad - HSPCB": {
-          "count": 2,
-          "mae": 6.338,
-          "rmse": 7.921
+          "count": 3,
+          "mae": 4.769,
+          "rmse": 6.535
         },
         "Sector-1, Noida - UPPCB": {
-          "count": 2,
-          "mae": 4.866,
-          "rmse": 4.954
+          "count": 3,
+          "mae": 5.078,
+          "rmse": 5.142
         },
         "Sector-110, Noida-UPPCB": {
-          "count": 2,
-          "mae": 1.293,
-          "rmse": 1.812
+          "count": 3,
+          "mae": 1.426,
+          "rmse": 1.773
         },
         "Sector-116, Noida - UPPCB": {
-          "count": 2,
-          "mae": 2.251,
-          "rmse": 2.564
+          "count": 3,
+          "mae": 1.988,
+          "rmse": 2.258
         },
         "Sector-125, Noida - UPPCB": {
-          "count": 2,
-          "mae": 3.605,
-          "rmse": 3.618
+          "count": 3,
+          "mae": 3.903,
+          "rmse": 3.934
         },
         "Sector-143, Noida-UPPCB": {
-          "count": 2,
-          "mae": 10.248,
-          "rmse": 10.751
+          "count": 3,
+          "mae": 9.291,
+          "rmse": 9.756
         },
         "Sector-150, Noida-UPPCB": {
-          "count": 2,
-          "mae": 5.195,
-          "rmse": 5.523
+          "count": 3,
+          "mae": 5.429,
+          "rmse": 5.65
         },
         "Sector-39, Noida-UPPCB": {
-          "count": 2,
-          "mae": 2.766,
-          "rmse": 2.771
+          "count": 3,
+          "mae": 3.54,
+          "rmse": 3.707
         },
         "Sector-51, Gurugram - HSPCB": {
-          "count": 2,
-          "mae": 11.294,
-          "rmse": 11.634
+          "count": 3,
+          "mae": 11.321,
+          "rmse": 11.548
         },
         "Sector-62, Noida - IITM": {
-          "count": 2,
-          "mae": 14.625,
-          "rmse": 15.716
+          "count": 3,
+          "mae": 18.853,
+          "rmse": 20.329
         },
         "Shadipur, Delhi - CPCB": {
-          "count": 2,
-          "mae": 3.087,
-          "rmse": 3.74
+          "count": 3,
+          "mae": 2.622,
+          "rmse": 3.206
         },
         "Shiv Nadar University, Greater Noida-UPPCB": {
-          "count": 2,
-          "mae": 6.167,
-          "rmse": 7.851
+          "count": 3,
+          "mae": 4.334,
+          "rmse": 6.422
         },
         "Sirifort, Delhi - CPCB": {
-          "count": 2,
-          "mae": 3.982,
-          "rmse": 4.63
+          "count": 3,
+          "mae": 4.719,
+          "rmse": 5.203
         },
         "Sonia Vihar, Delhi - DPCC": {
-          "count": 2,
-          "mae": 3.919,
-          "rmse": 3.925
+          "count": 3,
+          "mae": 8.027,
+          "rmse": 9.91
         },
         "Sri Aurobindo Marg, Delhi - DPCC": {
-          "count": 2,
-          "mae": 6.289,
-          "rmse": 6.375
+          "count": 3,
+          "mae": 6.942,
+          "rmse": 7.055
         },
         "Talkatora Garden, Delhi - DPCC": {
-          "count": 2,
-          "mae": 10.838,
-          "rmse": 10.993
+          "count": 3,
+          "mae": 10.365,
+          "rmse": 10.494
         },
         "Teri Gram, Gurugram - HSPCB": {
-          "count": 2,
-          "mae": 5.362,
-          "rmse": 5.432
+          "count": 3,
+          "mae": 5.232,
+          "rmse": 5.283
         },
         "Tikri Kalan, Delhi-DPCC": {
-          "count": 2,
-          "mae": 12.468,
-          "rmse": 13.835
+          "count": 3,
+          "mae": 16.406,
+          "rmse": 18.005
         },
         "Uttam Nagar, Delhi-DPCC": {
-          "count": 2,
-          "mae": 5.295,
-          "rmse": 6.583
+          "count": 3,
+          "mae": 6.51,
+          "rmse": 7.452
         },
         "Vasundhara Enclave, Delhi - DPCC": {
-          "count": 2,
-          "mae": 5.541,
-          "rmse": 5.597
+          "count": 3,
+          "mae": 6.219,
+          "rmse": 6.325
         },
         "Vasundhara, Ghaziabad - UPPCB": {
-          "count": 2,
-          "mae": 2.331,
-          "rmse": 2.377
+          "count": 3,
+          "mae": 1.617,
+          "rmse": 1.944
         },
         "Vikas Sadan, Gurugram - HSPCB": {
-          "count": 2,
-          "mae": 16.56,
-          "rmse": 17.336
+          "count": 3,
+          "mae": 14.835,
+          "rmse": 15.607
         },
         "Vivek Vihar, Delhi - DPCC": {
-          "count": 2,
-          "mae": 3.871,
-          "rmse": 4.6
+          "count": 3,
+          "mae": 4.257,
+          "rmse": 4.747
         },
         "Wave City, Ghaziabad - UPPCB": {
-          "count": 2,
-          "mae": 4.897,
-          "rmse": 5.273
+          "count": 3,
+          "mae": 5.431,
+          "rmse": 5.711
         },
         "Wazirpur, Delhi - DPCC": {
-          "count": 2,
-          "mae": 18.15,
-          "rmse": 18.242
+          "count": 3,
+          "mae": 20.134,
+          "rmse": 20.383
         }
       },
       "explainability_note": "Permutation importance measures how much test MAE worsens when one feature is shuffled. It is predictive association, not causation; correlated features can share or mask importance.",

@@ -163,6 +163,21 @@ def train_horizon(samples, horizon, minimum_training_samples=20):
             "Metrics are provisional until enough real observations cover multiple stations, seasons, and pollution conditions.",
         ],
     })
+    rf_metrics = report["metrics"]["random_forest"]
+    persistence_metrics = report["metrics"]["persistence"]
+    beats_baseline = (
+        rf_metrics["mae"] < persistence_metrics["mae"]
+        and rf_metrics["rmse"] < persistence_metrics["rmse"]
+    )
+    report["deployment_recommendation"] = (
+        "random_forest_candidate" if beats_baseline else "retain_persistence_baseline"
+    )
+    report["baseline_comparison"] = {
+        "mae_improvement": round(persistence_metrics["mae"] - rf_metrics["mae"], 3),
+        "rmse_improvement": round(persistence_metrics["rmse"] - rf_metrics["rmse"], 3),
+        "beats_baseline_on_both_metrics": beats_baseline,
+        "note": "Promote only when both MAE and RMSE improve on the same chronological test set."
+    }
     return report
 
 def evaluate(rows, minimum_training_samples=20):

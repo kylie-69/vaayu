@@ -1,29 +1,73 @@
-# Data
+<div align="center">
 
-This directory documents VAAYU's data layout. Live data is collected at runtime; no real-world dataset is bundled in the repository.
+# 🌬️ VAAYU · DATA
 
-## Layout
+### Data collection, quality, feature engineering & model evaluation
 
-- `raw/`: append-only provider snapshots (not committed).
-- `history/`: scheduled aligned pollution-weather history.
-- `processed/`: generated feature dataset for downstream model experiments.
-- `reports/`: generated dataset-quality and descriptive EDA reports.
-- `samples/`: small, clearly labelled fixtures suitable for tests and examples.
+*Reliable environmental insights begin with traceable data.*
 
-## Collect an aligned snapshot
+[**← Project Overview**](../README.md) · [**Architecture**](../docs/architecture.md) · [**Data Sources**](../docs/data-sources.md) · [**Live Dashboard**](https://vaayu-api.onrender.com/dashboard)
 
-From the repository root, install backend requirements and run:
+</div>
+
+---
+
+## Overview
+
+This directory documents how VAAYU stores, validates and prepares air-quality and weather data for analysis.
+
+The pipeline combines public station-level air-quality snapshots with hourly meteorological forecast fields. It preserves timestamps, source information and match quality so that measurements, forecasts and derived features remain distinguishable.
+
+> [!IMPORTANT]
+> Data availability and station coverage depend on upstream providers. A collected snapshot is not a continuous sensor stream, and model evaluation results must not be interpreted as operational forecast guarantees.
+
+## Contents
+
+- [Directory Layout](#directory-layout)
+- [Collect Aligned Observations](#collect-aligned-observations)
+- [Archive Weather Forecast Vintages](#archive-weather-forecast-vintages)
+- [Run Data Quality Checks](#run-data-quality-checks)
+- [Build Model Features](#build-model-features)
+- [Evaluate Baseline Models](#evaluate-baseline-models)
+- [Run Weather-Aware Experiments](#run-weather-aware-experiments)
+- [Train Fixed-Horizon Models](#train-fixed-horizon-models)
+- [Historical AQI Dashboard API](#historical-aqi-dashboard-api)
+- [Data Interpretation & Limitations](#data-interpretation--limitations)
+- [Data Quality Principles](#data-quality-principles)
+
+## Directory Layout
+
+| Directory | Purpose |
+|:--|:--|
+| `raw/` | Append-only provider snapshots; generated locally and not committed. |
+| `history/` | Scheduled aligned pollution–weather observations and forecast-vintage archives. |
+| `processed/` | Generated feature and fixed-horizon datasets for model experiments. |
+| `reports/` | Machine-readable and human-readable quality, analysis and evaluation reports. |
+| `samples/` | Small, clearly labelled fixtures for tests and examples. |
+
+## Collect Aligned Observations
+
+Run commands from the `backend/` directory. Install dependencies first:
 
 ```bash
-cd backend
+pip install -r requirements.txt
+```
+
+Collect a snapshot:
+
+```bash
 python scripts/collect_aligned_dataset.py
 ```
 
-The collector fetches the current OAQ air-quality snapshot and a 72-hour Open-Meteo forecast, aligns station observations to the nearest weather hour within a 30-minute tolerance, and appends records to `data/raw/pollution_weather_history.csv` by default.
+The collector retrieves the current OAQ air-quality snapshot and a 72-hour Open-Meteo forecast. It aligns each station observation to the nearest weather hour within a configurable time tolerance.
 
-The scheduled GitHub Actions workflow writes its history to `data/history/pollution_weather_history.csv`.
+**Default output:** `data/raw/pollution_weather_history.csv`
 
-Useful options:
+The scheduled GitHub Actions workflow writes its archive to:
+
+`data/history/pollution_weather_history.csv`
+
+### Useful options
 
 ```bash
 python scripts/collect_aligned_dataset.py --city "Delhi NCR"
@@ -31,73 +75,115 @@ python scripts/collect_aligned_dataset.py --max-time-difference-minutes 60
 python scripts/collect_aligned_dataset.py --output ../../data/raw/custom_history.csv
 ```
 
-The collector reports matched and unmatched stations separately. It does not fill missing weather values or silently accept matches outside the configured time tolerance. Re-running a collection avoids duplicate station/observation/weather-time/status keys.
+### Collection behaviour
 
-## Archive forecast vintages for fixed-horizon modelling
+- Matched and unmatched stations are reported separately.
+- Missing weather values are not silently filled.
+- Matches outside the configured time tolerance are rejected.
+- Repeated collection avoids duplicate station/observation/weather-time/status keys.
 
-Each scheduled collection now also writes `data/history/weather_forecast_history.csv`. For every station snapshot, it stores the AQI available at forecast issuance, the forecast issuance timestamp, each future weather valid time, lead minutes, station/grid coordinates, and the weather-model values issued for that valid time.
+## Archive Weather Forecast Vintages
 
-Keeping the **forecast issue time** separate from the **weather valid time** is essential: it lets later experiments use only weather forecasts that were available at the prediction origin, rather than accidentally substituting observed or revised weather for the future. The archive is append-only and deduplicates by forecast issue time, station, and valid time.
+Scheduled collection also writes `data/history/weather_forecast_history.csv`.
 
-The archive is the input foundation for fixed-horizon labels. A future AQI observation must be joined to the forecast valid time within an explicit tolerance, and only after that observation becomes available. The current next-observation model is not silently relabelled as a fixed-horizon forecast.
+For each station snapshot, the archive stores:
 
-## Run data-quality checks and EDA
+- AQI available at forecast issuance.
+- Forecast issuance timestamp.
+- Future weather valid time and lead time in minutes.
+- Station and weather-grid coordinates.
+- Weather-model values issued for that valid time.
 
-From the `backend/` directory:
+**Why keep issue time and valid time separate?**
+
+The forecast issue time identifies when a weather forecast was available. The valid time identifies when that forecast applies. Preserving both prevents experiments from accidentally using observed or revised weather that was unavailable at the prediction origin.
+
+The archive is append-only and deduplicates by forecast issue time, station and valid time.
+
+A future AQI observation must be joined to the relevant forecast valid time using an explicit tolerance, and only after that observation becomes available. The next-observation experiment must not be relabelled as a fixed-horizon forecast.
+
+## Run Data Quality Checks
+
+From `backend/`, run:
 
 ```bash
 python scripts/analyze_dataset.py
 ```
 
-The analyzer reads `data/history/pollution_weather_history.csv` by default and writes:
+The analyzer reads `data/history/pollution_weather_history.csv` by default and generates:
 
-- `data/reports/dataset_quality.json`: machine-readable quality metrics and numeric summaries.
-- `data/reports/dataset_quality.md`: human-readable quality and EDA report.
+| Output | Description |
+|:--|:--|
+| `data/reports/dataset_quality.json` | Machine-readable quality metrics and numeric summaries. |
+| `data/reports/dataset_quality.md` | Human-readable data-quality and exploratory analysis report. |
 
-Override paths with `--input`, `--json-output`, and `--markdown-output`. The report covers missing values, duplicate observation keys, timestamp validity, station counts, weather-match coverage, and descriptive AQI, pollutant, and weather summaries. It does not impute missing values or infer causal relationships.
+Override the input and output paths with `--input`, `--json-output` and `--markdown-output`.
 
-## Build model features
+The report covers missing values, duplicate observation keys, timestamp validity, station counts, weather-match coverage, and descriptive AQI, pollutant and weather summaries. It does not impute missing values or infer causal relationships.
 
-Run from `backend/`:
+## Build Model Features
+
+From `backend/`, run:
 
 ```bash
 python scripts/build_features.py
 ```
 
-The script reads the aligned history and writes `data/processed/pollution_weather_features.csv`. Features include cyclical hour and weekday encodings, station-specific previous-observation AQI lags and rolling means, PM2.5/PM10 values, weather variables, wind-vector components, and a weather-match indicator. Lag and rolling features use only earlier rows within each station, avoiding future-row leakage. The source observation and weather fields are retained for traceability.
+**Output:** `data/processed/pollution_weather_features.csv`
 
-## Evaluate baseline AQI forecasts
+The feature pipeline includes:
 
-From the `backend/` directory:
+- Cyclical hour and weekday encodings.
+- Station-specific previous-observation AQI lags and rolling means.
+- PM2.5 and PM10 measurements.
+- Weather variables and wind-vector components.
+- A weather-match indicator.
+
+Lag and rolling features use only earlier rows within each station to avoid future-row leakage. Source observation and weather fields are retained for traceability.
+
+## Evaluate Baseline Models
+
+From `backend/`, run:
 
 ```bash
 python scripts/evaluate_baselines.py
 ```
 
-The evaluator creates `data/reports/baseline_evaluation.json` and `data/reports/baseline_evaluation.md`. It compares persistence (next AQI equals the current AQI) with a rolling mean of up to the latest three AQI observations. The target is the **next available observation per station**, not a guaranteed one-hour forecast. Actual elapsed minutes are reported so irregular observation cadence remains visible.
+**Outputs:**
+- `data/reports/baseline_evaluation.json`
+- `data/reports/baseline_evaluation.md`
 
-The final 20% of observation pairs per station is reserved as a chronological test segment. Baselines use only AQI values available at the prediction origin; no future weather values or future AQI values are used as inputs. Treat metrics cautiously until enough real history has accumulated.
+The evaluator compares:
 
-## Train and evaluate a weather-aware AQI model
+1. **Persistence:** predict the next AQI as the current AQI.
+2. **Rolling mean:** use the mean of up to the latest three AQI observations.
 
-The model experiment uses the engineered feature CSV:
+The target is the **next available observation per station**, not a guaranteed one-hour forecast. Actual elapsed minutes are reported so irregular observation cadence remains visible.
+
+The final 20% of observation pairs per station is reserved as a chronological test segment. Inputs use only AQI values available at prediction time; future AQI and future weather values are not used. Interpret metrics cautiously until enough real history has accumulated.
+
+## Run Weather-Aware Experiments
+
+Build features and train the weather-aware model:
 
 ```bash
-cd backend
 python scripts/build_features.py
 python scripts/train_weather_model.py
 ```
 
-The training script fits a Random Forest regressor to predict the next available AQI observation for each station. It uses current AQI, past-only AQI features, station coordinates, time encodings, pollutant values, and weather fields matched to the prediction-origin observation. Missing numeric features are median-imputed inside a scikit-learn pipeline fitted on training data only.
+The experiment fits a Random Forest regressor to predict the next available AQI observation for each station. Inputs include current AQI, past-only AQI features, station coordinates, time encodings, pollutant values and weather fields matched to the prediction-origin observation.
 
-A global chronological split reserves the latest 20% of prediction-origin timestamps for testing. The report compares Random Forest with persistence and rolling-mean baselines. Training is skipped when fewer than 20 training samples or no test samples are available. This is deliberately not presented as a fixed one-hour forecast: actual target horizons are reported, and future weather forecasts are not yet included as model inputs.
+Missing numeric features are median-imputed inside a scikit-learn pipeline fitted on training data only.
 
-Outputs:
+A global chronological split reserves the latest 20% of prediction-origin timestamps for testing. The report compares the Random Forest with persistence and rolling-mean baselines.
 
+Training is skipped when fewer than 20 training samples or no test samples are available. This experiment is **not** presented as a fixed one-hour forecast: actual target horizons are reported, and future weather forecasts are not yet model inputs.
+
+**Outputs:**
 - `data/reports/weather_model_evaluation.json`
 - `data/reports/weather_model_evaluation.md`
 
-## Train fixed-horizon AQI models
+## Train Fixed-Horizon Models
 
 After building the fixed-horizon dataset, run:
 
@@ -105,49 +191,81 @@ After building the fixed-horizon dataset, run:
 python scripts/train_fixed_horizon_models.py
 ```
 
-This trains independent Random Forest regressors for +1h and +3h AQI. Each horizon is evaluated separately against a persistence baseline (future AQI predicted as the origin AQI). Numeric missing values are imputed using a median imputer fitted only on the training split. The split is chronological, and training pairs whose target timestamps cross into the test period are excluded. Each horizon is skipped independently until it has at least 20 training samples and a non-empty test set.
+The pipeline trains separate Random Forest regressors for **+1-hour** and **+3-hour** AQI. Each horizon is evaluated independently against a persistence baseline, which predicts future AQI using the AQI at the prediction origin.
 
-Outputs:
+Evaluation safeguards:
 
+- Median imputation is fitted on the training split only.
+- Data is split chronologically.
+- Training pairs whose target timestamps cross into the test period are excluded.
+- Each horizon is skipped independently until it has at least 20 training samples and a non-empty test set.
+
+**Outputs:**
 - `data/reports/fixed_horizon_model_evaluation.json`
 - `data/reports/fixed_horizon_model_evaluation.md`
 
-The evaluation report also includes **permutation feature importance** on the held-out test set and MAE/RMSE broken down by station. Permutation importance measures the increase in test MAE when a feature is shuffled; it describes predictive reliance, not causation. Correlated weather variables can share importance, and station-level metrics should be interpreted cautiously when a station has few test samples.
+The report includes permutation feature importance on the held-out test set and MAE/RMSE by station. Permutation importance measures the increase in test MAE when a feature is shuffled; it indicates predictive reliance, not causation. Correlated weather variables can share importance, and station-level metrics require caution when sample counts are small.
 
-The scheduled collection workflow rebuilds the labelled dataset, runs both horizon experiments, and commits the reports. A skipped model is an expected safe outcome when the archive does not yet contain enough matched future observations; do not interpret skipped or tiny-sample metrics as forecast performance.
+The scheduled collection workflow rebuilds the labelled dataset, runs both horizon experiments and commits reports. A model being skipped is an expected safe outcome when the archive lacks enough matched future observations. Skipped or tiny-sample results are not evidence of forecast performance.
 
-## Dataset interpretation
+## Historical AQI Dashboard API
 
-Each row preserves retrieval time, source labels, station coordinates, the air-quality observation time, AQI and pollutant payload, weather match status, matched weather time, time difference, weather-grid coordinates, distance to the grid, and the weather-variable payload.
+The dashboard's historical trend panel reads the committed `data/history/pollution_weather_history.csv` archive through the API:
 
-**Important limitations:**
-
-- OAQ is a public mirror of upstream station data; its snapshot is not a continuous sensor stream.
-- Open-Meteo values are numerical weather-model fields, not station-local observations.
-- The current collector uses one requested central-Delhi weather grid for all stations. The distance is recorded so spatial limitations remain visible.
-- This collector captures the current station snapshot paired against forecast hours. It is not a historical backfill service; repeated scheduled runs are needed to build a time series.
-- Keep raw snapshots separate from processed/model-ready data and document any later filtering or imputation.
-
-## Data quality requirements
-
-For each observation, preserve:
-
-- source/provider and retrieval timestamp
-- station or grid location
-- observation timestamp and timezone
-- variable name, value, and unit
-- match status, time difference, and missing-value handling
-
-Never mix observed measurements, reanalysis/model outputs, synthetic examples, and VAAYU predictions without explicit labels.
-
-
-## Historical AQI dashboard API
-
-The dashboard historical trend panel reads the committed `data/history/pollution_weather_history.csv` archive through:
-
-```
+```http
 GET /api/v1/history/air-quality?days=7
 GET /api/v1/history/air-quality?days=30&station_id=STATION_ID
 ```
 
-The endpoint groups valid station AQI observations by UTC calendar day and returns daily mean, minimum, maximum, and observation count. The dashboard supports 7-, 30-, and 90-day windows and a station selector. Missing dates are left missing; there is no interpolation or synthetic backfill. If the archive is absent or has no matching observations, the API returns an explicit unavailable/empty status. These are descriptive daily summaries, not official regulatory daily AQI calculations.
+The endpoint groups valid station AQI observations by UTC calendar day and returns:
+
+- Daily mean AQI.
+- Daily minimum and maximum AQI.
+- Observation count.
+
+The dashboard supports 7-, 30- and 90-day windows and a station selector. Missing dates remain missing; there is no interpolation or synthetic backfill. If the archive is absent or contains no matching observations, the API returns an explicit unavailable or empty status.
+
+These are descriptive daily summaries, **not official regulatory daily AQI calculations**.
+
+## Data Interpretation & Limitations
+
+Each aligned row preserves retrieval time, source labels, station coordinates, air-quality observation time, AQI and pollutant payload, weather match status, matched weather time, time difference, weather-grid coordinates, distance to the grid and weather-variable payload.
+
+Keep these distinctions clear:
+
+| Data type | Interpretation |
+|:--|:--|
+| Air-quality snapshot | Public station data retrieved from an upstream mirror; not a continuous sensor stream. |
+| Open-Meteo fields | Numerical weather-model forecast values, not station-local weather observations. |
+| Historical archive | A time series built through repeated scheduled collection, not a historical backfill service. |
+| Processed features | Derived inputs for analysis and experiments; retain source traceability. |
+| Model predictions | Experimental outputs; not official AQI readings or guaranteed forecasts. |
+
+Additional limitations:
+
+- The collector currently requests one central-Delhi weather grid for all stations. Grid distance is recorded so spatial limitations remain visible.
+- Repeated scheduled runs are required to build a time series.
+- Provider coverage, timestamps and availability may vary.
+- Filtering and imputation must be documented rather than hidden.
+
+## Data Quality Principles
+
+For every observation, preserve:
+
+1. **Source** — provider and retrieval timestamp.
+2. **Location** — station or weather-grid coordinates.
+3. **Time** — observation timestamp and timezone.
+4. **Measurement** — variable name, value and unit.
+5. **Alignment** — match status, time difference and missing-value handling.
+
+Never mix observed measurements, reanalysis/model outputs, synthetic examples and VAAYU predictions without explicit labels.
+
+---
+
+<div align="center">
+
+[**VAAYU Repository**](../README.md) · [**Architecture**](../docs/architecture.md) · [**Data Sources**](../docs/data-sources.md)
+
+*Traceable data. Reproducible experiments. Responsible forecasting.*
+
+</div>

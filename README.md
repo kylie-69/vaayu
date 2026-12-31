@@ -1,105 +1,141 @@
 <h1 align="center">VAAYU</h1>
-<h3 align="center">Air Pollution & Weather Intelligence for Delhi NCR</h3>
-
-**VAAYU** is an environmental data and forecasting project focused on understanding how weather conditions influence air pollution across Delhi NCR.
-
-Built around Smart India Hackathon problem statement **SIH26082 — Air Pollution–Weather Coupled Forecasting System (Delhi NCR Focus)**.
+<p align="center"><strong>Air Pollution & Weather Intelligence for Delhi NCR</strong></p>
+<p align="center">Observe the atmosphere. Understand the patterns. Anticipate pollution.</p>
 
 <p align="center">
-  <strong>Observe the atmosphere. Understand the patterns. Anticipate pollution.</strong>
+  <a href="https://vaayu-api.onrender.com/dashboard">Live Dashboard</a> ·
+  <a href="https://vaayu-api.onrender.com/docs">API Docs</a> ·
+  <a href="https://vaayu-api.onrender.com/health">Health Check</a>
 </p>
 
 ---
 
-## About the project
+**VAAYU** is an environmental data and forecasting project that brings air-quality observations and meteorological context together to study pollution patterns across Delhi NCR.
 
-Air pollution is not driven by emissions alone. Wind speed and direction, temperature, humidity, atmospheric stability, and planetary boundary layer (PBL) height all affect how pollutants disperse or accumulate.
+The project is being developed around Smart India Hackathon problem statement **SIH26082 — Air Pollution–Weather Coupled Forecasting System (Delhi NCR Focus)**.
 
-VAAYU aims to bring air-quality observations and meteorological context together to support a more informative **72-hour air-quality outlook** for Delhi NCR.
+> **Project status:** Active development. The FastAPI backend and dashboard are deployed. Data-provider availability and forecasting performance are still being evaluated; model experiments are not presented as operational live forecasts.
 
-The project is under active development. It includes a keyless public air-quality snapshot integration, Open-Meteo 72-hour weather forecast endpoint, timestamp alignment, append-only observation and forecast-vintage archives, dataset quality analysis, leakage-aware feature engineering, baseline evaluation, and separate fixed-horizon +1h/+3h AQI model experiments. A FastAPI dashboard is available at `/dashboard`, with live station observations, weather context, station plotting, pollutant comparisons, AQI category distribution, station search, and committed model-evaluation/explainability reports when available. The hourly GitHub Actions collection workflow is configured; scheduled data collection and model quality still require ongoing verification.
+## Why VAAYU?
 
-## What VAAYU is designed to study
+Air pollution is influenced by more than emissions. Wind, temperature, humidity, rainfall, atmospheric pressure and boundary-layer conditions affect how pollutants disperse or accumulate.
 
-- **Pollutant behaviour:** PM2.5, PM10, NOx and ground-level ozone (O3), subject to source availability.
-- **Weather interactions:** temperature, humidity, wind, rainfall and atmospheric pressure.
-- **Atmospheric conditions:** inversion and ventilation indicators where suitable vertical-profile or PBL data is available.
-- **Regional fire activity:** satellite fire detections as potential source indicators, not as direct proof of smoke transport.
-- **Forecasting:** a 72-hour outlook with transparent evaluation and uncertainty reporting.
+VAAYU combines available station-level air-quality data with weather information to support:
+- Live air-quality snapshots for Delhi NCR.
+- Hourly weather context and pollution–weather timestamp alignment.
+- Historical station-level AQI summaries.
+- Reproducible dataset analysis and fixed-horizon model evaluation.
 
-## How the system fits together
+## Live deployment
+
+| Resource | Link |
+|---|---|
+| Dashboard | [vaayu-api.onrender.com/dashboard](https://vaayu-api.onrender.com/dashboard) |
+| API documentation | [vaayu-api.onrender.com/docs](https://vaayu-api.onrender.com/docs) |
+| Health check | [vaayu-api.onrender.com/health](https://vaayu-api.onrender.com/health) |
+
+The dashboard is served by the FastAPI application. The deployment is a development release, so upstream data feeds may occasionally be unavailable or return incomplete station coverage.
+
+## What is implemented
+
+- **Air quality:** public station snapshot integration, normalization and city filtering.
+- **Weather:** 72-hour hourly forecast data from Open-Meteo.
+- **Data alignment:** timestamp-aware matching between station observations and weather data, with configurable tolerance and unmatched records retained explicitly.
+- **Historical analytics:** daily station AQI summaries over selectable 1–90 day windows, including mean, minimum, maximum and observation count.
+- **Data pipeline:** CSV-based observation history, feature generation, data-quality reports and scheduled GitHub Actions collection workflow.
+- **Model evaluation:** chronological fixed-horizon +1h and +3h AQI experiments, compared against a persistence baseline, with evaluation and feature-importance reports.
+- **Dashboard:** station summaries, weather context, station search, pollutant comparisons, AQI category distribution and historical trends when archived observations are available.
+
+Model evaluation results are research outputs, not a guarantee of future performance. The system does not claim to run a fully coupled atmospheric chemistry model such as WRF-Chem.
+
+## API endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | Project/service information |
+| GET | `/health` | Service health |
+| GET | `/dashboard` | Web dashboard |
+| GET | `/api/v1/air-quality/live` | Live air-quality station snapshot |
+| GET | `/api/v1/weather/forecast` | 72-hour weather forecast |
+| GET | `/api/v1/alignment/live` | Live pollution–weather alignment |
+| GET | `/api/v1/history/air-quality` | Historical daily AQI summaries |
+| GET | `/api/v1/forecast/evaluation` | Fixed-horizon model evaluation report |
+| GET | `/docs` | Interactive OpenAPI documentation |
+
+Some live endpoints depend on third-party data providers. A provider outage, rate limit or missing station feed can result in a temporary unavailable response; check source timestamps and the API response notice before using readings.
+
+## How the system works
 
 ```text
-Air-quality data       Meteorological data       Fire detections
-       \                       |                       /
-        \                      |                      /
-         └──────────── Data acquisition ─────────────┘
-                              |
-                    Validation & alignment
-                              |
-                  Feature engineering / analysis
-                              |
-                   Baselines & forecast models
-                              |
-                         FastAPI layer
-                              |
-                   Forecasts and insights UI
+Air-quality observations       Weather forecast data
+           \                         /
+            \                       /
+              Data acquisition
+                     |
+             Validation & cleaning
+                     |
+            Timestamp alignment
+                     |
+          Feature engineering / analysis
+                     |
+           Baselines & model evaluation
+                     |
+                 FastAPI
+                     |
+             Dashboard & API
 ```
 
-This is the intended workflow, not a claim that every component is already implemented.
+This diagram describes the implemented data workflow at a high level; it does not imply that every proposed research component is complete.
 
-## Technology
+## Technology stack
 
-| Area | Technology |
+| Layer | Tools |
 |---|---|
-| Backend API | Python, FastAPI |
-| Data analysis | Pandas, NumPy |
-| Machine learning | scikit-learn (initial evaluation) |
-| Data visualisation | Responsive HTML/CSS/JavaScript dashboard |
-| Frontend | FastAPI-served dashboard (HTML, CSS, JavaScript) |
-| Storage | CSV snapshots initially; database to be selected |
-
-We will compare machine-learning models with simple baselines before selecting a forecasting approach. A full physics-based coupled atmospheric chemistry model such as WRF-Chem is outside the scope of the initial API skeleton; VAAYU will not claim that level of simulation unless it is actually implemented and validated.
+| Backend | Python, FastAPI, Uvicorn |
+| Data processing | Pandas, NumPy |
+| Machine learning | scikit-learn |
+| Frontend | HTML, CSS, JavaScript |
+| Data storage | CSV-based datasets and reports |
+| Testing | pytest |
+| Automation | GitHub Actions |
+| Deployment | Render |
 
 ## Data sources
 
-Candidate providers and their intended roles are documented in **[Data Sources](docs/data-sources.md)**.
+The providers and integration notes are documented in **[docs/data-sources.md](docs/data-sources.md)**.
 
-| Source | Intended use |
+| Source | Role |
 |---|---|
-| OAQ public mirror (CPCB / Airnet / Aurassure) | Primary hourly station snapshot; availability is monitored |
-| CPCB station data via India API (data.gov.in) | Fallback station AQI and pollutant sub-index snapshot |
+| OAQ public mirror | Primary public station snapshot integration |
+| CPCB / data.gov.in | Fallback source where available |
 | OpenAQ | Supplementary measurements and cross-checks |
-| Open-Meteo | 72-hour hourly weather-model forecast fields |
-| Copernicus ERA5 | Historical meteorology and atmospheric context |
-| NASA FIRMS | Regional active-fire detections |
+| Open-Meteo | Hourly weather forecast fields |
+| Copernicus ERA5 | Candidate historical meteorological context |
+| NASA FIRMS | Candidate regional active-fire indicators |
 
-Provider coverage, licensing, API limits, units, station metadata and historical availability must be verified before ingestion. Reanalysis, observations, forecasts and derived indicators will remain clearly distinguished.
+Source availability, coverage, licensing, units and timestamps can vary. Observations, forecasts, reanalysis and derived indicators must be interpreted separately. Fire detections are contextual indicators, not proof of smoke transport.
 
 ## Repository structure
 
 ```text
 vaayu/
+├── .github/
+│   └── workflows/             # Backend tests and scheduled data collection
 ├── backend/
 │   ├── app/
-│   │   ├── main.py
-│   │   └── services/
-│   │       ├── oaq_client.py
-│   │       ├── normalizer.py
-│   │       └── weather_client.py
-│   ├── scripts/
-│   │   └── fetch_air_quality.py
-│   ├── tests/
-│   │   ├── test_oaq_client.py
-│   │   ├── test_normalizer.py
-│   │   └── test_weather_client.py
+│   │   ├── main.py            # FastAPI routes
+│   │   ├── dashboard.html     # Web dashboard
+│   │   └── services/          # Air-quality, weather and alignment clients
+│   ├── scripts/               # Collection, analysis and model pipelines
+│   ├── tests/                 # Backend test suite
 │   └── requirements.txt
 ├── data/
-│   └── README.md
+│   ├── history/               # Archived observations and forecast vintages
+│   ├── processed/             # Prepared datasets
+│   └── reports/               # Data-quality and model-evaluation reports
 ├── docs/
 │   ├── architecture.md
 │   └── data-sources.md
-├── .gitignore
 └── README.md
 ```
 
@@ -107,7 +143,7 @@ vaayu/
 
 **Requirements:** Python 3.10+
 
-1. Clone the repository and enter the backend directory:
+1. Clone the repository:
 
    ```bash
    git clone https://github.com/kylie-69/vaayu.git
@@ -120,7 +156,7 @@ vaayu/
    python -m venv .venv
    ```
 
-   Windows:
+   Windows (PowerShell):
 
    ```powershell
    .venv\Scripts\Activate.ps1
@@ -138,83 +174,47 @@ vaayu/
    pip install -r requirements.txt
    ```
 
-   The current OAQ public snapshot integration does not require an API key.
-
 4. Start the API:
 
    ```bash
    uvicorn app.main:app --reload
    ```
 
-5. Open the local endpoints:
+5. Open [http://127.0.0.1:8000/dashboard](http://127.0.0.1:8000/dashboard) or visit [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) for the API explorer.
 
-   - Dashboard: http://127.0.0.1:8000/dashboard
-   - Health check: http://127.0.0.1:8000/health
-   - 72-hour weather forecast: http://127.0.0.1:8000/api/v1/weather/forecast
-   - Live pollution-weather alignment: http://127.0.0.1:8000/api/v1/alignment/live
-   - Delhi NCR air-quality snapshot: http://127.0.0.1:8000/api/v1/air-quality/live
-   - API documentation: http://127.0.0.1:8000/docs
+The current public OAQ snapshot integration does not require an API key. Optional providers or future integrations may have separate credentials.
 
-### Collect aligned pollution-weather history
+## Data collection and tests
 
-From the `backend/` directory:
+Run the aligned dataset collector from the `backend/` directory:
 
 ```bash
-python scripts/collect_aligned_dataset.py --city "Delhi NCR" --output ../../data/history/pollution_weather_history.csv
+python scripts/collect_aligned_dataset.py --city "Delhi NCR" --output ../data/history/pollution_weather_history.csv
 ```
 
-The collector retrieves a station snapshot, fetches recent and forecast weather, aligns records by timestamp, and stores provider and retrieval metadata. Existing station-observation/weather keys are refreshed when their payload changes; new keys are appended. The scheduled GitHub Actions workflow runs hourly and persists the history, feature tables, and quality/model reports. The primary OAQ mirror may be unavailable; the CPCB fallback is retried for transient HTTP 429, 5xx, and transport failures.
-
-### Run backend tests
-
-From the `backend/` directory:
+Run the backend test suite from the same directory:
 
 ```bash
 pytest -q
 ```
 
-A separate GitHub Actions workflow runs the backend test suite on backend code changes and pull requests, without triggering a live dataset collection.
-
-### Run tests
-
-From the `backend/` directory:
-
-```bash
-pytest -q
-```
-
-## Current implementation
-
-- FastAPI application with root, health-check, live air-quality, 72-hour weather forecast, and live pollution-weather alignment endpoints.
-- Keyless OAQ public snapshot client with a retried CPCB/data.gov.in fallback for station-level readings.
-- Delhi NCR / city filtering with isolated unit tests.
-- Station and pollutant snapshot normalization with unit tests.
-- Open-Meteo hourly weather ingestion for temperature, humidity, dew point, wind, pressure, precipitation, cloud cover, boundary-layer height, and solar radiation.
-- Timestamp-aware station/weather alignment with a configurable matching tolerance, explicit unmatched records, and station-to-weather-grid distance metadata.
-- Provider timezone-aware timestamp parsing; weather model grid values are clearly distinguished from station-local measurements.
-- Timestamp-aligned hourly weather records with source units and requested/grid coordinates preserved.
-- Append-only CSV history collector with duplicate-record protection.
-- Documented system architecture, data-handling conventions, and candidate providers.
-- Responsive environmental dashboard served at `/dashboard`, with live AQI station summaries, hourly weather context, schematic station plotting, pollutant-wise station comparisons, AQI category distribution, station search, historical daily AQI trends (when archived data is available), and optional fixed-horizon evaluation/explainability panels.
-- Fixed-horizon +1h and +3h Random Forest evaluation pipeline with chronological test splits, persistence comparison, permutation importance, and station-level error summaries. Model reports are displayed only when a committed evaluation report exists; scores are not presented as live forecasts. The OAQ mirror is unofficial and refreshed hourly; verify source timestamps and cross-check important analysis against original providers.
+GitHub Actions contains separate workflows for backend tests and scheduled dataset collection. Collection depends on upstream provider availability and should be monitored for gaps or failed runs.
 
 ## Engineering principles
 
-1. **Traceability:** preserve provider, location, timestamp, unit and retrieval metadata.
-2. **Data quality:** validate observations and expose missing or suspicious values.
-3. **Scientific honesty:** never present synthetic or sample values as live measurements.
-4. **Reproducibility:** keep processing steps and model evaluation repeatable.
-5. **Clear uncertainty:** communicate forecast limitations and confidence appropriately.
-6. **Separation of concerns:** distinguish observed measurements, reanalysis, forecasts and derived indicators.
+1. **Traceability:** retain source, location, timestamp and unit metadata.
+2. **Data quality:** validate records and make missing or suspicious values visible.
+3. **Scientific honesty:** never label synthetic or stale values as live observations.
+4. **Reproducibility:** keep collection, processing and evaluation repeatable.
+5. **Clear uncertainty:** distinguish measurements, forecasts, reanalysis and derived indicators.
+6. **Baseline-first evaluation:** compare candidate models with simple baselines before considering promotion.
 
 ## Problem statement
 
-**SIH 2026 · SIH26082**  
+**Smart India Hackathon 2026 · SIH26082**  
 Air Pollution–Weather Coupled Forecasting System (Delhi NCR Focus)  
 Ministry of Earth Sciences (MoES) · National Centre for Medium Range Weather Forecasting (NCMRWF)
 
 ---
 
-<p align="center">
-  Built with Python and a focus on environmental insight, reproducible data, and responsible forecasting.
-</p>
+<p align="center">Built with Python for environmental insight, reproducible data and responsible forecasting.</p>
